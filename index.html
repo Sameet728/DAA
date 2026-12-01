@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>OS Lab Practical | Shounak Dixit</title><style>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>OS Lab Practical | Java and Bash</title><style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#121b2d;--line:#29374c;--text:#e8edf6;--muted:#a6b3c8;--accent:#6ee7b7;--code:#080e19;--blue:#91b9ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--blue)}.wrap{max-width:1120px;margin:auto;padding:0 24px}header{padding:48px 0 28px;background:radial-gradient(ellipse at top right,#164047 0,transparent 55%);border-bottom:1px solid var(--line)}.eyebrow{font:700 12px/1.5 system-ui;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(34px,6vw,64px);line-height:1.04;letter-spacing:-.045em;margin:12px 0}h1 span{color:var(--accent)}.intro{color:var(--muted);max-width:760px;margin:16px 0}.badges{display:flex;flex-wrap:wrap;gap:8px}.badge{padding:4px 10px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--muted)}.badge.good{color:var(--accent);border-color:#28574c}.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 10px;border-bottom:1px solid var(--line)}.controls{display:flex;gap:8px;flex-wrap:wrap}input,select,button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px}input{flex:1;min-width:180px}button{cursor:pointer;font-weight:600;font-size:13px}button:hover{border-color:var(--accent);color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.count{font-size:12px;color:var(--muted);margin-top:7px}.setup{margin:24px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:15px 18px}.setup summary{font-weight:700;cursor:pointer}.setup p{color:var(--muted)}.setup pre{white-space:pre-wrap}.group{padding:12px 0}.group h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 0 10px}.program{border:1px solid var(--line);border-radius:11px;margin:9px 0;overflow:hidden;background:var(--panel)}.program summary{display:flex;align-items:center;gap:14px;padding:15px 16px;cursor:pointer;list-style:none}.program summary::-webkit-details-marker{display:none}.num{font:600 12px ui-monospace,monospace;color:var(--accent);background:#14352f;padding:6px 8px;border-radius:6px;min-width:34px;text-align:center}.names{flex:1;min-width:0}.name{display:block;font-size:16px;font-weight:700;line-height:1.35}.fname{display:block;font:12px/1.6 ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}.lang{font-size:11px;color:var(--blue);border:1px solid var(--line);padding:3px 8px;border-radius:6px}.chev{color:var(--muted);font-size:19px;transition:transform .15s}.program[open] .chev{transform:rotate(90deg)}.body{border-top:1px solid var(--line);padding:16px}.note{color:var(--muted);margin:0 0 12px}.codehead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.codehead strong{margin-right:auto;font:600 12px ui-monospace,monospace;color:var(--muted)}.primary{background:#173b34;color:#b2f5d8;border-color:#2a5c4e}pre{background:var(--code);border:1px solid var(--line);border-radius:8px;margin:8px 0 16px;padding:14px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;tab-size:4;white-space:pre;color:#dce8fb}pre.source{max-height:650px}.subhead{font-weight:700;font-size:13px;margin:14px 0 4px;color:var(--text)}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.split pre{max-height:260px}.direct{white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:26px;padding:24px 0 36px}.empty{padding:28px;text-align:center;color:var(--muted)}[hidden]{display:none!important}#toast{position:fixed;bottom:20px;right:20px;background:#173b34;color:#c0f7db;border:1px solid #2a5c4e;padding:10px 16px;border-radius:8px;z-index:10} @media(max-width:600px){.wrap{padding:0 12px}header{padding:28px 0 20px}.split{grid-template-columns:1fr;gap:0}.program summary{gap:9px;padding:12px 10px}.name{font-size:14px}.body{padding:10px}.toolbar{position:static}.controls>*{flex-grow:1}.lang{display:none}pre{font-size:12px}}@media print{body{background:white;color:black}.toolbar,.codehead button,#toast{display:none}.program,.setup{break-inside:avoid;background:white;color:black;border-color:#aaa}pre{background:#f5f5f5;color:black;white-space:pre-wrap;max-height:none!important}.note,.fname,.group h2,footer{color:#333}}
 
 .program-head{display:flex;align-items:center;gap:12px;padding:14px 16px;flex-wrap:wrap}.program-head .names{flex:1;min-width:180px}.program-head .primary{white-space:nowrap;min-width:100px}.setup-title{font-size:15px;margin:0}.setup{margin-top:18px}dialog{width:min(960px,calc(100% - 24px));max-height:90vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);overflow:auto}dialog::backdrop{background:#000a}.dialog-head{position:sticky;top:0;background:var(--panel);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);z-index:2}.dialog-head h2{font-size:17px;margin:0}.dialog-content .body{border:0}.dialog-head button{white-space:nowrap}.program-head button{flex-shrink:0}@media(max-width:600px){.program-head{gap:8px;padding:12px 10px}.program-head .names{min-width:calc(100% - 50px)}.program-head button{flex:1}.program-head .primary{min-width:0}}@media print{.program-head button,dialog{display:none}}
 html,body{scroll-behavior:auto!important;overflow-anchor:none}.toolbar{position:static}dialog,pre{scroll-behavior:auto!important;overflow-anchor:none}
-</style></head><body><header><div class="wrap"><div class="eyebrow">OPERATING SYSTEMS LAB · END-SEM REFERENCE</div><h1>All 37 programs.<br/><span>One file.</span></h1><p class="intro">Shounak Dixit · TY B.Tech Computer Engineering · Division E<br/>Copy any complete standalone Bash, C or C++ program directly from the list. Optional code preview and Linux instructions are available in a separate window. Works offline.</p><div class="badges"><span class="badge good">✓ 37 syntax/compile &amp; sample-run checked</span><span class="badge">Bash · C11 · C++17</span><span class="badge">Offline ready</span><span class="badge">7 practicals + further practice</span></div></div></header><div class="toolbar"><div class="wrap"><div class="controls"><input aria-label="Search programs" id="search" placeholder="Search: banker, pipe, FIFO, 3.4…" type="search"/><select aria-label="Filter by practical" id="filter"><option value="">All practicals</option><option value="1 · Shell scripting">1 · Shell scripting</option><option value="2 · Processes and IPC">2 · Processes and IPC</option><option value="3 · CPU scheduling">3 · CPU scheduling</option><option value="4 · Synchronization">4 · Synchronization</option><option value="5 · Deadlock avoidance">5 · Deadlock avoidance</option><option value="6 · Virtual memory">6 · Virtual memory</option><option value="7 · File system">7 · File system</option><option value="Extra · Syllabus further practice">Extra · Syllabus further practice</option></select></div><div aria-live="polite" class="count" id="count">37 of 37 programs</div></div></div><main class="wrap"><section class="setup"><h2 class="setup-title">Linux setup · installation and execution instructions</h2><p>Run in Ubuntu, Fedora, VirtualBox Linux or WSL. Use a separate practice directory. Each program is standalone: save it under the shown filename and compile it separately.</p><div class="subhead">Ubuntu</div><pre>sudo apt update
-sudo apt install build-essential nano man-db manpages-dev</pre><div class="subhead">Fedora</div><pre>sudo dnf install gcc gcc-c++ make nano man-db man-pages</pre><p>To edit: <code>nano filename</code> → Ctrl+O → Enter → Ctrl+X. For manual pages, e.g. <code>man 2 pipe</code>, search for <code>/EXAMPLE</code>; press q to quit. Run sample input only after starting the program. For the file command demos create a.txt with <code>echo "Hello Linux" &gt; a.txt</code>. Some Linux commands may need separate packages on minimal installations.</p></section><div class="empty" hidden="" id="empty">No matching programs. Try another search or filter.</div><section class="group" data-group="1 · Shell scripting"><h2>1 · Shell scripting</h2><article class="program" data-group="1 · Shell scripting" data-name="1A – Disk space usage disk.sh 1 · Shell scripting Bash"><div class="program-head"><span class="num">01</span><span class="names"><span class="name">1A – Disk space usage</span><span class="fname">disk.sh</span></span><span class="lang">Bash</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Display mounted file-system capacity, usage and free space.</p><div class="codehead"><strong>disk.sh</strong><button data-action="download" data-file="disk.sh">Download disk.sh</button></div><pre class="source"><code>#!/bin/bash
+</style></head><body><header><div class="wrap"><div class="eyebrow">OPERATING SYSTEMS LAB · END-SEM REFERENCE</div><h1>All 37 programs.<br/><span>One file.</span></h1><p class="intro">Simple standalone Java and original Bash programs · Operating Systems Lab. Copy, view or download any program. Works offline. Java examples require JDK 11 or later; POSIX APIs are replaced with Java equivalents or clearly labelled demonstrations.</p><div class="badges"><span class="badge good">33 Java programs compiled and sample-run checked</span><span class="badge">Bash · Java 11+</span><span class="badge">Offline ready</span><span class="badge">7 practicals + further practice</span></div></div></header><div class="toolbar"><div class="wrap"><div class="controls"><input aria-label="Search programs" id="search" placeholder="Search: banker, pipe, FIFO, 3.4…" type="search"/><select aria-label="Filter by practical" id="filter"><option value="">All practicals</option><option value="1 · Shell scripting">1 · Shell scripting</option><option value="2 · Processes and IPC">2 · Processes and IPC</option><option value="3 · CPU scheduling">3 · CPU scheduling</option><option value="4 · Synchronization">4 · Synchronization</option><option value="5 · Deadlock avoidance">5 · Deadlock avoidance</option><option value="6 · Virtual memory">6 · Virtual memory</option><option value="7 · File system">7 · File system</option><option value="Extra · Syllabus further practice">Extra · Syllabus further practice</option></select></div><div aria-live="polite" class="count" id="count">37 of 37 programs</div></div></div><main class="wrap"><section class="setup"><h2 class="setup-title">Linux setup · installation and execution instructions</h2><p>Use Linux or WSL with JDK 11 or newer. Save each program using its displayed filename. Run javac FileName.java then java FileName. Shell scripts are unchanged and run using bash filename.sh.</p><div class="subhead">Ubuntu</div><pre>sudo apt update
+sudo apt install default-jdk nano man-db</pre><div class="subhead">Fedora</div><pre>sudo dnf install java-17-openjdk-devel nano man-db</pre><p>Check java -version and javac -version. Edit with nano filename (Ctrl+O, Enter, Ctrl+X). Enter the sample input after launching the program. For shell file demos, create a.txt with echo "Hello Linux" &gt; a.txt. Java scheduling, memory and filesystem programs are simulations, not changes to the actual OS.</p></section><div class="empty" hidden="" id="empty">No matching programs. Try another search or filter.</div><section class="group" data-group="1 · Shell scripting"><h2>1 · Shell scripting</h2><article class="program" data-group="1 · Shell scripting" data-name="1A – Disk space usage disk.sh 1 · Shell scripting Bash"><div class="program-head"><span class="num">01</span><span class="names"><span class="name">1A – Disk space usage</span><span class="fname">disk.sh</span></span><span class="lang">Bash</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Display mounted file-system capacity, usage and free space.</p><div class="codehead"><strong>disk.sh</strong><button data-action="download" data-file="disk.sh">Download disk.sh</button></div><pre class="source"><code>#!/bin/bash
 while true; do
     echo "1. Display disk usage  2. Exit"
     read -rp "Choice: " ch || break
@@ -79,469 +80,339 @@ Access: 2026-11-30 16:56:13.655883579 +0000
 Modify: 2026-11-30 16:56:13.656028083 +0000
 Change: 2026-11-30 16:56:13.656496901 +0000
  Birth: 2026-11-30 16:56:13.655883579 +0000
-1.Check 2.Numeric 3.Symbolic 4.Owner 5.Group 6.Umask 7.Exit</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">touch a.txt; chmod 644 a.txt; ls -l a.txt; man chmod</pre></div></article></section><section class="group" data-group="2 · Processes and IPC"><h2>2 · Processes and IPC</h2><article class="program" data-group="2 · Processes and IPC" data-name="2 – Process creation using fork() forkdemo.c 2 · Processes and IPC C"><div class="program-head"><span class="num">04</span><span class="names"><span class="name">2 – Process creation using fork()</span><span class="fname">forkdemo.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">fork returns 0 in child, positive in parent, -1 on failure.</p><div class="codehead"><strong>forkdemo.c</strong><button data-action="download" data-file="forkdemo.c">Download forkdemo.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;sys/wait.h&gt;
-
-int main(void)
-{
-    int pid = fork();
-    if (pid &lt; 0) return 1;
-    if (pid == 0)
-        printf("Child PID: %d\n", getpid());
-    else {
-        wait(NULL);
-        printf("Parent PID: %d\n", getpid());
-    }
-    return 0;
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 forkdemo.c -o forkdemo
-./forkdemo</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Child PID: 561
-Parent PID: 560</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 fork; man 2 wait; ps -ef</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.1 – Send message from parent to child pipe_message.c 2 · Processes and IPC C"><div class="program-head"><span class="num">05</span><span class="names"><span class="name">2.1 – Send message from parent to child</span><span class="fname">pipe_message.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">One pipe: fd[0] reads; fd[1] writes.</p><div class="codehead"><strong>pipe_message.c</strong><button data-action="download" data-file="pipe_message.c">Download pipe_message.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;sys/wait.h&gt;
-
-int main(void)
-{
-    int fd[2];
-    char msg[] = "Hello Child", buf[50] = {0};
-    if (pipe(fd) == -1) return 1;
-    int pid = fork();
-    if (pid &lt; 0) return 1;
-    if (pid == 0) {
-        close(fd[1]);
-        if (read(fd[0], buf, sizeof(buf)-1) &gt; 0)
-            printf("Received: %s\n", buf);
-        close(fd[0]);
-    } else {
-        close(fd[0]);
-        write(fd[1], msg, sizeof(msg));
-        close(fd[1]);
-        wait(NULL);
-    }
-    return 0;
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_message.c -o pipe_message
-./pipe_message</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Received: Hello Child</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe; man 2 read; man 2 write</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.2 – Send an integer from parent to child pipe_integer.c 2 · Processes and IPC C"><div class="program-head"><span class="num">06</span><span class="names"><span class="name">2.2 – Send an integer from parent to child</span><span class="fname">pipe_integer.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note"></p><div class="codehead"><strong>pipe_integer.c</strong><button data-action="download" data-file="pipe_integer.c">Download pipe_integer.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;sys/wait.h&gt;
-
-int main(void)
-{
-    int fd[2];
-    int n, x;
-    printf("Enter integer: ");
-    if (scanf("%d", &amp;n) != 1) return 1;
-    fflush(stdout);
-    if (pipe(fd) == -1) return 1;
-    int pid = fork();
-    if (pid &lt; 0) return 1;
-    if (pid == 0) {
-        close(fd[1]);
-        if (read(fd[0], &amp;x, sizeof(x)) == sizeof(x))
-            printf("Received: %d\n", x);
-        close(fd[0]);
-    } else {
-        close(fd[0]);
-        write(fd[1], &amp;n, sizeof(n));
-        close(fd[1]);
-        wait(NULL);
-    }
-    return 0;
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_integer.c -o pipe_integer
-./pipe_integer</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>12</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Enter integer: Received: 12</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe; man 2 read; man 2 write</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.3 – Child calculates square pipe_square.c 2 · Processes and IPC C"><div class="program-head"><span class="num">07</span><span class="names"><span class="name">2.3 – Child calculates square</span><span class="fname">pipe_square.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note"></p><div class="codehead"><strong>pipe_square.c</strong><button data-action="download" data-file="pipe_square.c">Download pipe_square.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;sys/wait.h&gt;
-
-int main(void)
-{
-    int fd[2];
-    int n = 5, x;
-    if (pipe(fd) == -1) return 1;
-    int pid = fork();
-    if (pid &lt; 0) return 1;
-    if (pid == 0) {
-        close(fd[1]);
-        if (read(fd[0], &amp;x, sizeof(x)) == sizeof(x))
-            printf("Square: %d\n", x*x);
-        close(fd[0]);
-    } else {
-        close(fd[0]);
-        write(fd[1], &amp;n, sizeof(n));
-        close(fd[1]);
-        wait(NULL);
-    }
-    return 0;
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_square.c -o pipe_square
-./pipe_square</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Square: 25</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe; man 2 read; man 2 write</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.4 – Send array and calculate sum pipe_array.c 2 · Processes and IPC C"><div class="program-head"><span class="num">08</span><span class="names"><span class="name">2.4 – Send array and calculate sum</span><span class="fname">pipe_array.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note"></p><div class="codehead"><strong>pipe_array.c</strong><button data-action="download" data-file="pipe_array.c">Download pipe_array.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;sys/wait.h&gt;
-
-int main(void)
-{
-    int fd[2];
-    int a[5] = {1,2,3,4,5};
-    if (pipe(fd) == -1) return 1;
-    int pid = fork();
-    if (pid &lt; 0) return 1;
-    if (pid == 0) {
-        close(fd[1]);
-        int b[5], sum = 0;
-        if (read(fd[0], b, sizeof(b)) == sizeof(b)) {
-            for (int i=0; i&lt;5; i++) sum += b[i];
-            printf("Sum: %d\n", sum);
+1.Check 2.Numeric 3.Symbolic 4.Owner 5.Group 6.Umask 7.Exit</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">touch a.txt; chmod 644 a.txt; ls -l a.txt; man chmod</pre></div></article></section><section class="group" data-group="2 · Processes and IPC"><h2>2 · Processes and IPC</h2><article class="program" data-group="2 · Processes and IPC" data-name="2 – Process creation (Java alternative to fork()) ForkDemo.java 2 · Processes and IPC Java"><div class="program-head"><span class="num">04</span><span class="names"><span class="name">2 – Process creation (Java alternative to fork())</span><span class="fname">ForkDemo.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Java starts a real child JVM using ProcessBuilder; it does not implement POSIX fork().</p><div class="codehead"><strong>ForkDemo.java</strong><button data-action="download" data-file="ForkDemo.java">Download ForkDemo.java</button></div><pre class="source"><code>public class ForkDemo {
+    public static void main(String[] args) throws Exception {
+        if (args.length &gt; 0) {
+            System.out.println("Child PID: " + ProcessHandle.current().pid());
+            return;
         }
-        close(fd[0]);
-    } else {
-        close(fd[0]);
-        write(fd[1], a, sizeof(a));
-        close(fd[1]);
-        wait(NULL);
+        Process p = new ProcessBuilder("java", "-cp", System.getProperty("java.class.path"), "ForkDemo", "child").inheritIO().start();
+        p.waitFor();
+        System.out.println("Parent PID: " + ProcessHandle.current().pid());
     }
-    return 0;
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_array.c -o pipe_array
-./pipe_array</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Sum: 15</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe; man 2 read; man 2 write</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.5 – Count characters, vowels, consonants and digits pipe_string.c 2 · Processes and IPC C"><div class="program-head"><span class="num">09</span><span class="names"><span class="name">2.5 – Count characters, vowels, consonants and digits</span><span class="fname">pipe_string.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note"></p><div class="codehead"><strong>pipe_string.c</strong><button data-action="download" data-file="pipe_string.c">Download pipe_string.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;sys/wait.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;string.h&gt;
-
-int main(void)
-{
-    int fd[2];
-    char msg[] = "Hello123", buf[50] = {0};
-    if (pipe(fd) == -1) return 1;
-    int pid = fork();
-    if (pid &lt; 0) return 1;
-    if (pid == 0) {
-        close(fd[1]);
-        int v=0, c=0, d=0;
-        if (read(fd[0], buf, sizeof(buf)-1) &gt; 0) {
-            for (int i=0; buf[i]; i++) {
-                int ch = tolower((unsigned char)buf[i]);
-                if (isdigit(ch)) d++;
-                else if (isalpha(ch)) {
-                    if (strchr("aeiou",ch)) v++;
-                    else c++;
-                }
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac ForkDemo.java
+java ForkDemo</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Child PID: 502
+Parent PID: 484</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac ForkDemo.java; java ForkDemo; man java; man javac</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.1 – Send message from parent to child PipeMessage.java 2 · Processes and IPC Java"><div class="program-head"><span class="num">05</span><span class="names"><span class="name">2.1 – Send message from parent to child</span><span class="fname">PipeMessage.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Real parent/child JVM communication using standard input/output pipes (not POSIX fork/pipe API).</p><div class="codehead"><strong>PipeMessage.java</strong><button data-action="download" data-file="PipeMessage.java">Download PipeMessage.java</button></div><pre class="source"><code>import java.util.*;
+public class PipeMessage {
+    public static void main(String[] args) throws Exception {
+        if (args.length &gt; 0) {
+            Scanner in = new Scanner(System.in);
+            System.out.println("Received: " + in.nextLine());
+            return;
+        }
+        Process p = new ProcessBuilder("java", "-cp", System.getProperty("java.class.path"), "PipeMessage", "child").start();
+        try (var out = new java.io.PrintWriter(p.getOutputStream())) {
+            out.println("Hello Child");
+        }
+        System.out.print(new String(p.getInputStream().readAllBytes()));
+        p.waitFor();
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac PipeMessage.java
+java PipeMessage</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Received: Hello Child</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac PipeMessage.java; java PipeMessage; man java; man javac</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.2 – Send an integer from parent to child PipeInteger.java 2 · Processes and IPC Java"><div class="program-head"><span class="num">06</span><span class="names"><span class="name">2.2 – Send an integer from parent to child</span><span class="fname">PipeInteger.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Real parent/child JVM communication using standard input/output pipes (not POSIX fork/pipe API).</p><div class="codehead"><strong>PipeInteger.java</strong><button data-action="download" data-file="PipeInteger.java">Download PipeInteger.java</button></div><pre class="source"><code>import java.util.*;
+public class PipeInteger {
+    public static void main(String[] args) throws Exception {
+        if (args.length &gt; 0) {
+            Scanner in = new Scanner(System.in);
+            System.out.println("Received: " + in.nextInt());
+            return;
+        }
+        Process p = new ProcessBuilder("java", "-cp", System.getProperty("java.class.path"), "PipeInteger", "child").start();
+        try (var out = new java.io.PrintWriter(p.getOutputStream())) {
+            out.println(new Scanner(System.in).nextInt());
+        }
+        System.out.print(new String(p.getInputStream().readAllBytes()));
+        p.waitFor();
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac PipeInteger.java
+java PipeInteger</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>12</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Received: 12</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac PipeInteger.java; java PipeInteger; man java; man javac</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.3 – Child calculates square PipeSquare.java 2 · Processes and IPC Java"><div class="program-head"><span class="num">07</span><span class="names"><span class="name">2.3 – Child calculates square</span><span class="fname">PipeSquare.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Real parent/child JVM communication using standard input/output pipes (not POSIX fork/pipe API).</p><div class="codehead"><strong>PipeSquare.java</strong><button data-action="download" data-file="PipeSquare.java">Download PipeSquare.java</button></div><pre class="source"><code>import java.util.*;
+public class PipeSquare {
+    public static void main(String[] args) throws Exception {
+        if (args.length &gt; 0) {
+            Scanner in = new Scanner(System.in);
+            int n = in.nextInt();
+            System.out.println("Square: " + n*n);
+            return;
+        }
+        Process p = new ProcessBuilder("java", "-cp", System.getProperty("java.class.path"), "PipeSquare", "child").start();
+        try (var out = new java.io.PrintWriter(p.getOutputStream())) {
+            out.println(5);
+        }
+        System.out.print(new String(p.getInputStream().readAllBytes()));
+        p.waitFor();
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac PipeSquare.java
+java PipeSquare</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Square: 25</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac PipeSquare.java; java PipeSquare; man java; man javac</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.4 – Send array and calculate sum PipeArray.java 2 · Processes and IPC Java"><div class="program-head"><span class="num">08</span><span class="names"><span class="name">2.4 – Send array and calculate sum</span><span class="fname">PipeArray.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Real parent/child JVM communication using standard input/output pipes (not POSIX fork/pipe API).</p><div class="codehead"><strong>PipeArray.java</strong><button data-action="download" data-file="PipeArray.java">Download PipeArray.java</button></div><pre class="source"><code>import java.util.*;
+public class PipeArray {
+    public static void main(String[] args) throws Exception {
+        if (args.length &gt; 0) {
+            Scanner in = new Scanner(System.in);
+            int sum = 0;
+            while (in.hasNextInt()) sum += in.nextInt();
+            System.out.println("Sum: " + sum);
+            return;
+        }
+        Process p = new ProcessBuilder("java", "-cp", System.getProperty("java.class.path"), "PipeArray", "child").start();
+        try (var out = new java.io.PrintWriter(p.getOutputStream())) {
+            out.println("1 2 3 4 5");
+        }
+        System.out.print(new String(p.getInputStream().readAllBytes()));
+        p.waitFor();
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac PipeArray.java
+java PipeArray</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Sum: 15</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac PipeArray.java; java PipeArray; man java; man javac</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.5 – Count characters, vowels, consonants and digits PipeString.java 2 · Processes and IPC Java"><div class="program-head"><span class="num">09</span><span class="names"><span class="name">2.5 – Count characters, vowels, consonants and digits</span><span class="fname">PipeString.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Real parent/child JVM communication using standard input/output pipes (not POSIX fork/pipe API).</p><div class="codehead"><strong>PipeString.java</strong><button data-action="download" data-file="PipeString.java">Download PipeString.java</button></div><pre class="source"><code>import java.util.*;
+public class PipeString {
+    public static void main(String[] args) throws Exception {
+        if (args.length &gt; 0) {
+            Scanner in = new Scanner(System.in);
+            String text = in.nextLine();
+            int v=0,c=0,d=0;
+            for(char ch : text.toLowerCase().toCharArray()) {
+                if(Character.isDigit(ch)) d++;
+                else if("aeiou".indexOf(ch)&gt;=0) v++;
+                else if(Character.isLetter(ch)) c++;
             }
-            printf("Characters: %zu\nVowels: %d\nConsonants: %d\nDigits: %d\n", strlen(buf),v,c,d);
+            System.out.println("Characters: "+text.length()+"\nVowels: "+v+"\nConsonants: "+c+"\nDigits: "+d);
+            return;
         }
-        close(fd[0]);
-    } else {
-        close(fd[0]);
-        write(fd[1], msg, sizeof(msg));
-        close(fd[1]);
-        wait(NULL);
+        Process p = new ProcessBuilder("java", "-cp", System.getProperty("java.class.path"), "PipeString", "child").start();
+        try (var out = new java.io.PrintWriter(p.getOutputStream())) {
+            out.println("Hello123");
+        }
+        System.out.print(new String(p.getInputStream().readAllBytes()));
+        p.waitFor();
     }
-    return 0;
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_string.c -o pipe_string
-./pipe_string</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Characters: 8
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac PipeString.java
+java PipeString</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Characters: 8
 Vowels: 2
 Consonants: 3
-Digits: 3</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe; man 2 read; man 2 write</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.6 – Two-way pipe communication: factorial pipe_factorial.c 2 · Processes and IPC C"><div class="program-head"><span class="num">10</span><span class="names"><span class="name">2.6 – Two-way pipe communication: factorial</span><span class="fname">pipe_factorial.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Fixed n=5; if changing input, keep n between 0 and 12 for a 32-bit int.</p><div class="codehead"><strong>pipe_factorial.c</strong><button data-action="download" data-file="pipe_factorial.c">Download pipe_factorial.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;sys/wait.h&gt;
-
-int main(void)
-{
-    int p1[2], p2[2];
-    int n = 5, result = 1;
-    if (pipe(p1) == -1 || pipe(p2) == -1) return 1;
-    int pid = fork();
-    if (pid &lt; 0) return 1;
-    if (pid == 0) {
-        close(p1[1]);
-        close(p2[0]);
-        read(p1[0], &amp;n, sizeof(n));
-        for (int i=1; i&lt;=n; i++) result *= i;
-        write(p2[1], &amp;result, sizeof(result));
-        close(p1[0]);
-        close(p2[1]);
-    } else {
-        close(p1[0]);
-        close(p2[1]);
-        write(p1[1], &amp;n, sizeof(n));
-        close(p1[1]);
-        read(p2[0], &amp;result, sizeof(result));
-        printf("Factorial: %d\n", result);
-        close(p2[0]);
-        wait(NULL);
-    }
-    return 0;
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_factorial.c -o pipe_factorial
-./pipe_factorial</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Factorial: 120</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.7 – Parent-child sorting using Bubble Sort pipe_sort.c 2 · Processes and IPC C"><div class="program-head"><span class="num">11</span><span class="names"><span class="name">2.7 – Parent-child sorting using Bubble Sort</span><span class="fname">pipe_sort.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Two pipes: parent sends on p1, child returns result on p2.</p><div class="codehead"><strong>pipe_sort.c</strong><button data-action="download" data-file="pipe_sort.c">Download pipe_sort.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;sys/wait.h&gt;
-
-int main(void)
-{
-    int p1[2], p2[2];
-    int a[] = {5,3,1,4,2};
-    if (pipe(p1) == -1 || pipe(p2) == -1) return 1;
-    int pid = fork();
-    if (pid &lt; 0) return 1;
-    if (pid == 0) {
-        close(p1[1]);
-        close(p2[0]);
-        read(p1[0], a, sizeof(a));
-        for (int i=0; i&lt;4; i++)
-            for (int j=0; j&lt;4-i; j++)
-                if (a[j] &gt; a[j+1]) {
-                    int temp=a[j]; a[j]=a[j+1]; a[j+1]=temp;
-                }
-        write(p2[1], a, sizeof(a));
-        close(p1[0]);
-        close(p2[1]);
-    } else {
-        close(p1[0]);
-        close(p2[1]);
-        write(p1[1], a, sizeof(a));
-        close(p1[1]);
-        read(p2[0], a, sizeof(a));
-        for (int i=0; i&lt;5; i++) printf("%d ",a[i]);
-        puts("");
-        close(p2[0]);
-        wait(NULL);
-    }
-    return 0;
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_sort.c -o pipe_sort
-./pipe_sort</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1 2 3 4 5</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.8 – Pipe-based mini calculator pipe_calculator.c 2 · Processes and IPC C"><div class="program-head"><span class="num">12</span><span class="names"><span class="name">2.8 – Pipe-based mini calculator</span><span class="fname">pipe_calculator.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Two pipes: parent sends on p1, child returns result on p2.</p><div class="codehead"><strong>pipe_calculator.c</strong><button data-action="download" data-file="pipe_calculator.c">Download pipe_calculator.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;sys/wait.h&gt;
-#include &lt;math.h&gt;
-
-int main(void)
-{
-    int p1[2], p2[2];
-    struct Request { double a,b; char op; } r;
-    double ans;
-    printf("Enter expression (e.g. 10 + 5): ");
-    if (scanf("%lf %c %lf", &amp;r.a, &amp;r.op, &amp;r.b)!=3) return 1;
-    fflush(stdout);
-    if (pipe(p1) == -1 || pipe(p2) == -1) return 1;
-    int pid = fork();
-    if (pid &lt; 0) return 1;
-    if (pid == 0) {
-        close(p1[1]);
-        close(p2[0]);
-        read(p1[0], &amp;r, sizeof(r));
-        switch (r.op) {
-            case '+': ans=r.a+r.b; break;
-            case '-': ans=r.a-r.b; break;
-            case '*': ans=r.a*r.b; break;
-            case '/': ans=r.b==0 ? NAN : r.a/r.b; break;
-            default: ans=NAN;
+Digits: 3</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac PipeString.java; java PipeString; man java; man javac</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.6 – Two-way pipe communication: factorial PipeFactorial.java 2 · Processes and IPC Java"><div class="program-head"><span class="num">10</span><span class="names"><span class="name">2.6 – Two-way pipe communication: factorial</span><span class="fname">PipeFactorial.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Real parent/child JVM communication using standard input/output pipes (not POSIX fork/pipe API).</p><div class="codehead"><strong>PipeFactorial.java</strong><button data-action="download" data-file="PipeFactorial.java">Download PipeFactorial.java</button></div><pre class="source"><code>import java.util.*;
+public class PipeFactorial {
+    public static void main(String[] args) throws Exception {
+        if (args.length &gt; 0) {
+            Scanner in = new Scanner(System.in);
+            int n=in.nextInt(), f=1;
+            for(int j=1;j&lt;=n;j++) f*=j;
+            System.out.println("Factorial: "+f);
+            return;
         }
-        write(p2[1], &amp;ans, sizeof(ans));
-        close(p1[0]);
-        close(p2[1]);
-    } else {
-        close(p1[0]);
-        close(p2[1]);
-        write(p1[1], &amp;r, sizeof(r));
-        close(p1[1]);
-        read(p2[0], &amp;ans, sizeof(ans));
-        if (isnan(ans)) puts("Invalid calculation");
-        else printf("Result: %.2f\n",ans);
-        close(p2[0]);
-        wait(NULL);
-    }
-    return 0;
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_calculator.c -o pipe_calculator
-./pipe_calculator</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>10 + 5</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Enter expression (e.g. 10 + 5): Result: 15.00</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.9 – Multiple child processes: sum, maximum, minimum pipe_three_children.c 2 · Processes and IPC C"><div class="program-head"><span class="num">13</span><span class="names"><span class="name">2.9 – Multiple child processes: sum, maximum, minimum</span><span class="fname">pipe_three_children.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Each child receives the array through its own pipe; output order may vary.</p><div class="codehead"><strong>pipe_three_children.c</strong><button data-action="download" data-file="pipe_three_children.c">Download pipe_three_children.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;sys/wait.h&gt;
-
-int main(void)
-{
-    int a[] = {10,20,5,30,15};
-    for (int k=0; k&lt;3; k++) {
-        int fd[2];
-        if (pipe(fd)==-1) return 1;
-        int pid=fork();
-        if (pid&lt;0) return 1;
-        if (pid==0) {
-            close(fd[1]);
-            int b[5];
-            if (read(fd[0],b,sizeof(b))!=sizeof(b)) return 1;
-            close(fd[0]);
-            int ans=k==0 ? 0 : b[0];
-            for (int i=0;i&lt;5;i++) {
-                if (k==0) ans+=b[i];
-                if (k==1 &amp;&amp; b[i]&gt;ans) ans=b[i];
-                if (k==2 &amp;&amp; b[i]&lt;ans) ans=b[i];
-            }
-            printf("Child %d: %d\n",k+1,ans);
-            return 0;
+        Process p = new ProcessBuilder("java", "-cp", System.getProperty("java.class.path"), "PipeFactorial", "child").start();
+        try (var out = new java.io.PrintWriter(p.getOutputStream())) {
+            out.println(5);
         }
-        close(fd[0]);
-        write(fd[1],a,sizeof(a));
-        close(fd[1]);
+        System.out.print(new String(p.getInputStream().readAllBytes()));
+        p.waitFor();
     }
-    for (int i=0;i&lt;3;i++) wait(NULL);
-    return 0;
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_three_children.c -o pipe_three_children
-./pipe_three_children</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Child 1: 80
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac PipeFactorial.java
+java PipeFactorial</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Factorial: 120</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac PipeFactorial.java; java PipeFactorial; man java; man javac</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.7 – Parent-child sorting using Bubble Sort PipeSort.java 2 · Processes and IPC Java"><div class="program-head"><span class="num">11</span><span class="names"><span class="name">2.7 – Parent-child sorting using Bubble Sort</span><span class="fname">PipeSort.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Real parent/child JVM communication using standard input/output pipes (not POSIX fork/pipe API).</p><div class="codehead"><strong>PipeSort.java</strong><button data-action="download" data-file="PipeSort.java">Download PipeSort.java</button></div><pre class="source"><code>import java.util.*;
+public class PipeSort {
+    public static void main(String[] args) throws Exception {
+        if (args.length &gt; 0) {
+            Scanner in = new Scanner(System.in);
+            int[] a=new int[5];
+            for(int j=0;j&lt;5;j++) a[j]=in.nextInt();
+            for(int j=0;j&lt;4;j++)
+                for(int k=0;k&lt;4-j;k++)
+                    if(a[k]&gt;a[k+1]) { int t=a[k]; a[k]=a[k+1]; a[k+1]=t; }
+            System.out.println(Arrays.toString(a));
+            return;
+        }
+        Process p = new ProcessBuilder("java", "-cp", System.getProperty("java.class.path"), "PipeSort", "child").start();
+        try (var out = new java.io.PrintWriter(p.getOutputStream())) {
+            out.println("5 3 1 4 2");
+        }
+        System.out.print(new String(p.getInputStream().readAllBytes()));
+        p.waitFor();
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac PipeSort.java
+java PipeSort</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>[1, 2, 3, 4, 5]</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac PipeSort.java; java PipeSort; man java; man javac</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.8 – Pipe-based mini calculator PipeCalculator.java 2 · Processes and IPC Java"><div class="program-head"><span class="num">12</span><span class="names"><span class="name">2.8 – Pipe-based mini calculator</span><span class="fname">PipeCalculator.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Real parent/child JVM communication using standard input/output pipes (not POSIX fork/pipe API).</p><div class="codehead"><strong>PipeCalculator.java</strong><button data-action="download" data-file="PipeCalculator.java">Download PipeCalculator.java</button></div><pre class="source"><code>import java.util.*;
+public class PipeCalculator {
+    public static void main(String[] args) throws Exception {
+        if (args.length &gt; 0) {
+            Scanner in = new Scanner(System.in);
+            double x=in.nextDouble();
+            String op=in.next();
+            double y=in.nextDouble();
+            double ans=op.equals("+")?x+y:op.equals("-")?x-y:op.equals("*")?x*y:op.equals("/")&amp;&amp;y!=0?x/y:Double.NaN;
+            System.out.println(Double.isNaN(ans)?"Invalid calculation":"Result: "+ans);
+            return;
+        }
+        Process p = new ProcessBuilder("java", "-cp", System.getProperty("java.class.path"), "PipeCalculator", "child").start();
+        try (var out = new java.io.PrintWriter(p.getOutputStream())) {
+            out.println(new Scanner(System.in).nextLine());
+        }
+        System.out.print(new String(p.getInputStream().readAllBytes()));
+        p.waitFor();
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac PipeCalculator.java
+java PipeCalculator</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>10 + 5</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Result: 15.0</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac PipeCalculator.java; java PipeCalculator; man java; man javac</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.9 – Multiple child processes: sum, maximum, minimum PipeThreeChildren.java 2 · Processes and IPC Java"><div class="program-head"><span class="num">13</span><span class="names"><span class="name">2.9 – Multiple child processes: sum, maximum, minimum</span><span class="fname">PipeThreeChildren.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Three real child JVMs receive data through separate pipes.</p><div class="codehead"><strong>PipeThreeChildren.java</strong><button data-action="download" data-file="PipeThreeChildren.java">Download PipeThreeChildren.java</button></div><pre class="source"><code>import java.util.*;
+public class PipeThreeChildren {
+    public static void main(String[] args) throws Exception {
+        if(args.length&gt;0) {
+            Scanner in=new Scanner(System.in);
+            int sum=0,min=Integer.MAX_VALUE,max=Integer.MIN_VALUE;
+            while(in.hasNextInt()) { int x=in.nextInt(); sum+=x; min=Math.min(min,x); max=Math.max(max,x); }
+            int k=Integer.parseInt(args[0]);
+            System.out.println("Child "+(k+1)+": "+(k==0?sum:k==1?max:min));
+            return;
+        }
+        Process[] p=new Process[3];
+        for(int k=0;k&lt;3;k++) {
+            p[k]=new ProcessBuilder("java","-cp",System.getProperty("java.class.path"),"PipeThreeChildren",""+k).start();
+            try(var out=new java.io.PrintWriter(p[k].getOutputStream())) { out.println("10 20 5 30 15"); }
+        }
+        for(Process child:p) { System.out.print(new String(child.getInputStream().readAllBytes())); child.waitFor(); }
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac PipeThreeChildren.java
+java PipeThreeChildren</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Child 1: 80
 Child 2: 30
-Child 3: 5</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 fork; man 2 pipe</pre></div></article></section><section class="group" data-group="3 · CPU scheduling"><h2>3 · CPU scheduling</h2><article class="program" data-group="3 · CPU scheduling" data-name="3.1 – FCFS (First Come First Served) fcfs.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">14</span><span class="names"><span class="name">3.1 – FCFS (First Come First Served)</span><span class="fname">fcfs.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Choose a ready process; idle if none has arrived.</p><div class="codehead"><strong>fcfs.cpp</strong><button data-action="download" data-file="fcfs.cpp">Download fcfs.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int n, at[20], bt[20], rem[20], ct[20], first[20];
-    cout &lt;&lt; "Number of processes: ";
-    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
-    for (int i=0; i&lt;n; i++) {
-        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT: ";
-        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
-        rem[i]=bt[i]; first[i]=-1;
-    }
-    int t=0, done=0;
-    while (done&lt;n) {
-        int p=-1, best=0;
-        for (int i=0; i&lt;n; i++) {
-            if (at[i]&gt;t || rem[i]==0) continue;
-            int key=at[i];
-            if (p==-1 || key&lt;best || (key==best &amp;&amp; at[i]&lt;at[p])) {
-                p=i; best=key;
-            }
+Child 3: 5</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac PipeThreeChildren.java; java PipeThreeChildren; man java; man javac</pre></div></article></section><section class="group" data-group="3 · CPU scheduling"><h2>3 · CPU scheduling</h2><article class="program" data-group="3 · CPU scheduling" data-name="3.1 – FCFS (First Come First Served) FCFS.java 3 · CPU scheduling Java"><div class="program-head"><span class="num">14</span><span class="names"><span class="name">3.1 – FCFS (First Come First Served)</span><span class="fname">FCFS.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Enter process count, then arrival and burst times.</p><div class="codehead"><strong>FCFS.java</strong><button data-action="download" data-file="FCFS.java">Download FCFS.java</button></div><pre class="source"><code>import java.util.*;
+public class FCFS {
+    public static void main(String[] args) throws Exception {
+        Scanner in=new Scanner(System.in);
+        int n=in.nextInt();
+        if(n&lt;1 || n&gt;20) return;
+        int[] at=new int[n],bt=new int[n],rem=new int[n],ct=new int[n],first=new int[n];
+        Arrays.fill(first,-1);
+        for(int j=0;j&lt;n;j++) {
+            at[j]=in.nextInt(); bt[j]=in.nextInt(); rem[j]=bt[j];
+            if(at[j]&lt;0 || bt[j]&lt;=0) return;
         }
-        if (p==-1) { t++; continue; }
-        if (first[p]==-1) first[p]=t;
-        int run=rem[p];
-        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
-        t+=run; rem[p]-=run;
-        if (rem[p]==0) { ct[p]=t; done++; }
+        int t=0,done=0;
+        while(done&lt;n) {
+            int p=-1,best=0;
+            for(int j=0;j&lt;n;j++) {
+                if(at[j]&gt;t || rem[j]==0) continue;
+                int key=at[j];
+                if(p==-1 || key&lt;best || (key==best &amp;&amp; at[j]&lt;at[p])) { p=j; best=key; }
+            }
+            if(p==-1) { t++; continue; }
+            if(first[p]==-1) first[p]=t;
+            int run=rem[p];
+            System.out.println("P"+(p+1)+": "+t+"-"+(t+run));
+            t+=run; rem[p]-=run;
+            if(rem[p]==0) { ct[p]=t; done++; }
+        }
+        double sw=0,st=0,sr=0;
+        System.out.println("PID AT BT CT TAT WT RT");
+        for(int j=0;j&lt;n;j++) {
+            int tat=ct[j]-at[j],wt=tat-bt[j],rt=first[j]-at[j];
+            System.out.printf("%d %d %d %d %d %d %d%n",j+1,at[j],bt[j],ct[j],tat,wt,rt);
+            sw+=wt; st+=tat; sr+=rt;
+        }
+        System.out.printf("Average WT: %.2f TAT: %.2f RT: %.2f%n",sw/n,st/n,sr/n);
     }
-
-    double sw=0, st=0, sr=0;
-    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
-    for (int i=0; i&lt;n; i++) {
-        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
-        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
-             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
-        sw+=wt; st+=tat; sr+=rt;
-    }
-    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
-         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 fcfs.cpp -o fcfs
-./fcfs</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac FCFS.java
+java FCFS</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
 0 5
 1 3
-2 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT: P2 AT BT: P3 AT BT: P1: 0-5
+2 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1: 0-5
 P2: 5-8
 P3: 8-9
 PID AT BT CT TAT WT RT
 1 0 5 5 5 0 0
 2 1 3 8 7 4 4
 3 2 1 9 7 6 6
-Average WT: 3.33333 TAT: 6.33333 RT: 3.33333</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ps -eo pid,comm,ni,pri,cls; man 7 sched</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.2 – SJF (Non-preemptive Shortest Job First) sjf.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">15</span><span class="names"><span class="name">3.2 – SJF (Non-preemptive Shortest Job First)</span><span class="fname">sjf.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Choose a ready process; idle if none has arrived.</p><div class="codehead"><strong>sjf.cpp</strong><button data-action="download" data-file="sjf.cpp">Download sjf.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int n, at[20], bt[20], rem[20], ct[20], first[20];
-    cout &lt;&lt; "Number of processes: ";
-    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
-    for (int i=0; i&lt;n; i++) {
-        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT: ";
-        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
-        rem[i]=bt[i]; first[i]=-1;
-    }
-    int t=0, done=0;
-    while (done&lt;n) {
-        int p=-1, best=0;
-        for (int i=0; i&lt;n; i++) {
-            if (at[i]&gt;t || rem[i]==0) continue;
-            int key=bt[i];
-            if (p==-1 || key&lt;best || (key==best &amp;&amp; at[i]&lt;at[p])) {
-                p=i; best=key;
-            }
+Average WT: 3.33 TAT: 6.33 RT: 3.33</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac FCFS.java; java FCFS; man java; man javac</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.2 – SJF (Non-preemptive Shortest Job First) SJF.java 3 · CPU scheduling Java"><div class="program-head"><span class="num">15</span><span class="names"><span class="name">3.2 – SJF (Non-preemptive Shortest Job First)</span><span class="fname">SJF.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Enter process count, then arrival and burst times.</p><div class="codehead"><strong>SJF.java</strong><button data-action="download" data-file="SJF.java">Download SJF.java</button></div><pre class="source"><code>import java.util.*;
+public class SJF {
+    public static void main(String[] args) throws Exception {
+        Scanner in=new Scanner(System.in);
+        int n=in.nextInt();
+        if(n&lt;1 || n&gt;20) return;
+        int[] at=new int[n],bt=new int[n],rem=new int[n],ct=new int[n],first=new int[n];
+        Arrays.fill(first,-1);
+        for(int j=0;j&lt;n;j++) {
+            at[j]=in.nextInt(); bt[j]=in.nextInt(); rem[j]=bt[j];
+            if(at[j]&lt;0 || bt[j]&lt;=0) return;
         }
-        if (p==-1) { t++; continue; }
-        if (first[p]==-1) first[p]=t;
-        int run=rem[p];
-        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
-        t+=run; rem[p]-=run;
-        if (rem[p]==0) { ct[p]=t; done++; }
+        int t=0,done=0;
+        while(done&lt;n) {
+            int p=-1,best=0;
+            for(int j=0;j&lt;n;j++) {
+                if(at[j]&gt;t || rem[j]==0) continue;
+                int key=bt[j];
+                if(p==-1 || key&lt;best || (key==best &amp;&amp; at[j]&lt;at[p])) { p=j; best=key; }
+            }
+            if(p==-1) { t++; continue; }
+            if(first[p]==-1) first[p]=t;
+            int run=rem[p];
+            System.out.println("P"+(p+1)+": "+t+"-"+(t+run));
+            t+=run; rem[p]-=run;
+            if(rem[p]==0) { ct[p]=t; done++; }
+        }
+        double sw=0,st=0,sr=0;
+        System.out.println("PID AT BT CT TAT WT RT");
+        for(int j=0;j&lt;n;j++) {
+            int tat=ct[j]-at[j],wt=tat-bt[j],rt=first[j]-at[j];
+            System.out.printf("%d %d %d %d %d %d %d%n",j+1,at[j],bt[j],ct[j],tat,wt,rt);
+            sw+=wt; st+=tat; sr+=rt;
+        }
+        System.out.printf("Average WT: %.2f TAT: %.2f RT: %.2f%n",sw/n,st/n,sr/n);
     }
-
-    double sw=0, st=0, sr=0;
-    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
-    for (int i=0; i&lt;n; i++) {
-        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
-        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
-             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
-        sw+=wt; st+=tat; sr+=rt;
-    }
-    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
-         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 sjf.cpp -o sjf
-./sjf</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac SJF.java
+java SJF</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
 0 5
 1 3
-2 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT: P2 AT BT: P3 AT BT: P1: 0-5
+2 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1: 0-5
 P3: 5-6
 P2: 6-9
 PID AT BT CT TAT WT RT
 1 0 5 5 5 0 0
 2 1 3 9 8 5 5
 3 2 1 6 4 3 3
-Average WT: 2.66667 TAT: 5.66667 RT: 2.66667</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ps -eo pid,comm,ni,pri,cls; man 7 sched</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.3 – SRTF (Preemptive SJF) srtf.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">16</span><span class="names"><span class="name">3.3 – SRTF (Preemptive SJF)</span><span class="fname">srtf.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Choose a ready process; idle if none has arrived.</p><div class="codehead"><strong>srtf.cpp</strong><button data-action="download" data-file="srtf.cpp">Download srtf.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int n, at[20], bt[20], rem[20], ct[20], first[20];
-    cout &lt;&lt; "Number of processes: ";
-    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
-    for (int i=0; i&lt;n; i++) {
-        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT: ";
-        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
-        rem[i]=bt[i]; first[i]=-1;
-    }
-    int t=0, done=0;
-    while (done&lt;n) {
-        int p=-1, best=0;
-        for (int i=0; i&lt;n; i++) {
-            if (at[i]&gt;t || rem[i]==0) continue;
-            int key=rem[i];
-            if (p==-1 || key&lt;best || (key==best &amp;&amp; at[i]&lt;at[p])) {
-                p=i; best=key;
-            }
+Average WT: 2.67 TAT: 5.67 RT: 2.67</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac SJF.java; java SJF; man java; man javac</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.3 – SRTF (Preemptive SJF) SRTF.java 3 · CPU scheduling Java"><div class="program-head"><span class="num">16</span><span class="names"><span class="name">3.3 – SRTF (Preemptive SJF)</span><span class="fname">SRTF.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Enter process count, then arrival and burst times.</p><div class="codehead"><strong>SRTF.java</strong><button data-action="download" data-file="SRTF.java">Download SRTF.java</button></div><pre class="source"><code>import java.util.*;
+public class SRTF {
+    public static void main(String[] args) throws Exception {
+        Scanner in=new Scanner(System.in);
+        int n=in.nextInt();
+        if(n&lt;1 || n&gt;20) return;
+        int[] at=new int[n],bt=new int[n],rem=new int[n],ct=new int[n],first=new int[n];
+        Arrays.fill(first,-1);
+        for(int j=0;j&lt;n;j++) {
+            at[j]=in.nextInt(); bt[j]=in.nextInt(); rem[j]=bt[j];
+            if(at[j]&lt;0 || bt[j]&lt;=0) return;
         }
-        if (p==-1) { t++; continue; }
-        if (first[p]==-1) first[p]=t;
-        int run=1;
-        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
-        t+=run; rem[p]-=run;
-        if (rem[p]==0) { ct[p]=t; done++; }
+        int t=0,done=0;
+        while(done&lt;n) {
+            int p=-1,best=0;
+            for(int j=0;j&lt;n;j++) {
+                if(at[j]&gt;t || rem[j]==0) continue;
+                int key=rem[j];
+                if(p==-1 || key&lt;best || (key==best &amp;&amp; at[j]&lt;at[p])) { p=j; best=key; }
+            }
+            if(p==-1) { t++; continue; }
+            if(first[p]==-1) first[p]=t;
+            int run=1;
+            System.out.println("P"+(p+1)+": "+t+"-"+(t+run));
+            t+=run; rem[p]-=run;
+            if(rem[p]==0) { ct[p]=t; done++; }
+        }
+        double sw=0,st=0,sr=0;
+        System.out.println("PID AT BT CT TAT WT RT");
+        for(int j=0;j&lt;n;j++) {
+            int tat=ct[j]-at[j],wt=tat-bt[j],rt=first[j]-at[j];
+            System.out.printf("%d %d %d %d %d %d %d%n",j+1,at[j],bt[j],ct[j],tat,wt,rt);
+            sw+=wt; st+=tat; sr+=rt;
+        }
+        System.out.printf("Average WT: %.2f TAT: %.2f RT: %.2f%n",sw/n,st/n,sr/n);
     }
-
-    double sw=0, st=0, sr=0;
-    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
-    for (int i=0; i&lt;n; i++) {
-        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
-        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
-             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
-        sw+=wt; st+=tat; sr+=rt;
-    }
-    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
-         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 srtf.cpp -o srtf
-./srtf</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac SRTF.java
+java SRTF</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
 0 5
 1 3
-2 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT: P2 AT BT: P3 AT BT: P1: 0-1
+2 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1: 0-1
 P2: 1-2
 P3: 2-3
 P2: 3-4
@@ -554,68 +425,59 @@ PID AT BT CT TAT WT RT
 1 0 5 9 9 4 0
 2 1 3 5 4 1 0
 3 2 1 3 1 0 0
-Average WT: 1.66667 TAT: 4.66667 RT: 0</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ps -eo pid,comm,ni,pri,cls; man 7 sched</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.4 – Round Robin scheduling (RR) rr.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">17</span><span class="names"><span class="name">3.4 – Round Robin scheduling (RR)</span><span class="fname">rr.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Circular ready queue. New arrivals join before requeueing the interrupted process.</p><div class="codehead"><strong>rr.cpp</strong><button data-action="download" data-file="rr.cpp">Download rr.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int n, at[20], bt[20], rem[20], ct[20], first[20];
-    cout &lt;&lt; "Number of processes: ";
-    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
-
-    for (int i=0; i&lt;n; i++) {
-        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT: ";
-        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
-        rem[i]=bt[i]; first[i]=-1;
-    }
-    int quantum;
-    cout &lt;&lt; "Quantum: ";
-    if (!(cin &gt;&gt; quantum) || quantum&lt;=0) return 1;
-    int q[21], f=0, r=0, order[20];
-    for (int i=0; i&lt;n; i++) order[i]=i;
-    // Sort process indices by arrival time, keeping their original IDs.
-    for (int i=1; i&lt;n; i++) {
-        int x=order[i], j=i-1;
-        while (j&gt;=0 &amp;&amp; at[order[j]]&gt;at[x]) {
-            order[j+1]=order[j]; j--;
+Average WT: 1.67 TAT: 4.67 RT: 0.00</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac SRTF.java; java SRTF; man java; man javac</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.4 – Round Robin scheduling (RR) RoundRobin.java 3 · CPU scheduling Java"><div class="program-head"><span class="num">17</span><span class="names"><span class="name">3.4 – Round Robin scheduling (RR)</span><span class="fname">RoundRobin.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Enter process count, then arrival and burst times. Then quantum.</p><div class="codehead"><strong>RoundRobin.java</strong><button data-action="download" data-file="RoundRobin.java">Download RoundRobin.java</button></div><pre class="source"><code>import java.util.*;
+public class RoundRobin {
+    static void add(Queue&lt;Integer&gt; q,boolean[] added,int[] at,int t) {
+        while(true) {
+            int p=-1;
+            for(int j=0;j&lt;at.length;j++)
+                if(!added[j] &amp;&amp; at[j]&lt;=t &amp;&amp; (p==-1 || at[j]&lt;at[p])) p=j;
+            if(p==-1) return;
+            q.add(p); added[p]=true;
         }
-        order[j+1]=x;
     }
-    int t=0, next=0;
-    while (next&lt;n || f!=r) {
-        if (f==r &amp;&amp; t&lt;at[order[next]]) t=at[order[next]];
-        while (next&lt;n &amp;&amp; at[order[next]]&lt;=t) {
-            q[r]=order[next++]; r=(r+1)%21;
+    public static void main(String[] args) throws Exception {
+        Scanner in=new Scanner(System.in);
+        int n=in.nextInt();
+        if(n&lt;1 || n&gt;20) return;
+        int[] at=new int[n],bt=new int[n],rem=new int[n],ct=new int[n],first=new int[n];
+        Arrays.fill(first,-1);
+        for(int j=0;j&lt;n;j++) {
+            at[j]=in.nextInt(); bt[j]=in.nextInt(); rem[j]=bt[j];
+            if(at[j]&lt;0 || bt[j]&lt;=0) return;
         }
-        int p=q[f]; f=(f+1)%21;
-        if (first[p]==-1) first[p]=t;
-        int run=rem[p]&lt;quantum ? rem[p] : quantum;
-        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
-        t+=run; rem[p]-=run;
-        // New arrivals join before the interrupted process.
-        while (next&lt;n &amp;&amp; at[order[next]]&lt;=t) {
-            q[r]=order[next++]; r=(r+1)%21;
+        int quantum=in.nextInt();
+        if(quantum&lt;=0) return;
+        Queue&lt;Integer&gt; q=new LinkedList&lt;&gt;();
+        boolean[] added=new boolean[n];
+        int t=0,done=0;
+        while(done&lt;n) {
+            add(q,added,at,t);
+            if(q.isEmpty()) { t++; continue; }
+            int p=q.remove();
+            if(first[p]==-1) first[p]=t;
+            int run=Math.min(quantum,rem[p]);
+            System.out.println("P"+(p+1)+": "+t+"-"+(t+run));
+            t+=run; rem[p]-=run;
+            add(q,added,at,t);
+            if(rem[p]==0) { ct[p]=t; done++; } else q.add(p);
         }
-        if (rem[p]&gt;0) { q[r]=p; r=(r+1)%21; }
-        else ct[p]=t;
+        double sw=0,st=0,sr=0;
+        System.out.println("PID AT BT CT TAT WT RT");
+        for(int j=0;j&lt;n;j++) {
+            int tat=ct[j]-at[j],wt=tat-bt[j],rt=first[j]-at[j];
+            System.out.printf("%d %d %d %d %d %d %d%n",j+1,at[j],bt[j],ct[j],tat,wt,rt);
+            sw+=wt; st+=tat; sr+=rt;
+        }
+        System.out.printf("Average WT: %.2f TAT: %.2f RT: %.2f%n",sw/n,st/n,sr/n);
     }
-
-    double sw=0, st=0, sr=0;
-    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
-    for (int i=0; i&lt;n; i++) {
-        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
-        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
-             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
-        sw+=wt; st+=tat; sr+=rt;
-    }
-    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
-         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 rr.cpp -o rr
-./rr</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac RoundRobin.java
+java RoundRobin</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
 0 5
 1 3
 2 1
-2</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT: P2 AT BT: P3 AT BT: Quantum: P1: 0-2
+2</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1: 0-2
 P2: 2-4
 P3: 4-5
 P1: 5-7
@@ -625,106 +487,98 @@ PID AT BT CT TAT WT RT
 1 0 5 9 9 4 0
 2 1 3 8 7 4 1
 3 2 1 5 3 2 2
-Average WT: 3.33333 TAT: 6.33333 RT: 1</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 7 sched; chrt -m</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.5 – Non-preemptive Priority scheduling priority.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">18</span><span class="names"><span class="name">3.5 – Non-preemptive Priority scheduling</span><span class="fname">priority.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Smaller priority number is higher priority.</p><div class="codehead"><strong>priority.cpp</strong><button data-action="download" data-file="priority.cpp">Download priority.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int n, at[20], bt[20], rem[20], ct[20], first[20];
-    cout &lt;&lt; "Number of processes: ";
-    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
-    int pr[20];
-    for (int i=0; i&lt;n; i++) {
-        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT Priority: ";
-        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i] &gt;&gt; pr[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
-        rem[i]=bt[i]; first[i]=-1;
-    }
-    int t=0, done=0;
-    while (done&lt;n) {
-        int p=-1, best=0;
-        for (int i=0; i&lt;n; i++) {
-            if (at[i]&gt;t || rem[i]==0) continue;
-            int key=pr[i];
-            if (p==-1 || key&lt;best || (key==best &amp;&amp; at[i]&lt;at[p])) {
-                p=i; best=key;
-            }
+Average WT: 3.33 TAT: 6.33 RT: 1.00</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac RoundRobin.java; java RoundRobin; man java; man javac</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.5 – Non-preemptive Priority scheduling Priority.java 3 · CPU scheduling Java"><div class="program-head"><span class="num">18</span><span class="names"><span class="name">3.5 – Non-preemptive Priority scheduling</span><span class="fname">Priority.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Enter process count, then arrival and burst times and priority (smaller number = higher priority).</p><div class="codehead"><strong>Priority.java</strong><button data-action="download" data-file="Priority.java">Download Priority.java</button></div><pre class="source"><code>import java.util.*;
+public class Priority {
+    public static void main(String[] args) throws Exception {
+        Scanner in=new Scanner(System.in);
+        int n=in.nextInt();
+        if(n&lt;1 || n&gt;20) return;
+        int[] at=new int[n],bt=new int[n],rem=new int[n],ct=new int[n],first=new int[n],pr=new int[n];
+        Arrays.fill(first,-1);
+        for(int j=0;j&lt;n;j++) {
+            at[j]=in.nextInt(); bt[j]=in.nextInt(); rem[j]=bt[j];
+            if(at[j]&lt;0 || bt[j]&lt;=0) return;
+            pr[j]=in.nextInt();
         }
-        if (p==-1) { t++; continue; }
-        if (first[p]==-1) first[p]=t;
-        int run=rem[p];
-        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
-        t+=run; rem[p]-=run;
-        if (rem[p]==0) { ct[p]=t; done++; }
+        int t=0,done=0;
+        while(done&lt;n) {
+            int p=-1,best=0;
+            for(int j=0;j&lt;n;j++) {
+                if(at[j]&gt;t || rem[j]==0) continue;
+                int key=pr[j];
+                if(p==-1 || key&lt;best || (key==best &amp;&amp; at[j]&lt;at[p])) { p=j; best=key; }
+            }
+            if(p==-1) { t++; continue; }
+            if(first[p]==-1) first[p]=t;
+            int run=rem[p];
+            System.out.println("P"+(p+1)+": "+t+"-"+(t+run));
+            t+=run; rem[p]-=run;
+            if(rem[p]==0) { ct[p]=t; done++; }
+        }
+        double sw=0,st=0,sr=0;
+        System.out.println("PID AT BT CT TAT WT RT");
+        for(int j=0;j&lt;n;j++) {
+            int tat=ct[j]-at[j],wt=tat-bt[j],rt=first[j]-at[j];
+            System.out.printf("%d %d %d %d %d %d %d%n",j+1,at[j],bt[j],ct[j],tat,wt,rt);
+            sw+=wt; st+=tat; sr+=rt;
+        }
+        System.out.printf("Average WT: %.2f TAT: %.2f RT: %.2f%n",sw/n,st/n,sr/n);
     }
-
-    double sw=0, st=0, sr=0;
-    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
-    for (int i=0; i&lt;n; i++) {
-        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
-        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
-             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
-        sw+=wt; st+=tat; sr+=rt;
-    }
-    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
-         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 priority.cpp -o priority
-./priority</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac Priority.java
+java Priority</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
 0 5 3
 1 3 2
-2 1 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT Priority: P2 AT BT Priority: P3 AT BT Priority: P1: 0-5
+2 1 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1: 0-5
 P3: 5-6
 P2: 6-9
 PID AT BT CT TAT WT RT
 1 0 5 5 5 0 0
 2 1 3 9 8 5 5
 3 2 1 6 4 3 3
-Average WT: 2.66667 TAT: 5.66667 RT: 2.66667</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ps -eo pid,comm,ni,pri,cls; man 7 sched</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.6 – Preemptive Priority scheduling preemptive_priority.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">19</span><span class="names"><span class="name">3.6 – Preemptive Priority scheduling</span><span class="fname">preemptive_priority.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Smaller priority number is higher priority.</p><div class="codehead"><strong>preemptive_priority.cpp</strong><button data-action="download" data-file="preemptive_priority.cpp">Download preemptive_priority.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int n, at[20], bt[20], rem[20], ct[20], first[20];
-    cout &lt;&lt; "Number of processes: ";
-    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
-    int pr[20];
-    for (int i=0; i&lt;n; i++) {
-        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT Priority: ";
-        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i] &gt;&gt; pr[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
-        rem[i]=bt[i]; first[i]=-1;
-    }
-    int t=0, done=0;
-    while (done&lt;n) {
-        int p=-1, best=0;
-        for (int i=0; i&lt;n; i++) {
-            if (at[i]&gt;t || rem[i]==0) continue;
-            int key=pr[i];
-            if (p==-1 || key&lt;best || (key==best &amp;&amp; at[i]&lt;at[p])) {
-                p=i; best=key;
-            }
+Average WT: 2.67 TAT: 5.67 RT: 2.67</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac Priority.java; java Priority; man java; man javac</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.6 – Preemptive Priority scheduling PreemptivePriority.java 3 · CPU scheduling Java"><div class="program-head"><span class="num">19</span><span class="names"><span class="name">3.6 – Preemptive Priority scheduling</span><span class="fname">PreemptivePriority.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Enter process count, then arrival and burst times and priority (smaller number = higher priority).</p><div class="codehead"><strong>PreemptivePriority.java</strong><button data-action="download" data-file="PreemptivePriority.java">Download PreemptivePriority.java</button></div><pre class="source"><code>import java.util.*;
+public class PreemptivePriority {
+    public static void main(String[] args) throws Exception {
+        Scanner in=new Scanner(System.in);
+        int n=in.nextInt();
+        if(n&lt;1 || n&gt;20) return;
+        int[] at=new int[n],bt=new int[n],rem=new int[n],ct=new int[n],first=new int[n],pr=new int[n];
+        Arrays.fill(first,-1);
+        for(int j=0;j&lt;n;j++) {
+            at[j]=in.nextInt(); bt[j]=in.nextInt(); rem[j]=bt[j];
+            if(at[j]&lt;0 || bt[j]&lt;=0) return;
+            pr[j]=in.nextInt();
         }
-        if (p==-1) { t++; continue; }
-        if (first[p]==-1) first[p]=t;
-        int run=1;
-        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
-        t+=run; rem[p]-=run;
-        if (rem[p]==0) { ct[p]=t; done++; }
+        int t=0,done=0;
+        while(done&lt;n) {
+            int p=-1,best=0;
+            for(int j=0;j&lt;n;j++) {
+                if(at[j]&gt;t || rem[j]==0) continue;
+                int key=pr[j];
+                if(p==-1 || key&lt;best || (key==best &amp;&amp; at[j]&lt;at[p])) { p=j; best=key; }
+            }
+            if(p==-1) { t++; continue; }
+            if(first[p]==-1) first[p]=t;
+            int run=1;
+            System.out.println("P"+(p+1)+": "+t+"-"+(t+run));
+            t+=run; rem[p]-=run;
+            if(rem[p]==0) { ct[p]=t; done++; }
+        }
+        double sw=0,st=0,sr=0;
+        System.out.println("PID AT BT CT TAT WT RT");
+        for(int j=0;j&lt;n;j++) {
+            int tat=ct[j]-at[j],wt=tat-bt[j],rt=first[j]-at[j];
+            System.out.printf("%d %d %d %d %d %d %d%n",j+1,at[j],bt[j],ct[j],tat,wt,rt);
+            sw+=wt; st+=tat; sr+=rt;
+        }
+        System.out.printf("Average WT: %.2f TAT: %.2f RT: %.2f%n",sw/n,st/n,sr/n);
     }
-
-    double sw=0, st=0, sr=0;
-    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
-    for (int i=0; i&lt;n; i++) {
-        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
-        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
-             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
-        sw+=wt; st+=tat; sr+=rt;
-    }
-    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
-         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 preemptive_priority.cpp -o preemptive_priority
-./preemptive_priority</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac PreemptivePriority.java
+java PreemptivePriority</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
 0 5 3
 1 3 2
-2 1 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT Priority: P2 AT BT Priority: P3 AT BT Priority: P1: 0-1
+2 1 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1: 0-1
 P2: 1-2
 P3: 2-3
 P2: 3-4
@@ -737,57 +591,51 @@ PID AT BT CT TAT WT RT
 1 0 5 9 9 4 0
 2 1 3 5 4 1 0
 3 2 1 3 1 0 0
-Average WT: 1.66667 TAT: 4.66667 RT: 0</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ps -eo pid,comm,ni,pri,cls; man 7 sched</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.7 – Combined FCFS, SJF, SRTF and Priority scheduler scheduler.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">20</span><span class="names"><span class="name">3.7 – Combined FCFS, SJF, SRTF and Priority scheduler</span><span class="fname">scheduler.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Five modes use the same ready-process selection loop; only the selection key and run length change. Enter priority for each process in every mode.</p><div class="codehead"><strong>scheduler.cpp</strong><button data-action="download" data-file="scheduler.cpp">Download scheduler.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int n, at[20], bt[20], rem[20], ct[20], first[20];
-    cout &lt;&lt; "Number of processes: ";
-    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
-    int pr[20];
-    for (int i=0; i&lt;n; i++) {
-        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT Priority: ";
-        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i] &gt;&gt; pr[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
-        rem[i]=bt[i]; first[i]=-1;
-    }
-    int mode;
-    cout &lt;&lt; "1.FCFS 2.SJF 3.SRTF 4.Priority 5.Preemptive Priority: ";
-    if (!(cin &gt;&gt; mode) || mode&lt;1 || mode&gt;5) return 1;
-    int t=0, done=0;
-    while (done&lt;n) {
-        int p=-1, best=0;
-        for (int i=0; i&lt;n; i++) {
-            if (at[i]&gt;t || rem[i]==0) continue;
-            int key = mode==1 ? at[i] : mode==2 ? bt[i] : mode==3 ? rem[i] : pr[i];
-            if (p==-1 || key&lt;best || (key==best &amp;&amp; at[i]&lt;at[p])) {
-                p=i; best=key;
-            }
+Average WT: 1.67 TAT: 4.67 RT: 0.00</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac PreemptivePriority.java; java PreemptivePriority; man java; man javac</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.7 – Combined FCFS, SJF, SRTF and Priority scheduler Scheduler.java 3 · CPU scheduling Java"><div class="program-head"><span class="num">20</span><span class="names"><span class="name">3.7 – Combined FCFS, SJF, SRTF and Priority scheduler</span><span class="fname">Scheduler.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Enter process count, then arrival and burst times and priority (smaller number = higher priority). Then mode: 1 FCFS, 2 SJF, 3 SRTF, 4 Priority, 5 Preemptive Priority.</p><div class="codehead"><strong>Scheduler.java</strong><button data-action="download" data-file="Scheduler.java">Download Scheduler.java</button></div><pre class="source"><code>import java.util.*;
+public class Scheduler {
+    public static void main(String[] args) throws Exception {
+        Scanner in=new Scanner(System.in);
+        int n=in.nextInt();
+        if(n&lt;1 || n&gt;20) return;
+        int[] at=new int[n],bt=new int[n],rem=new int[n],ct=new int[n],first=new int[n],pr=new int[n];
+        Arrays.fill(first,-1);
+        for(int j=0;j&lt;n;j++) {
+            at[j]=in.nextInt(); bt[j]=in.nextInt(); rem[j]=bt[j];
+            if(at[j]&lt;0 || bt[j]&lt;=0) return;
+            pr[j]=in.nextInt();
         }
-        if (p==-1) { t++; continue; }
-        if (first[p]==-1) first[p]=t;
-        int run=(mode==3 || mode==5) ? 1 : rem[p];
-        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
-        t+=run; rem[p]-=run;
-        if (rem[p]==0) { ct[p]=t; done++; }
+        int mode=in.nextInt(); if(mode&lt;1||mode&gt;5) return;
+        int t=0,done=0;
+        while(done&lt;n) {
+            int p=-1,best=0;
+            for(int j=0;j&lt;n;j++) {
+                if(at[j]&gt;t || rem[j]==0) continue;
+                int key=mode==1?at[j]:mode==2?bt[j]:mode==3?rem[j]:pr[j];
+                if(p==-1 || key&lt;best || (key==best &amp;&amp; at[j]&lt;at[p])) { p=j; best=key; }
+            }
+            if(p==-1) { t++; continue; }
+            if(first[p]==-1) first[p]=t;
+            int run=mode==3||mode==5?1:rem[p];
+            System.out.println("P"+(p+1)+": "+t+"-"+(t+run));
+            t+=run; rem[p]-=run;
+            if(rem[p]==0) { ct[p]=t; done++; }
+        }
+        double sw=0,st=0,sr=0;
+        System.out.println("PID AT BT CT TAT WT RT");
+        for(int j=0;j&lt;n;j++) {
+            int tat=ct[j]-at[j],wt=tat-bt[j],rt=first[j]-at[j];
+            System.out.printf("%d %d %d %d %d %d %d%n",j+1,at[j],bt[j],ct[j],tat,wt,rt);
+            sw+=wt; st+=tat; sr+=rt;
+        }
+        System.out.printf("Average WT: %.2f TAT: %.2f RT: %.2f%n",sw/n,st/n,sr/n);
     }
-
-    double sw=0, st=0, sr=0;
-    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
-    for (int i=0; i&lt;n; i++) {
-        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
-        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
-             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
-        sw+=wt; st+=tat; sr+=rt;
-    }
-    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
-         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 scheduler.cpp -o scheduler
-./scheduler</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac Scheduler.java
+java Scheduler</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
 0 5 3
 1 3 2
 2 1 1
-3</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT Priority: P2 AT BT Priority: P3 AT BT Priority: 1.FCFS 2.SJF 3.SRTF 4.Priority 5.Preemptive Priority: P1: 0-1
+3</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1: 0-1
 P2: 1-2
 P3: 2-3
 P2: 3-4
@@ -800,75 +648,51 @@ PID AT BT CT TAT WT RT
 1 0 5 9 9 4 0
 2 1 3 5 4 1 0
 3 2 1 3 1 0 0
-Average WT: 1.66667 TAT: 4.66667 RT: 0</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ps -eo pid,comm,ni,pri,cls; man 7 sched</pre></div></article></section><section class="group" data-group="4 · Synchronization"><h2>4 · Synchronization</h2><article class="program" data-group="4 · Synchronization" data-name="4 – Reader-Writer using mutex, semaphore and condition variable readerwriter.cpp 4 · Synchronization C++"><div class="program-head"><span class="num">21</span><span class="names"><span class="name">4 – Reader-Writer using mutex, semaphore and condition variable</span><span class="fname">readerwriter.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Five readers and three writers. First reader acquires, last reader releases. Waiting writers get preference. Output order varies.</p><div class="codehead"><strong>readerwriter.cpp</strong><button data-action="download" data-file="readerwriter.cpp">Download readerwriter.cpp</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;pthread.h&gt;
-#include &lt;semaphore.h&gt;
-
-int data=0, readers=0, waiting=0;
-bool writing=false;
-pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;
-pthread_cond_t cond=PTHREAD_COND_INITIALIZER;
-sem_t resource;
-
-void* reader(void* arg)
-{
-    pthread_mutex_lock(&amp;lock);
-    while (writing || waiting&gt;0)
-        pthread_cond_wait(&amp;cond,&amp;lock);
-    readers++;
-    if (readers==1) sem_wait(&amp;resource);
-    pthread_mutex_unlock(&amp;lock);
-
-    printf("Reader reads: %d\n",data);
-
-    pthread_mutex_lock(&amp;lock);
-    readers--;
-    if (readers==0) {
-        sem_post(&amp;resource);
-        pthread_cond_broadcast(&amp;cond);
+Average WT: 1.67 TAT: 4.67 RT: 0.00</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac Scheduler.java; java Scheduler; man java; man javac</pre></div></article></section><section class="group" data-group="4 · Synchronization"><h2>4 · Synchronization</h2><article class="program" data-group="4 · Synchronization" data-name="4 – Reader-Writer using mutex, semaphore and condition variable ReaderWriter.java 4 · Synchronization Java"><div class="program-head"><span class="num">21</span><span class="names"><span class="name">4 – Reader-Writer using mutex, semaphore and condition variable</span><span class="fname">ReaderWriter.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Java mutex (ReentrantLock), semaphore and condition variable. Thread output order can vary.</p><div class="codehead"><strong>ReaderWriter.java</strong><button data-action="download" data-file="ReaderWriter.java">Download ReaderWriter.java</button></div><pre class="source"><code>import java.util.concurrent.*;
+import java.util.concurrent.locks.*;
+public class ReaderWriter {
+    static int data=0,readers=0,waiting=0;
+    static boolean writing=false;
+    static ReentrantLock lock=new ReentrantLock();
+    static Condition changed=lock.newCondition();
+    static Semaphore resource=new Semaphore(1);
+    public static void main(String[] args) throws Exception {
+        Thread[] threads=new Thread[8];
+        for(int i=0;i&lt;8;i++) {
+            final boolean reader=i&lt;5;
+            threads[i]=new Thread(()-&gt;{
+                lock.lock();
+                try {
+                    if(reader) {
+                        while(writing || waiting&gt;0) changed.awaitUninterruptibly();
+                        if(++readers==1) resource.acquireUninterruptibly();
+                    } else {
+                        waiting++;
+                        while(readers&gt;0 || writing) changed.awaitUninterruptibly();
+                        waiting--; writing=true;
+                    }
+                } finally { lock.unlock(); }
+                if(reader) System.out.println("Reader reads: "+data);
+                else {
+                    resource.acquireUninterruptibly();
+                    System.out.println("Writer writes: "+(++data));
+                    resource.release();
+                }
+                lock.lock();
+                try {
+                    if(reader) { if(--readers==0) resource.release(); }
+                    else writing=false;
+                    changed.signalAll();
+                } finally { lock.unlock(); }
+            });
+            threads[i].start();
+        }
+        for(Thread t:threads) t.join();
+        System.out.println("Final data: "+data);
     }
-    pthread_mutex_unlock(&amp;lock);
-    return NULL;
 }
-
-void* writer(void* arg)
-{
-    pthread_mutex_lock(&amp;lock);
-    waiting++;
-    while (readers&gt;0 || writing)
-        pthread_cond_wait(&amp;cond,&amp;lock);
-    waiting--;
-    writing=true;
-    pthread_mutex_unlock(&amp;lock);
-
-    sem_wait(&amp;resource);
-    data++;
-    printf("Writer writes: %d\n",data);
-    sem_post(&amp;resource);
-
-    pthread_mutex_lock(&amp;lock);
-    writing=false;
-    pthread_cond_broadcast(&amp;cond);
-    pthread_mutex_unlock(&amp;lock);
-    return NULL;
-}
-
-int main()
-{
-    pthread_t r[5], w[3];
-    sem_init(&amp;resource,0,1);
-    for (int i=0;i&lt;5;i++) pthread_create(&amp;r[i],NULL,reader,NULL);
-    for (int i=0;i&lt;3;i++) pthread_create(&amp;w[i],NULL,writer,NULL);
-    for (int i=0;i&lt;5;i++) pthread_join(r[i],NULL);
-    for (int i=0;i&lt;3;i++) pthread_join(w[i],NULL);
-    printf("Final data: %d\n",data);
-    sem_destroy(&amp;resource);
-    pthread_mutex_destroy(&amp;lock);
-    pthread_cond_destroy(&amp;cond);
-    return 0;
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 readerwriter.cpp -o readerwriter -pthread
-./readerwriter</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Reader reads: 0
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac ReaderWriter.java
+java ReaderWriter</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Reader reads: 0
 Reader reads: 0
 Reader reads: 0
 Reader reads: 0
@@ -876,37 +700,30 @@ Reader reads: 0
 Writer writes: 1
 Writer writes: 2
 Writer writes: 3
-Final data: 3</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 3 pthread_create; man 3 pthread_cond_wait; man 3 sem_wait</pre></div></article><article class="program" data-group="4 · Synchronization" data-name="4 – Reader-Writer using built-in read/write lock (alternative) rwlock.cpp 4 · Synchronization C++"><div class="program-head"><span class="num">22</span><span class="names"><span class="name">4 – Reader-Writer using built-in read/write lock (alternative)</span><span class="fname">rwlock.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Short alternative only; use the previous version if all three synchronization mechanisms are required.</p><div class="codehead"><strong>rwlock.cpp</strong><button data-action="download" data-file="rwlock.cpp">Download rwlock.cpp</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;pthread.h&gt;
-int data=0;
-pthread_rwlock_t rw=PTHREAD_RWLOCK_INITIALIZER;
-void* reader(void* arg)
-{
-    pthread_rwlock_rdlock(&amp;rw);
-    printf("Reading: %d\n",data);
-    pthread_rwlock_unlock(&amp;rw);
-    return NULL;
+Final data: 3</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac ReaderWriter.java; java ReaderWriter; man java; man javac</pre></div></article><article class="program" data-group="4 · Synchronization" data-name="4 – Reader-Writer using built-in read/write lock (alternative) RWLock.java 4 · Synchronization Java"><div class="program-head"><span class="num">22</span><span class="names"><span class="name">4 – Reader-Writer using built-in read/write lock (alternative)</span><span class="fname">RWLock.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Built-in Java read/write lock; thread output order can vary.</p><div class="codehead"><strong>RWLock.java</strong><button data-action="download" data-file="RWLock.java">Download RWLock.java</button></div><pre class="source"><code>import java.util.concurrent.locks.*;
+public class RWLock {
+    static int data=0;
+    public static void main(String[] args) throws Exception {
+        ReentrantReadWriteLock rw=new ReentrantReadWriteLock();
+        Thread[] threads=new Thread[8];
+        for(int i=0;i&lt;8;i++) {
+            final boolean reader=i&lt;5;
+            threads[i]=new Thread(()-&gt;{
+                Lock lock=reader?rw.readLock():rw.writeLock();
+                lock.lock();
+                try {
+                    if(reader) System.out.println("Reading: "+data);
+                    else System.out.println("Writing: "+(++data));
+                } finally { lock.unlock(); }
+            });
+            threads[i].start();
+        }
+        for(Thread t:threads) t.join();
+        System.out.println("Final data: "+data);
+    }
 }
-void* writer(void* arg)
-{
-    pthread_rwlock_wrlock(&amp;rw);
-    data++;
-    printf("Writing: %d\n",data);
-    pthread_rwlock_unlock(&amp;rw);
-    return NULL;
-}
-int main()
-{
-    pthread_t r[5],w[3];
-    for (int i=0;i&lt;5;i++) pthread_create(&amp;r[i],NULL,reader,NULL);
-    for (int i=0;i&lt;3;i++) pthread_create(&amp;w[i],NULL,writer,NULL);
-    for (int i=0;i&lt;5;i++) pthread_join(r[i],NULL);
-    for (int i=0;i&lt;3;i++) pthread_join(w[i],NULL);
-    pthread_rwlock_destroy(&amp;rw);
-    printf("Final data: %d\n",data);
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 rwlock.cpp -o rwlock -pthread
-./rwlock</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Reading: 0
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac RWLock.java
+java RWLock</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Reading: 0
 Reading: 0
 Reading: 0
 Reading: 0
@@ -914,346 +731,289 @@ Reading: 0
 Writing: 1
 Writing: 2
 Writing: 3
-Final data: 3</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 3 pthread_rwlock_rdlock</pre></div></article></section><section class="group" data-group="5 · Deadlock avoidance"><h2>5 · Deadlock avoidance</h2><article class="program" data-group="5 · Deadlock avoidance" data-name="5 – Banker’s algorithm: increase/decrease Available banker.cpp 5 · Deadlock avoidance C++"><div class="program-head"><span class="num">23</span><span class="names"><span class="name">5 – Banker’s algorithm: increase/decrease Available</span><span class="fname">banker.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Need = Max − Allocation. Try 1 then 1 0 0 for safe addition; 2 then 3 3 2 for unsafe removal.</p><div class="codehead"><strong>banker.cpp</strong><button data-action="download" data-file="banker.cpp">Download banker.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int alloc[5][3]={{0,1,0},{2,0,0},{3,0,2},{2,1,1},{0,0,2}};
-int maximum[5][3]={{7,5,3},{3,2,2},{9,0,2},{2,2,2},{4,3,3}};
-
-bool safe(int available[])
-{
-    int work[3],seq[5],count=0;
-    bool finish[5]={false};
-    for (int j=0;j&lt;3;j++) work[j]=available[j];
-    while (count&lt;5) {
-        bool found=false;
-        for (int i=0;i&lt;5;i++) {
-            if (finish[i]) continue;
-            int j;
-            for (j=0;j&lt;3;j++) {
-                int need=maximum[i][j]-alloc[i][j];
-                if (need&gt;work[j]) break;
-            }
-            if (j==3) {
-                for (int k=0;k&lt;3;k++) work[k]+=alloc[i][k];
-                finish[i]=true; seq[count++]=i; found=true;
-            }
-        }
-        if (!found) return false;
-    }
-    for (int i=0;i&lt;5;i++) cout &lt;&lt; "P" &lt;&lt; seq[i] &lt;&lt; ' ';
-    cout &lt;&lt; '\n';
-    return true;
-}
-int main()
-{
-    int av[]={3,3,2}, temp[3], change, ch;
-    cout &lt;&lt; "Initial safe sequence: "; safe(av);
-    cout &lt;&lt; "1.Increase 2.Decrease: ";
-    if (!(cin&gt;&gt;ch) || (ch!=1 &amp;&amp; ch!=2)) return 1;
-    cout &lt;&lt; "Enter change in A B C: ";
-    for (int j=0;j&lt;3;j++) {
-        if (!(cin&gt;&gt;change) || change&lt;0) return 1;
-        temp[j]=av[j]+(ch==1 ? change : -change);
-        if (temp[j]&lt;0) { cout&lt;&lt;"Resources not available\n"; return 0; }
-    }
-    if (safe(temp)) {
-        for (int j=0;j&lt;3;j++) av[j]=temp[j];
-        cout &lt;&lt; "Safe: change accepted\n";
-    } else cout &lt;&lt; "Unsafe: change rejected\n";
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 banker.cpp -o banker
-./banker</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>2
-3 3 2</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Initial safe sequence: P1 P3 P4 P0 P2 
-1.Increase 2.Decrease: Enter change in A B C: Unsafe: change rejected</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">No standard Linux command for this classroom simulation.</pre></div></article></section><section class="group" data-group="6 · Virtual memory"><h2>6 · Virtual memory</h2><article class="program" data-group="6 · Virtual memory" data-name="6.1 – FIFO page replacement fifo.cpp 6 · Virtual memory C++"><div class="program-head"><span class="num">24</span><span class="names"><span class="name">6.1 – FIFO page replacement</span><span class="fname">fifo.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Reference string: 1 2 3 4 1 2 5 1 2 3 4 5. FIFO: 9 faults with 3 frames, 10 with 4 (Belady’s anomaly).</p><div class="codehead"><strong>fifo.cpp</strong><button data-action="download" data-file="fifo.cpp">Download fifo.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int pages[]={1,2,3,4,1,2,5,1,2,3,4,5};
-    int frame[10], last[10], m, faults=0, pos=0;
-    cout &lt;&lt; "Number of frames: ";
-    if (!(cin&gt;&gt;m) || m&lt;1 || m&gt;10) return 1;
-    for (int j=0;j&lt;m;j++) frame[j]=last[j]=-1;
-    for (int i=0;i&lt;12;i++) {
-        int index=-1;
-        for (int j=0;j&lt;m;j++)
-            if (frame[j]==pages[i]) index=j;
-        bool hit=index!=-1;
-        if (!hit) {
-            faults++;
-            for (int j=0;j&lt;m;j++)
-                if (frame[j]==-1) { index=j; break; }
-            if (index==-1) {
-                index=pos;
-            }
-            frame[index]=pages[i];
-            pos=(index+1)%m;
-        }
-        last[index]=i;
-        cout &lt;&lt; pages[i] &lt;&lt; ": ";
-        for (int j=0;j&lt;m;j++) cout &lt;&lt; frame[j] &lt;&lt; ' ';
-        cout &lt;&lt; (hit ? "Hit" : "Fault") &lt;&lt; '\n';
-    }
-    cout &lt;&lt; "Faults: " &lt;&lt; faults &lt;&lt; " Hits: " &lt;&lt; 12-faults &lt;&lt; '\n';
-    cout &lt;&lt; "Hit ratio: " &lt;&lt; (12-faults)*100.0/12 &lt;&lt; "%\n";
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 fifo.cpp -o fifo
-./fifo</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of frames: 1: 1 -1 -1 Fault
-2: 1 2 -1 Fault
-3: 1 2 3 Fault
-4: 4 2 3 Fault
-1: 4 1 3 Fault
-2: 4 1 2 Fault
-5: 5 1 2 Fault
-1: 5 1 2 Hit
-2: 5 1 2 Hit
-3: 5 3 2 Fault
-4: 5 3 4 Fault
-5: 5 3 4 Hit
-Faults: 9 Hits: 3
-Hit ratio: 25%</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">free -h; vmstat; cat /proc/meminfo</pre></div></article><article class="program" data-group="6 · Virtual memory" data-name="6.2 – LRU page replacement lru.cpp 6 · Virtual memory C++"><div class="program-head"><span class="num">25</span><span class="names"><span class="name">6.2 – LRU page replacement</span><span class="fname">lru.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Reference string: 1 2 3 4 1 2 5 1 2 3 4 5. FIFO: 9 faults with 3 frames, 10 with 4 (Belady’s anomaly).</p><div class="codehead"><strong>lru.cpp</strong><button data-action="download" data-file="lru.cpp">Download lru.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int pages[]={1,2,3,4,1,2,5,1,2,3,4,5};
-    int frame[10], last[10], m, faults=0, pos=0;
-    cout &lt;&lt; "Number of frames: ";
-    if (!(cin&gt;&gt;m) || m&lt;1 || m&gt;10) return 1;
-    for (int j=0;j&lt;m;j++) frame[j]=last[j]=-1;
-    for (int i=0;i&lt;12;i++) {
-        int index=-1;
-        for (int j=0;j&lt;m;j++)
-            if (frame[j]==pages[i]) index=j;
-        bool hit=index!=-1;
-        if (!hit) {
-            faults++;
-            for (int j=0;j&lt;m;j++)
-                if (frame[j]==-1) { index=j; break; }
-            if (index==-1) {
-                index=0;
-                for (int j=1;j&lt;m;j++)
-                    if (last[j]&lt;last[index]) index=j;
-            }
-            frame[index]=pages[i];
-        }
-        last[index]=i;
-        cout &lt;&lt; pages[i] &lt;&lt; ": ";
-        for (int j=0;j&lt;m;j++) cout &lt;&lt; frame[j] &lt;&lt; ' ';
-        cout &lt;&lt; (hit ? "Hit" : "Fault") &lt;&lt; '\n';
-    }
-    cout &lt;&lt; "Faults: " &lt;&lt; faults &lt;&lt; " Hits: " &lt;&lt; 12-faults &lt;&lt; '\n';
-    cout &lt;&lt; "Hit ratio: " &lt;&lt; (12-faults)*100.0/12 &lt;&lt; "%\n";
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 lru.cpp -o lru
-./lru</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of frames: 1: 1 -1 -1 Fault
-2: 1 2 -1 Fault
-3: 1 2 3 Fault
-4: 4 2 3 Fault
-1: 4 1 3 Fault
-2: 4 1 2 Fault
-5: 5 1 2 Fault
-1: 5 1 2 Hit
-2: 5 1 2 Hit
-3: 3 1 2 Fault
-4: 3 4 2 Fault
-5: 3 4 5 Fault
-Faults: 10 Hits: 2
-Hit ratio: 16.6667%</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">free -h; vmstat; cat /proc/meminfo</pre></div></article><article class="program" data-group="6 · Virtual memory" data-name="6.3 – Optimal page replacement optimal.cpp 6 · Virtual memory C++"><div class="program-head"><span class="num">26</span><span class="names"><span class="name">6.3 – Optimal page replacement</span><span class="fname">optimal.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Reference string: 1 2 3 4 1 2 5 1 2 3 4 5. FIFO: 9 faults with 3 frames, 10 with 4 (Belady’s anomaly).</p><div class="codehead"><strong>optimal.cpp</strong><button data-action="download" data-file="optimal.cpp">Download optimal.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int pages[]={1,2,3,4,1,2,5,1,2,3,4,5};
-    int frame[10], last[10], m, faults=0, pos=0;
-    cout &lt;&lt; "Number of frames: ";
-    if (!(cin&gt;&gt;m) || m&lt;1 || m&gt;10) return 1;
-    for (int j=0;j&lt;m;j++) frame[j]=last[j]=-1;
-    for (int i=0;i&lt;12;i++) {
-        int index=-1;
-        for (int j=0;j&lt;m;j++)
-            if (frame[j]==pages[i]) index=j;
-        bool hit=index!=-1;
-        if (!hit) {
-            faults++;
-            for (int j=0;j&lt;m;j++)
-                if (frame[j]==-1) { index=j; break; }
-            if (index==-1) {
-                int farthest=-1;
-                for (int j=0;j&lt;m;j++) {
-                    int k;
-                    for (k=i+1;k&lt;12;k++)
-                        if (frame[j]==pages[k]) break;
-                    if (k&gt;farthest) { farthest=k; index=j; }
+Final data: 3</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac RWLock.java; java RWLock; man java; man javac</pre></div></article></section><section class="group" data-group="5 · Deadlock avoidance"><h2>5 · Deadlock avoidance</h2><article class="program" data-group="5 · Deadlock avoidance" data-name="5 – Banker’s algorithm: increase/decrease Available Banker.java 5 · Deadlock avoidance Java"><div class="program-head"><span class="num">23</span><span class="names"><span class="name">5 – Banker’s algorithm: increase/decrease Available</span><span class="fname">Banker.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Fixed allocation and maximum matrices; test a change in available resources.</p><div class="codehead"><strong>Banker.java</strong><button data-action="download" data-file="Banker.java">Download Banker.java</button></div><pre class="source"><code>import java.util.*;
+public class Banker {
+    static int[][] alloc={{0,1,0},{2,0,0},{3,0,2},{2,1,1},{0,0,2}};
+    static int[][] max={{7,5,3},{3,2,2},{9,0,2},{2,2,2},{4,3,3}};
+    static boolean safe(int[] av) {
+        int[] work=av.clone();
+        boolean[] finish=new boolean[5];
+        String seq="";
+        int count=0;
+        while(count&lt;5) {
+            boolean found=false;
+            for(int i=0;i&lt;5;i++) {
+                if(finish[i]) continue;
+                int j=0;
+                while(j&lt;3 &amp;&amp; max[i][j]-alloc[i][j]&lt;=work[j]) j++;
+                if(j==3) {
+                    for(int k=0;k&lt;3;k++) work[k]+=alloc[i][k];
+                    finish[i]=true; count++; found=true; seq+="P"+i+" ";
                 }
             }
-            frame[index]=pages[i];
+            if(!found) return false;
         }
-        last[index]=i;
-        cout &lt;&lt; pages[i] &lt;&lt; ": ";
-        for (int j=0;j&lt;m;j++) cout &lt;&lt; frame[j] &lt;&lt; ' ';
-        cout &lt;&lt; (hit ? "Hit" : "Fault") &lt;&lt; '\n';
+        System.out.println(seq); return true;
     }
-    cout &lt;&lt; "Faults: " &lt;&lt; faults &lt;&lt; " Hits: " &lt;&lt; 12-faults &lt;&lt; '\n';
-    cout &lt;&lt; "Hit ratio: " &lt;&lt; (12-faults)*100.0/12 &lt;&lt; "%\n";
+    public static void main(String[] args) throws Exception {
+        int[] av={3,3,2};
+        System.out.print("Initial safe sequence: "); safe(av);
+        Scanner in=new Scanner(System.in);
+        System.out.println("1.Increase 2.Decrease");
+        int ch=in.nextInt();
+        if(ch!=1 &amp;&amp; ch!=2) return;
+        int[] temp=av.clone();
+        for(int j=0;j&lt;3;j++) {
+            int change=in.nextInt(); if(change&lt;0) return;
+            temp[j]+=ch==1?change:-change;
+            if(temp[j]&lt;0) { System.out.println("Resources not available"); return; }
+        }
+        if(safe(temp)) { av=temp; System.out.println("Safe: change accepted"); }
+        else System.out.println("Unsafe: change rejected");
+    }
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 optimal.cpp -o optimal
-./optimal</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of frames: 1: 1 -1 -1 Fault
-2: 1 2 -1 Fault
-3: 1 2 3 Fault
-4: 1 2 4 Fault
-1: 1 2 4 Hit
-2: 1 2 4 Hit
-5: 1 2 5 Fault
-1: 1 2 5 Hit
-2: 1 2 5 Hit
-3: 3 2 5 Fault
-4: 4 2 5 Fault
-5: 4 2 5 Hit
-Faults: 7 Hits: 5
-Hit ratio: 41.6667%</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">free -h; vmstat; cat /proc/meminfo</pre></div></article><article class="program" data-group="6 · Virtual memory" data-name="6.4 – Combined FIFO, LRU and Optimal simulator pages.cpp 6 · Virtual memory C++"><div class="program-head"><span class="num">27</span><span class="names"><span class="name">6.4 – Combined FIFO, LRU and Optimal simulator</span><span class="fname">pages.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Reference string: 1 2 3 4 1 2 5 1 2 3 4 5. FIFO: 9 faults with 3 frames, 10 with 4 (Belady’s anomaly).</p><div class="codehead"><strong>pages.cpp</strong><button data-action="download" data-file="pages.cpp">Download pages.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int pages[]={1,2,3,4,1,2,5,1,2,3,4,5};
-    int frame[10], last[10], m, faults=0, pos=0;
-    cout &lt;&lt; "Number of frames: ";
-    if (!(cin&gt;&gt;m) || m&lt;1 || m&gt;10) return 1;
-    int mode;
-    cout &lt;&lt; "1.FIFO 2.LRU 3.Optimal: ";
-    if (!(cin&gt;&gt;mode) || mode&lt;1 || mode&gt;3) return 1;
-    for (int j=0;j&lt;m;j++) frame[j]=last[j]=-1;
-    for (int i=0;i&lt;12;i++) {
-        int index=-1;
-        for (int j=0;j&lt;m;j++)
-            if (frame[j]==pages[i]) index=j;
-        bool hit=index!=-1;
-        if (!hit) {
-            faults++;
-            for (int j=0;j&lt;m;j++)
-                if (frame[j]==-1) { index=j; break; }
-            if (index==-1) {
-                if (mode==1) {
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac Banker.java
+java Banker</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>2
+3 3 2</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Initial safe sequence: P1 P3 P4 P0 P2 
+1.Increase 2.Decrease
+Unsafe: change rejected</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac Banker.java; java Banker; man java; man javac</pre></div></article></section><section class="group" data-group="6 · Virtual memory"><h2>6 · Virtual memory</h2><article class="program" data-group="6 · Virtual memory" data-name="6.1 – FIFO page replacement FIFO.java 6 · Virtual memory Java"><div class="program-head"><span class="num">24</span><span class="names"><span class="name">6.1 – FIFO page replacement</span><span class="fname">FIFO.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Enter number of frames (1–10).</p><div class="codehead"><strong>FIFO.java</strong><button data-action="download" data-file="FIFO.java">Download FIFO.java</button></div><pre class="source"><code>import java.util.*;
+public class FIFO {
+    public static void main(String[] args) throws Exception {
+        int[] pages={1,2,3,4,1,2,5,1,2,3,4,5};
+        Scanner in=new Scanner(System.in);
+        int m=in.nextInt(); if(m&lt;1||m&gt;10) return;
+        int[] frame=new int[m],last=new int[m];
+        Arrays.fill(frame,-1);
+        int faults=0,pos=0;
+        for(int i=0;i&lt;pages.length;i++) {
+            int index=-1;
+            for(int j=0;j&lt;m;j++) if(frame[j]==pages[i]) index=j;
+            boolean hit=index!=-1;
+            if(!hit) {
+                faults++;
+                for(int j=0;j&lt;m;j++) if(frame[j]==-1) { index=j; break; }
+                if(index==-1) {
                     index=pos;
                 }
-                else if (mode==2) {
+                frame[index]=pages[i];
+                pos=(index+1)%m;
+            }
+            last[index]=i;
+            System.out.println(pages[i]+": "+Arrays.toString(frame)+(hit?" Hit":" Fault"));
+        }
+        int hits=pages.length-faults;
+        System.out.println("Faults: "+faults+" Hits: "+hits);
+        System.out.printf("Hit ratio: %.2f%%%n",100.0*hits/pages.length);
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac FIFO.java
+java FIFO</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1: [1, -1, -1] Fault
+2: [1, 2, -1] Fault
+3: [1, 2, 3] Fault
+4: [4, 2, 3] Fault
+1: [4, 1, 3] Fault
+2: [4, 1, 2] Fault
+5: [5, 1, 2] Fault
+1: [5, 1, 2] Hit
+2: [5, 1, 2] Hit
+3: [5, 3, 2] Fault
+4: [5, 3, 4] Fault
+5: [5, 3, 4] Hit
+Faults: 9 Hits: 3
+Hit ratio: 25.00%</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac FIFO.java; java FIFO; man java; man javac</pre></div></article><article class="program" data-group="6 · Virtual memory" data-name="6.2 – LRU page replacement LRU.java 6 · Virtual memory Java"><div class="program-head"><span class="num">25</span><span class="names"><span class="name">6.2 – LRU page replacement</span><span class="fname">LRU.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Enter number of frames (1–10).</p><div class="codehead"><strong>LRU.java</strong><button data-action="download" data-file="LRU.java">Download LRU.java</button></div><pre class="source"><code>import java.util.*;
+public class LRU {
+    public static void main(String[] args) throws Exception {
+        int[] pages={1,2,3,4,1,2,5,1,2,3,4,5};
+        Scanner in=new Scanner(System.in);
+        int m=in.nextInt(); if(m&lt;1||m&gt;10) return;
+        int[] frame=new int[m],last=new int[m];
+        Arrays.fill(frame,-1);
+        int faults=0,pos=0;
+        for(int i=0;i&lt;pages.length;i++) {
+            int index=-1;
+            for(int j=0;j&lt;m;j++) if(frame[j]==pages[i]) index=j;
+            boolean hit=index!=-1;
+            if(!hit) {
+                faults++;
+                for(int j=0;j&lt;m;j++) if(frame[j]==-1) { index=j; break; }
+                if(index==-1) {
                     index=0;
-                    for (int j=1;j&lt;m;j++)
-                        if (last[j]&lt;last[index]) index=j;
+                    for(int j=1;j&lt;m;j++) if(last[j]&lt;last[index]) index=j;
                 }
-                else {
-                    int farthest=-1;
-                    for (int j=0;j&lt;m;j++) {
-                        int k;
-                        for (k=i+1;k&lt;12;k++)
-                            if (frame[j]==pages[k]) break;
-                        if (k&gt;farthest) { farthest=k; index=j; }
+                frame[index]=pages[i];
+            }
+            last[index]=i;
+            System.out.println(pages[i]+": "+Arrays.toString(frame)+(hit?" Hit":" Fault"));
+        }
+        int hits=pages.length-faults;
+        System.out.println("Faults: "+faults+" Hits: "+hits);
+        System.out.printf("Hit ratio: %.2f%%%n",100.0*hits/pages.length);
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac LRU.java
+java LRU</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1: [1, -1, -1] Fault
+2: [1, 2, -1] Fault
+3: [1, 2, 3] Fault
+4: [4, 2, 3] Fault
+1: [4, 1, 3] Fault
+2: [4, 1, 2] Fault
+5: [5, 1, 2] Fault
+1: [5, 1, 2] Hit
+2: [5, 1, 2] Hit
+3: [3, 1, 2] Fault
+4: [3, 4, 2] Fault
+5: [3, 4, 5] Fault
+Faults: 10 Hits: 2
+Hit ratio: 16.67%</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac LRU.java; java LRU; man java; man javac</pre></div></article><article class="program" data-group="6 · Virtual memory" data-name="6.3 – Optimal page replacement Optimal.java 6 · Virtual memory Java"><div class="program-head"><span class="num">26</span><span class="names"><span class="name">6.3 – Optimal page replacement</span><span class="fname">Optimal.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Enter number of frames (1–10).</p><div class="codehead"><strong>Optimal.java</strong><button data-action="download" data-file="Optimal.java">Download Optimal.java</button></div><pre class="source"><code>import java.util.*;
+public class Optimal {
+    public static void main(String[] args) throws Exception {
+        int[] pages={1,2,3,4,1,2,5,1,2,3,4,5};
+        Scanner in=new Scanner(System.in);
+        int m=in.nextInt(); if(m&lt;1||m&gt;10) return;
+        int[] frame=new int[m],last=new int[m];
+        Arrays.fill(frame,-1);
+        int faults=0,pos=0;
+        for(int i=0;i&lt;pages.length;i++) {
+            int index=-1;
+            for(int j=0;j&lt;m;j++) if(frame[j]==pages[i]) index=j;
+            boolean hit=index!=-1;
+            if(!hit) {
+                faults++;
+                for(int j=0;j&lt;m;j++) if(frame[j]==-1) { index=j; break; }
+                if(index==-1) {
+                    int far=-1;
+                    for(int j=0;j&lt;m;j++) {
+                        int k=i+1;
+                        while(k&lt;pages.length &amp;&amp; pages[k]!=frame[j]) k++;
+                        if(k&gt;far) { far=k; index=j; }
                     }
                 }
+                frame[index]=pages[i];
             }
-            frame[index]=pages[i];
-            if (mode==1) pos=(index+1)%m;
+            last[index]=i;
+            System.out.println(pages[i]+": "+Arrays.toString(frame)+(hit?" Hit":" Fault"));
         }
-        last[index]=i;
-        cout &lt;&lt; pages[i] &lt;&lt; ": ";
-        for (int j=0;j&lt;m;j++) cout &lt;&lt; frame[j] &lt;&lt; ' ';
-        cout &lt;&lt; (hit ? "Hit" : "Fault") &lt;&lt; '\n';
+        int hits=pages.length-faults;
+        System.out.println("Faults: "+faults+" Hits: "+hits);
+        System.out.printf("Hit ratio: %.2f%%%n",100.0*hits/pages.length);
     }
-    cout &lt;&lt; "Faults: " &lt;&lt; faults &lt;&lt; " Hits: " &lt;&lt; 12-faults &lt;&lt; '\n';
-    cout &lt;&lt; "Hit ratio: " &lt;&lt; (12-faults)*100.0/12 &lt;&lt; "%\n";
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 pages.cpp -o pages
-./pages</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
-1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of frames: 1.FIFO 2.LRU 3.Optimal: 1: 1 -1 -1 Fault
-2: 1 2 -1 Fault
-3: 1 2 3 Fault
-4: 4 2 3 Fault
-1: 4 1 3 Fault
-2: 4 1 2 Fault
-5: 5 1 2 Fault
-1: 5 1 2 Hit
-2: 5 1 2 Hit
-3: 5 3 2 Fault
-4: 5 3 4 Fault
-5: 5 3 4 Hit
-Faults: 9 Hits: 3
-Hit ratio: 25%</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">free -h; vmstat; cat /proc/meminfo</pre></div></article></section><section class="group" data-group="7 · File system"><h2>7 · File system</h2><article class="program" data-group="7 · File system" data-name="7 – Simple file system using Inodes and FAT filesystem.cpp 7 · File system C++"><div class="program-head"><span class="num">28</span><span class="names"><span class="name">7 – Simple file system using Inodes and FAT</span><span class="fname">filesystem.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">3 inodes; 8 blocks of 4 bytes. FAT -1 = free, -2 = EOF. In-memory simulation only.</p><div class="codehead"><strong>filesystem.cpp</strong><button data-action="download" data-file="filesystem.cpp">Download filesystem.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-#include &lt;string&gt;
-using namespace std;
-struct Inode {
-    string name;
-    int first=-1, size=0;
-    bool used=false;
-};
-Inode files[3];
-int fat[8];
-char disk[8][4];
-int searchFile(string name)
-{
-    for (int i=0;i&lt;3;i++)
-        if (files[i].used &amp;&amp; files[i].name==name) return i;
-    return -1;
-}
-void releaseBlocks(int i)
-{
-    int b=files[i].first;
-    while (b&gt;=0) {
-        int next=fat[b]; fat[b]=-1; b=next;
-    }
-    files[i].first=-1; files[i].size=0;
-}
-int main()
-{
-    for (int b=0;b&lt;8;b++) fat[b]=-1;
-    int ch; string name,text;
-    while (true) {
-        cout &lt;&lt; "\n1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit\n";
-        if (!(cin&gt;&gt;ch) || ch==6) break;
-        if (ch==5) {
-            for (int b=0;b&lt;8;b++) cout&lt;&lt;b&lt;&lt;":"&lt;&lt;fat[b]&lt;&lt;' ';
-            cout&lt;&lt;'\n'; continue;
-        }
-        if (ch&lt;1 || ch&gt;4) { cout&lt;&lt;"Invalid choice\n"; continue; }
-        cout&lt;&lt;"Filename: "; cin&gt;&gt;name;
-        int i=searchFile(name);
-        if (ch==1) {
-            if (i!=-1) { cout&lt;&lt;"Already exists\n"; continue; }
-            for (i=0;i&lt;3;i++) if (!files[i].used) break;
-            if (i==3) { cout&lt;&lt;"No free inode\n"; continue; }
-            files[i].used=true; files[i].name=name;
-            cout&lt;&lt;"Created\n";
-        } else if (i==-1) cout&lt;&lt;"File not found\n";
-        else if (ch==2) {
-            cout&lt;&lt;"Enter data: "; cin.ignore(10000, '\n'); getline(cin,text);
-            int need=(text.size()+3)/4, free=0;
-            for (int b=0;b&lt;8;b++) if (fat[b]==-1) free++;
-            free+=(files[i].size+3)/4;
-            if (need&gt;free) { cout&lt;&lt;"Not enough space\n"; continue; }
-            releaseBlocks(i);
-            int prev=-1,k=0;
-            for (int b=0;b&lt;8 &amp;&amp; need&gt;0;b++) {
-                if (fat[b]!=-1) continue;
-                if (prev==-1) files[i].first=b;
-                else fat[prev]=b;
-                fat[b]=-2;
-                for (int j=0;j&lt;4;j++)
-                    disk[b][j]=k&lt;(int)text.size() ? text[k++] : '\0';
-                prev=b; need--;
-            }
-            files[i].size=text.size(); cout&lt;&lt;"Written\n";
-        } else if (ch==3) {
-            int b=files[i].first,left=files[i].size;
-            while (b&gt;=0) {
-                for (int j=0;j&lt;4 &amp;&amp; left&gt;0;j++) {
-                    cout&lt;&lt;disk[b][j]; left--;
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac Optimal.java
+java Optimal</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1: [1, -1, -1] Fault
+2: [1, 2, -1] Fault
+3: [1, 2, 3] Fault
+4: [1, 2, 4] Fault
+1: [1, 2, 4] Hit
+2: [1, 2, 4] Hit
+5: [1, 2, 5] Fault
+1: [1, 2, 5] Hit
+2: [1, 2, 5] Hit
+3: [3, 2, 5] Fault
+4: [4, 2, 5] Fault
+5: [4, 2, 5] Hit
+Faults: 7 Hits: 5
+Hit ratio: 41.67%</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac Optimal.java; java Optimal; man java; man javac</pre></div></article><article class="program" data-group="6 · Virtual memory" data-name="6.4 – Combined FIFO, LRU and Optimal simulator Pages.java 6 · Virtual memory Java"><div class="program-head"><span class="num">27</span><span class="names"><span class="name">6.4 – Combined FIFO, LRU and Optimal simulator</span><span class="fname">Pages.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Enter number of frames (1–10). Then choose 1 FIFO, 2 LRU, 3 Optimal.</p><div class="codehead"><strong>Pages.java</strong><button data-action="download" data-file="Pages.java">Download Pages.java</button></div><pre class="source"><code>import java.util.*;
+public class Pages {
+    public static void main(String[] args) throws Exception {
+        int[] pages={1,2,3,4,1,2,5,1,2,3,4,5};
+        Scanner in=new Scanner(System.in);
+        int m=in.nextInt(); if(m&lt;1||m&gt;10) return;
+        int mode=in.nextInt(); if(mode&lt;1||mode&gt;3) return;
+        int[] frame=new int[m],last=new int[m];
+        Arrays.fill(frame,-1);
+        int faults=0,pos=0;
+        for(int i=0;i&lt;pages.length;i++) {
+            int index=-1;
+            for(int j=0;j&lt;m;j++) if(frame[j]==pages[i]) index=j;
+            boolean hit=index!=-1;
+            if(!hit) {
+                faults++;
+                for(int j=0;j&lt;m;j++) if(frame[j]==-1) { index=j; break; }
+                if(index==-1) {
+                    if(mode==1) { index=pos; } else if(mode==2) { index=0;
+                    for(int j=1;j&lt;m;j++) if(last[j]&lt;last[index]) index=j; } else { int far=-1;
+                    for(int j=0;j&lt;m;j++) {
+                        int k=i+1;
+                        while(k&lt;pages.length &amp;&amp; pages[k]!=frame[j]) k++;
+                        if(k&gt;far) { far=k; index=j; }
+                    } }
                 }
-                b=fat[b];
+                frame[index]=pages[i];
+                if(mode==1) pos=(index+1)%m;
             }
-            cout&lt;&lt;'\n';
-        } else if (ch==4) {
-            releaseBlocks(i); files[i].used=false; cout&lt;&lt;"Deleted\n";
+            last[index]=i;
+            System.out.println(pages[i]+": "+Arrays.toString(frame)+(hit?" Hit":" Fault"));
+        }
+        int hits=pages.length-faults;
+        System.out.println("Faults: "+faults+" Hits: "+hits);
+        System.out.printf("Hit ratio: %.2f%%%n",100.0*hits/pages.length);
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac Pages.java
+java Pages</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1: [1, -1, -1] Fault
+2: [1, 2, -1] Fault
+3: [1, 2, 3] Fault
+4: [4, 2, 3] Fault
+1: [4, 1, 3] Fault
+2: [4, 1, 2] Fault
+5: [5, 1, 2] Fault
+1: [5, 1, 2] Hit
+2: [5, 1, 2] Hit
+3: [5, 3, 2] Fault
+4: [5, 3, 4] Fault
+5: [5, 3, 4] Hit
+Faults: 9 Hits: 3
+Hit ratio: 25.00%</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac Pages.java; java Pages; man java; man javac</pre></div></article></section><section class="group" data-group="7 · File system"><h2>7 · File system</h2><article class="program" data-group="7 · File system" data-name="7 – Simple file system using Inodes and FAT FileSystem.java 7 · File system Java"><div class="program-head"><span class="num">28</span><span class="names"><span class="name">7 – Simple file system using Inodes and FAT</span><span class="fname">FileSystem.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Simulated file system: 3 inodes, 8 blocks of 4 characters; FAT -1 free, -2 end of chain.</p><div class="codehead"><strong>FileSystem.java</strong><button data-action="download" data-file="FileSystem.java">Download FileSystem.java</button></div><pre class="source"><code>import java.util.*;
+public class FileSystem {
+    static class Inode { int first=-1,blocks=0; }
+    static int[] fat=new int[8];
+    static String[] disk=new String[8];
+    static void release(Inode f) {
+        int b=f.first;
+        while(b&gt;=0) { int next=fat[b]; fat[b]=-1; disk[b]=null; b=next; }
+        f.first=-1; f.blocks=0;
+    }
+    public static void main(String[] args) throws Exception {
+        Scanner in=new Scanner(System.in);
+        Arrays.fill(fat,-1);
+        Map&lt;String,Inode&gt; files=new LinkedHashMap&lt;&gt;();
+        while(true) {
+            System.out.println("1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit");
+            int ch=Integer.parseInt(in.nextLine());
+            if(ch==6) break;
+            if(ch==5) { System.out.println(Arrays.toString(fat)); continue; }
+            if(ch&lt;1||ch&gt;4) continue;
+            System.out.println("Filename:"); String name=in.nextLine();
+            Inode f=files.get(name);
+            if(ch==1) {
+                if(f!=null) System.out.println("Already exists");
+                else if(files.size()==3) System.out.println("No free inode");
+                else { files.put(name,new Inode()); System.out.println("Created"); }
+            } else if(f==null) System.out.println("File not found");
+            else if(ch==2) {
+                System.out.println("Enter data:"); String text=in.nextLine();
+                int need=(text.length()+3)/4,free=f.blocks;
+                for(int b:fat) if(b==-1) free++;
+                if(need&gt;free) { System.out.println("Not enough space"); continue; }
+                release(f);
+                int prev=-1;
+                for(int k=0;k&lt;need;k++) {
+                    int b=0; while(fat[b]!=-1) b++;
+                    if(prev==-1) f.first=b; else fat[prev]=b;
+                    fat[b]=-2; prev=b;
+                    disk[b]=text.substring(k*4,Math.min(k*4+4,text.length()));
+                }
+                f.blocks=need; System.out.println("Written");
+            } else if(ch==3) {
+                for(int b=f.first;b&gt;=0;b=fat[b]) System.out.print(disk[b]);
+                System.out.println();
+            } else { release(f); files.remove(name); System.out.println("Deleted"); }
         }
     }
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 filesystem.cpp -o filesystem
-./filesystem</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>1
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac FileSystem.java
+java FileSystem</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>1
 a.txt
 2
 a.txt
@@ -1265,215 +1025,187 @@ a.txt
 a.txt
 5
 6</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit
-Filename: Created
-
+Filename:
+Created
 1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit
-Filename: Enter data: Written
-
+Filename:
+Enter data:
+Written
 1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit
-0:1 1:2 2:-2 3:-1 4:-1 5:-1 6:-1 7:-1 
-
+[1, 2, -2, -1, -1, -1, -1, -1]
 1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit
-Filename: HELLOWORLD
-
+Filename:
+HELLOWORLD
 1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit
-Filename: Deleted
-
+Filename:
+Deleted
 1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit
-0:-1 1:-1 2:-1 3:-1 4:-1 5:-1 6:-1 7:-1 
-
-1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ls -i; stat; df -i; man 2 open</pre></div></article></section><section class="group" data-group="Extra · Syllabus further practice"><h2>Extra · Syllabus further practice</h2><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 2A – IPC using shared memory shared.c Extra · Syllabus further practice C"><div class="program-head"><span class="num">29</span><span class="names"><span class="name">Extra 2A – IPC using shared memory</span><span class="fname">shared.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Child and parent access same System V shared memory segment; parent waits for child.</p><div class="codehead"><strong>shared.c</strong><button data-action="download" data-file="shared.c">Download shared.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;sys/wait.h&gt;
-#include &lt;sys/shm.h&gt;
-int main(void)
-{
-    int id=shmget(IPC_PRIVATE,sizeof(int),0600);
-    if (id==-1) return 1;
-    int *p=shmat(id,NULL,0);
-    if (p==(void*)-1) { shmctl(id,IPC_RMID,NULL); return 1; }
-    int pid=fork();
-    if (pid==0) { *p=100; shmdt(p); return 0; }
-    if (pid&gt;0) { wait(NULL); printf("Shared value: %d\n",*p); }
-    shmdt(p); shmctl(id,IPC_RMID,NULL);
-    return pid&lt;0;
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 shared.c -o shared
-./shared</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Shared value: 100</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 shmget; man 2 shmat; ipcs -m</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 2B – IPC using message queue message.c Extra · Syllabus further practice C"><div class="program-head"><span class="num">30</span><span class="names"><span class="name">Extra 2B – IPC using message queue</span><span class="fname">message.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Kernel queue transfers a message with a positive message type.</p><div class="codehead"><strong>message.c</strong><button data-action="download" data-file="message.c">Download message.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;sys/wait.h&gt;
-#include &lt;sys/msg.h&gt;
-struct Message { long type; char text[20]; };
-int main(void)
-{
-    int id=msgget(IPC_PRIVATE,0600);
-    if (id==-1) return 1;
-    struct Message m={1,"Hello Child"};
-    int pid=fork();
-    if (pid==0) {
-        if (msgrcv(id,&amp;m,sizeof(m.text),1,0)&gt;=0)
-            printf("Received: %s\n",m.text);
-        return 0;
-    }
-    if (pid&gt;0) {
-        if (msgsnd(id,&amp;m,sizeof(m.text),0)==-1) {
-            msgctl(id,IPC_RMID,NULL); wait(NULL); return 1;
+[-1, -1, -1, -1, -1, -1, -1, -1]
+1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac FileSystem.java; java FileSystem; man java; man javac</pre></div></article></section><section class="group" data-group="Extra · Syllabus further practice"><h2>Extra · Syllabus further practice</h2><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 2A – IPC using shared memory SharedMemory.java Extra · Syllabus further practice Java"><div class="program-head"><span class="num">29</span><span class="names"><span class="name">Extra 2A – IPC using shared memory</span><span class="fname">SharedMemory.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Real interprocess shared data via a memory-mapped temporary file, not System V shmget/shmat.</p><div class="codehead"><strong>SharedMemory.java</strong><button data-action="download" data-file="SharedMemory.java">Download SharedMemory.java</button></div><pre class="source"><code>import java.io.*;
+import java.nio.channels.*;
+public class SharedMemory {
+    public static void main(String[] args) throws Exception {
+        if(args.length&gt;0) {
+            try(var f=new RandomAccessFile(args[0],"rw")) {
+                var mem=f.getChannel().map(FileChannel.MapMode.READ_WRITE,0,4);
+                mem.putInt(0,100); mem.force();
+            }
+            return;
         }
-        wait(NULL);
+        File file=File.createTempFile("shared",".bin");
+        try(var f=new RandomAccessFile(file,"rw")) {
+            var mem=f.getChannel().map(FileChannel.MapMode.READ_WRITE,0,4);
+            Process p=new ProcessBuilder("java","-cp",System.getProperty("java.class.path"),"SharedMemory",file.getAbsolutePath()).start();
+            p.waitFor();
+            System.out.println("Shared value: "+mem.getInt(0));
+        } finally { file.delete(); }
     }
-    msgctl(id,IPC_RMID,NULL);
-    return pid&lt;0;
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 message.c -o message
-./message</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Received: Hello Child</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 msgop; ipcs -q</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 4 – Thread pool manager pool.cpp Extra · Syllabus further practice C++"><div class="program-head"><span class="num">31</span><span class="names"><span class="name">Extra 4 – Thread pool manager</span><span class="fname">pool.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Three workers claim six tasks through a mutex-protected counter. Finite-task teaching example.</p><div class="codehead"><strong>pool.cpp</strong><button data-action="download" data-file="pool.cpp">Download pool.cpp</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;pthread.h&gt;
-int nextTask=1;
-pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;
-void* worker(void* arg)
-{
-    while (true) {
-        pthread_mutex_lock(&amp;lock);
-        if (nextTask&gt;6) { pthread_mutex_unlock(&amp;lock); break; }
-        int task=nextTask++;
-        pthread_mutex_unlock(&amp;lock);
-        printf("Task %d completed\n",task);
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac SharedMemory.java
+java SharedMemory</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Shared value: 100</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac SharedMemory.java; java SharedMemory; man java; man javac</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 2B – IPC using message queue MessageQueue.java Extra · Syllabus further practice Java"><div class="program-head"><span class="num">30</span><span class="names"><span class="name">Extra 2B – IPC using message queue</span><span class="fname">MessageQueue.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Java thread-to-thread blocking message queue demonstration; not a System V interprocess message queue.</p><div class="codehead"><strong>MessageQueue.java</strong><button data-action="download" data-file="MessageQueue.java">Download MessageQueue.java</button></div><pre class="source"><code>import java.util.concurrent.*;
+public class MessageQueue {
+    public static void main(String[] args) throws Exception {
+        BlockingQueue&lt;String&gt; queue=new LinkedBlockingQueue&lt;&gt;();
+        Thread receiver=new Thread(()-&gt;{
+            try { System.out.println("Received: "+queue.take()); }
+            catch(InterruptedException e) { Thread.currentThread().interrupt(); }
+        });
+        receiver.start();
+        queue.put("Hello Child");
+        receiver.join();
     }
-    return NULL;
 }
-int main()
-{
-    pthread_t t[3];
-    for (int i=0;i&lt;3;i++) pthread_create(&amp;t[i],NULL,worker,NULL);
-    for (int i=0;i&lt;3;i++) pthread_join(t[i],NULL);
-    pthread_mutex_destroy(&amp;lock);
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac MessageQueue.java
+java MessageQueue</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Received: Hello Child</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac MessageQueue.java; java MessageQueue; man java; man javac</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 4 – Thread pool manager ThreadPool.java Extra · Syllabus further practice Java"><div class="program-head"><span class="num">31</span><span class="names"><span class="name">Extra 4 – Thread pool manager</span><span class="fname">ThreadPool.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Three worker threads execute six tasks; output order can vary.</p><div class="codehead"><strong>ThreadPool.java</strong><button data-action="download" data-file="ThreadPool.java">Download ThreadPool.java</button></div><pre class="source"><code>import java.util.concurrent.*;
+public class ThreadPool {
+    public static void main(String[] args) throws Exception {
+        ExecutorService pool=Executors.newFixedThreadPool(3);
+        for(int i=1;i&lt;=6;i++) {
+            final int task=i;
+            pool.submit(()-&gt;System.out.println("Task "+task+" completed"));
+        }
+        pool.shutdown();
+        pool.awaitTermination(1,TimeUnit.MINUTES);
+    }
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 pool.cpp -o pool -pthread
-./pool</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Task 3 completed
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac ThreadPool.java
+java ThreadPool</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Task 2 completed
+Task 1 completed
 Task 4 completed
 Task 5 completed
 Task 6 completed
-Task 2 completed
-Task 1 completed</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 3 pthread_create; man 3 pthread_mutex_lock</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 5 – Deadlock prevention by resource ordering ordering.cpp Extra · Syllabus further practice C++"><div class="program-head"><span class="num">32</span><span class="names"><span class="name">Extra 5 – Deadlock prevention by resource ordering</span><span class="fname">ordering.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Both threads acquire locks A then B, eliminating circular wait between them.</p><div class="codehead"><strong>ordering.cpp</strong><button data-action="download" data-file="ordering.cpp">Download ordering.cpp</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
-#include &lt;pthread.h&gt;
-pthread_mutex_t a=PTHREAD_MUTEX_INITIALIZER;
-pthread_mutex_t b=PTHREAD_MUTEX_INITIALIZER;
-void* task(void* arg)
-{
-    pthread_mutex_lock(&amp;a);
-    pthread_mutex_lock(&amp;b);
-    printf("Using both resources\n");
-    pthread_mutex_unlock(&amp;b);
-    pthread_mutex_unlock(&amp;a);
-    return NULL;
-}
-int main()
-{
-    pthread_t t1,t2;
-    pthread_create(&amp;t1,NULL,task,NULL);
-    pthread_create(&amp;t2,NULL,task,NULL);
-    pthread_join(t1,NULL); pthread_join(t2,NULL);
-    pthread_mutex_destroy(&amp;a); pthread_mutex_destroy(&amp;b);
-}
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 ordering.cpp -o ordering -pthread
-./ordering</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Using both resources
-Using both resources</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 3 pthread_mutex_lock</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 6A – First Fit memory allocation firstfit.cpp Extra · Syllabus further practice C++"><div class="program-head"><span class="num">33</span><span class="names"><span class="name">Extra 6A – First Fit memory allocation</span><span class="fname">firstfit.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Select a sufficient memory hole; subtract allocated size and retain the remainder.</p><div class="codehead"><strong>firstfit.cpp</strong><button data-action="download" data-file="firstfit.cpp">Download firstfit.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int block[]={100,500,200,300,600};
-    int process[]={212,417,112,426};
-    for (int i=0;i&lt;4;i++) {
-        int p=-1;
-        for (int j=0;j&lt;5;j++) {
-            if (block[j]&lt;process[i]) continue;
-            if (p==-1) p=j;
-            break;
-        }
-        if (p!=-1) {
-            block[p]-=process[i];
-            cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" -&gt; Block "&lt;&lt;p+1&lt;&lt;'\n';
-        } else cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" Not allocated\n";
+Task 3 completed</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac ThreadPool.java; java ThreadPool; man java; man javac</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 5 – Deadlock prevention by resource ordering ResourceOrdering.java Extra · Syllabus further practice Java"><div class="program-head"><span class="num">32</span><span class="names"><span class="name">Extra 5 – Deadlock prevention by resource ordering</span><span class="fname">ResourceOrdering.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Both threads acquire locks in the same order to prevent circular wait.</p><div class="codehead"><strong>ResourceOrdering.java</strong><button data-action="download" data-file="ResourceOrdering.java">Download ResourceOrdering.java</button></div><pre class="source"><code>public class ResourceOrdering {
+    public static void main(String[] args) throws Exception {
+        Object a=new Object(),b=new Object();
+        Runnable task=()-&gt;{
+            synchronized(a) {
+                synchronized(b) { System.out.println("Using both resources"); }
+            }
+        };
+        Thread t1=new Thread(task),t2=new Thread(task);
+        t1.start(); t2.start(); t1.join(); t2.join();
     }
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 firstfit.cpp -o firstfit
-./firstfit</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1 -&gt; Block 2
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac ResourceOrdering.java
+java ResourceOrdering</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Using both resources
+Using both resources</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac ResourceOrdering.java; java ResourceOrdering; man java; man javac</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 6A – First Fit memory allocation FirstFit.java Extra · Syllabus further practice Java"><div class="program-head"><span class="num">33</span><span class="names"><span class="name">Extra 6A – First Fit memory allocation</span><span class="fname">FirstFit.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Fixed block and process sizes.</p><div class="codehead"><strong>FirstFit.java</strong><button data-action="download" data-file="FirstFit.java">Download FirstFit.java</button></div><pre class="source"><code>import java.util.*;
+public class FirstFit {
+    public static void main(String[] args) throws Exception {
+        int[] block={100,500,200,300,600};
+        int[] process={212,417,112,426};
+        for(int i=0;i&lt;process.length;i++) {
+            int p=-1;
+            for(int j=0;j&lt;block.length;j++) {
+                if(block[j]&lt;process[i]) continue;
+                p=j; break;
+            }
+            if(p==-1) System.out.println("P"+(i+1)+" Not allocated");
+            else {
+                block[p]-=process[i];
+                System.out.println("P"+(i+1)+" -&gt; Block "+(p+1));
+            }
+        }
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac FirstFit.java
+java FirstFit</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1 -&gt; Block 2
 P2 -&gt; Block 5
 P3 -&gt; Block 2
-P4 Not allocated</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">No standard command for the textbook simulation.</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 6B – Best Fit memory allocation bestfit.cpp Extra · Syllabus further practice C++"><div class="program-head"><span class="num">34</span><span class="names"><span class="name">Extra 6B – Best Fit memory allocation</span><span class="fname">bestfit.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Select a sufficient memory hole; subtract allocated size and retain the remainder.</p><div class="codehead"><strong>bestfit.cpp</strong><button data-action="download" data-file="bestfit.cpp">Download bestfit.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int block[]={100,500,200,300,600};
-    int process[]={212,417,112,426};
-    for (int i=0;i&lt;4;i++) {
-        int p=-1;
-        for (int j=0;j&lt;5;j++) {
-            if (block[j]&lt;process[i]) continue;
-            if (p==-1) p=j;
-            if (block[j]&lt;block[p]) p=j;
+P4 Not allocated</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac FirstFit.java; java FirstFit; man java; man javac</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 6B – Best Fit memory allocation BestFit.java Extra · Syllabus further practice Java"><div class="program-head"><span class="num">34</span><span class="names"><span class="name">Extra 6B – Best Fit memory allocation</span><span class="fname">BestFit.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Fixed block and process sizes.</p><div class="codehead"><strong>BestFit.java</strong><button data-action="download" data-file="BestFit.java">Download BestFit.java</button></div><pre class="source"><code>import java.util.*;
+public class BestFit {
+    public static void main(String[] args) throws Exception {
+        int[] block={100,500,200,300,600};
+        int[] process={212,417,112,426};
+        for(int i=0;i&lt;process.length;i++) {
+            int p=-1;
+            for(int j=0;j&lt;block.length;j++) {
+                if(block[j]&lt;process[i]) continue;
+                if(p==-1||block[j]&lt;block[p]) p=j;
+            }
+            if(p==-1) System.out.println("P"+(i+1)+" Not allocated");
+            else {
+                block[p]-=process[i];
+                System.out.println("P"+(i+1)+" -&gt; Block "+(p+1));
+            }
         }
-        if (p!=-1) {
-            block[p]-=process[i];
-            cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" -&gt; Block "&lt;&lt;p+1&lt;&lt;'\n';
-        } else cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" Not allocated\n";
     }
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 bestfit.cpp -o bestfit
-./bestfit</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1 -&gt; Block 4
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac BestFit.java
+java BestFit</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1 -&gt; Block 4
 P2 -&gt; Block 2
 P3 -&gt; Block 3
-P4 -&gt; Block 5</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">No standard command for the textbook simulation.</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 6C – Worst Fit memory allocation worstfit.cpp Extra · Syllabus further practice C++"><div class="program-head"><span class="num">35</span><span class="names"><span class="name">Extra 6C – Worst Fit memory allocation</span><span class="fname">worstfit.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Select a sufficient memory hole; subtract allocated size and retain the remainder.</p><div class="codehead"><strong>worstfit.cpp</strong><button data-action="download" data-file="worstfit.cpp">Download worstfit.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int block[]={100,500,200,300,600};
-    int process[]={212,417,112,426};
-    for (int i=0;i&lt;4;i++) {
-        int p=-1;
-        for (int j=0;j&lt;5;j++) {
-            if (block[j]&lt;process[i]) continue;
-            if (p==-1) p=j;
-            if (block[j]&gt;block[p]) p=j;
+P4 -&gt; Block 5</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac BestFit.java; java BestFit; man java; man javac</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 6C – Worst Fit memory allocation WorstFit.java Extra · Syllabus further practice Java"><div class="program-head"><span class="num">35</span><span class="names"><span class="name">Extra 6C – Worst Fit memory allocation</span><span class="fname">WorstFit.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Fixed block and process sizes.</p><div class="codehead"><strong>WorstFit.java</strong><button data-action="download" data-file="WorstFit.java">Download WorstFit.java</button></div><pre class="source"><code>import java.util.*;
+public class WorstFit {
+    public static void main(String[] args) throws Exception {
+        int[] block={100,500,200,300,600};
+        int[] process={212,417,112,426};
+        for(int i=0;i&lt;process.length;i++) {
+            int p=-1;
+            for(int j=0;j&lt;block.length;j++) {
+                if(block[j]&lt;process[i]) continue;
+                if(p==-1||block[j]&gt;block[p]) p=j;
+            }
+            if(p==-1) System.out.println("P"+(i+1)+" Not allocated");
+            else {
+                block[p]-=process[i];
+                System.out.println("P"+(i+1)+" -&gt; Block "+(p+1));
+            }
         }
-        if (p!=-1) {
-            block[p]-=process[i];
-            cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" -&gt; Block "&lt;&lt;p+1&lt;&lt;'\n';
-        } else cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" Not allocated\n";
     }
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 worstfit.cpp -o worstfit
-./worstfit</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1 -&gt; Block 5
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac WorstFit.java
+java WorstFit</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1 -&gt; Block 5
 P2 -&gt; Block 2
 P3 -&gt; Block 5
-P4 Not allocated</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">No standard command for the textbook simulation.</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 6D – Combined First, Best and Worst Fit allocation.cpp Extra · Syllabus further practice C++"><div class="program-head"><span class="num">36</span><span class="names"><span class="name">Extra 6D – Combined First, Best and Worst Fit</span><span class="fname">allocation.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Select a sufficient memory hole; subtract allocated size and retain the remainder.</p><div class="codehead"><strong>allocation.cpp</strong><button data-action="download" data-file="allocation.cpp">Download allocation.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
-using namespace std;
-int main()
-{
-    int block[]={100,500,200,300,600};
-    int process[]={212,417,112,426};
-    int mode;
-    cout&lt;&lt;"1.First 2.Best 3.Worst: ";
-    if (!(cin&gt;&gt;mode) || mode&lt;1 || mode&gt;3) return 1;
-    for (int i=0;i&lt;4;i++) {
-        int p=-1;
-        for (int j=0;j&lt;5;j++) {
-            if (block[j]&lt;process[i]) continue;
-            if (p==-1) p=j;
-            if (mode==1) break;
-            if (mode==2 &amp;&amp; block[j]&lt;block[p]) p=j;
-            if (mode==3 &amp;&amp; block[j]&gt;block[p]) p=j;
+P4 Not allocated</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac WorstFit.java; java WorstFit; man java; man javac</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 6D – Combined First, Best and Worst Fit Allocation.java Extra · Syllabus further practice Java"><div class="program-head"><span class="num">36</span><span class="names"><span class="name">Extra 6D – Combined First, Best and Worst Fit</span><span class="fname">Allocation.java</span></span><span class="lang">Java</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Fixed block and process sizes. Enter 1 First, 2 Best, 3 Worst.</p><div class="codehead"><strong>Allocation.java</strong><button data-action="download" data-file="Allocation.java">Download Allocation.java</button></div><pre class="source"><code>import java.util.*;
+public class Allocation {
+    public static void main(String[] args) throws Exception {
+        int[] block={100,500,200,300,600};
+        int[] process={212,417,112,426};
+        Scanner in=new Scanner(System.in);
+        int mode=in.nextInt(); if(mode&lt;1||mode&gt;3) return;
+        for(int i=0;i&lt;process.length;i++) {
+            int p=-1;
+            for(int j=0;j&lt;block.length;j++) {
+                if(block[j]&lt;process[i]) continue;
+                if(p==-1) p=j;
+                if(mode==1) break;
+                if(mode==2 &amp;&amp; block[j]&lt;block[p]) p=j;
+                if(mode==3 &amp;&amp; block[j]&gt;block[p]) p=j;
+            }
+            if(p==-1) System.out.println("P"+(i+1)+" Not allocated");
+            else {
+                block[p]-=process[i];
+                System.out.println("P"+(i+1)+" -&gt; Block "+(p+1));
+            }
         }
-        if (p!=-1) {
-            block[p]-=process[i];
-            cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" -&gt; Block "&lt;&lt;p+1&lt;&lt;'\n';
-        } else cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" Not allocated\n";
     }
 }
-</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 allocation.cpp -o allocation
-./allocation</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>2</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1.First 2.Best 3.Worst: P1 -&gt; Block 4
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">javac Allocation.java
+java Allocation</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>2</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1 -&gt; Block 4
 P2 -&gt; Block 2
 P3 -&gt; Block 3
-P4 -&gt; Block 5</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">No standard command for the textbook simulation.</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 7 – Role-Based Access Control (RBAC) rbac.sh Extra · Syllabus further practice Bash"><div class="program-head"><span class="num">37</span><span class="names"><span class="name">Extra 7 – Role-Based Access Control (RBAC)</span><span class="fname">rbac.sh</span></span><span class="lang">Bash</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Role/operation authorization simulation only; not real OS authentication.</p><div class="codehead"><strong>rbac.sh</strong><button data-action="download" data-file="rbac.sh">Download rbac.sh</button></div><pre class="source"><code>#!/bin/bash
+P4 -&gt; Block 5</pre></div></div><div class="subhead">Related Java / Linux commands</div><pre class="direct">javac Allocation.java; java Allocation; man java; man javac</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 7 – Role-Based Access Control (RBAC) rbac.sh Extra · Syllabus further practice Bash"><div class="program-head"><span class="num">37</span><span class="names"><span class="name">Extra 7 – Role-Based Access Control (RBAC)</span><span class="fname">rbac.sh</span></span><span class="lang">Bash</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Role/operation authorization simulation only; not real OS authentication.</p><div class="codehead"><strong>rbac.sh</strong><button data-action="download" data-file="rbac.sh">Download rbac.sh</button></div><pre class="source"><code>#!/bin/bash
 read -rp "Role: " role
 read -rp "Operation: " op
 case "$role:$op" in
@@ -1483,7 +1215,7 @@ case "$role:$op" in
     *) echo "Access denied" ;;
 esac
 </code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">bash rbac.sh</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>viewer
-delete</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Access denied</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">id; groups; getent group; ls -l</pre></div></article></section></main><footer><div class="wrap">Based on the supplied MITAOE OS Lab syllabus and assignments. Short learning versions, not verbatim assignment copies. Programs were checked separately using sample input in a Linux environment; this does not guarantee every input or distribution. PID values, thread order, file metadata and storage figures vary by machine. No external assets, network access or dependencies are required to view this reference. The programs themselves must be run in Linux.</div></footer><div hidden="" id="toast" role="status"></div><dialog aria-labelledby="preview-title" id="preview"><div class="dialog-head"><h2 id="preview-title">Code preview</h2><button id="close-preview" type="button" autofocus>Close ✕</button></div><div class="dialog-content" id="preview-content"></div></dialog><script>
+delete</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Access denied</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">id; groups; getent group; ls -l</pre></div></article></section></main><footer><div class="wrap">Based on the supplied MITAOE OS Lab syllabus and assignments. Short learning versions, not verbatim assignment copies. Programs were checked separately using sample input in a Linux environment; this does not guarantee every input or distribution. PID values, thread order, file metadata and storage figures vary by machine. No external assets, network access or dependencies are required to view this reference. The programs themselves must be run in Linux.</div></footer><div hidden="" id="toast" role="status"></div><dialog aria-labelledby="preview-title" id="preview"><div class="dialog-head"><h2 id="preview-title">Code preview</h2><button autofocus="" id="close-preview" type="button">Close ✕</button></div><div class="dialog-content" id="preview-content"></div></dialog><script>
 const cards=[...document.querySelectorAll('.program')], groups=[...document.querySelectorAll('.group')], search=document.getElementById('search'), filter=document.getElementById('filter');
 function update(){const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;for(const card of cards){const match=(!filter.value||card.dataset.group===filter.value)&&terms.every(t=>card.dataset.name.toLowerCase().includes(t));card.hidden=!match;if(match)n++;}for(const group of groups)group.hidden=![...group.querySelectorAll('.program')].some(c=>!c.hidden);document.getElementById('count').textContent=`${n} of ${cards.length} programs`;document.getElementById('empty').hidden=!!n;}
 search.addEventListener('input',update);filter.addEventListener('change',update);
