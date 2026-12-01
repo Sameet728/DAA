@@ -1,12 +1,1525 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DAA Practical | Vedant Asawale</title><style>
-:root{color-scheme:dark;--bg:#0b1019;--panel:#131c29;--line:#29374a;--text:#e7edf6;--muted:#9aacc2;--accent:#81e6bd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:40px 22px 65px}header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:25px}small,.muted{color:var(--muted)}h1{font-size:clamp(32px,6vw,52px);letter-spacing:-2px;line-height:1.12;margin:12px 0}h2{font-size:17px;margin:0}p{margin:8px 0 16px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:2px;font-size:12px}.stats,.toolbar,.actions,.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.stats span{border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:13px}.stats span:first-child{color:var(--accent)}input,button,select{font:inherit;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);padding:10px 13px}input{flex:1;min-width:200px}button{cursor:pointer;font-size:13px;font-weight:600}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}.copy{background:var(--accent);color:#092219;border-color:transparent}.toolbar{margin-bottom:15px}.count{margin:16px 0;color:var(--muted)}article{border:1px solid var(--line);background:var(--panel);border-radius:13px;margin:12px 0;overflow:hidden}.head{padding:17px;justify-content:space-between}.info{display:flex;gap:13px;align-items:center;flex:1;min-width:210px}.num{font:700 15px monospace;color:var(--accent);background:#22352f;border-radius:8px;padding:10px}.meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.body{border-top:1px solid var(--line);padding:12px;background:#0e1622}.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button.active{color:var(--accent);border-color:var(--accent)}pre{margin:0;overflow:auto;max-height:570px;padding:16px 10px;background:#0a111c;border:1px solid var(--line);border-radius:9px;font:13px/1.65 Consolas,monospace;tab-size:4}.code-line{display:block;min-height:1.65em}.ln{display:inline-block;color:#66798e;width:3.5em;text-align:right;padding-right:1.4em;user-select:none}.kw{color:#c5a4ff}.str{color:#9ee6a6}.comment{color:#8194aa}.numlit{color:#f4bc86}footer{border-top:1px solid var(--line);margin-top:35px;padding-top:20px;color:var(--muted);font-size:13px}[hidden]{display:none!important}#toast{position:fixed;bottom:20px;right:20px;background:var(--accent);color:#10251b;border-radius:10px;padding:12px 20px;box-shadow:0 5px 30px #0005} @media(max-width:600px){main{padding:24px 12px}.head{padding:13px}.actions{width:100%}.actions button{flex:1}.toolbar button{flex:1}pre{font-size:12px}}
-</style></head><body><main><header><div class="eyebrow">DAA PRACTICAL · C++ REFERENCE</div><h1>All 14 programs.<br>One file.</h1><p class="muted">Vedant Asawale · Design & Analysis of Algorithms<br>Search, preview, copy or download complete assignment programs. No internet required.</p><div class="stats"><span>✓ 14 compiled & tested</span><span>C++17</span><span>Offline ready</span></div></header><div class="toolbar"><input id="search" placeholder="Search: merge, knapsack, 09…" aria-label="Search programs"><select id="category" aria-label="Filter by algorithm"><option value="">All topics</option></select><button id="expand">Expand all</button><button id="collapse">Collapse all</button></div><div id="count" class="count"></div><section id="list"></section><footer>Based on the supplied 14 lab assignments. Each program has its own main() and must be compiled separately. Sample output is from an actual C++17 run. Source formatting and compilation repairs were made; sample inputs are preserved.</footer></main><div id="toast" role="status" hidden></div><script type="application/json" id="data">[{"n": 1, "title": "Merge Sort", "cat": "Divide & Conquer", "file": "01_Merge_Sort.cpp", "code": "#include \u003ciostream>\n#include \u003cvector>\nusing namespace std;\n// Print a portion of the array\nvoid printArray(int arr[], int left, int right) {\n    cout \u003c\u003c \"[\";\n    for (int i = left; i \u003c= right; i++) {\n        cout \u003c\u003c arr[i];\n        if (i != right) cout \u003c\u003c \", \";\n    }\n    cout \u003c\u003c \"]\";\n}\nvoid merge(int arr[], int left, int mid, int right) {\n    int n1 = mid - left + 1;\n    int n2 = right - mid;\n    vector\u003cint> L(n1), R(n2);\n    for (int i = 0; i \u003c n1; i++) L[i] = arr[left + i];\n    for (int j = 0; j \u003c n2; j++) R[j] = arr[mid + 1 + j];\n    int i = 0, j = 0, k = left;\n    int comparisons = 0;\n    while (i \u003c n1 && j \u003c n2) {\n        comparisons++;\n        if (L[i] \u003c= R[j]) arr[k++] = L[i++];\n        else arr[k++] = R[j++];\n    }\n    while (i \u003c n1) arr[k++] = L[i++];\n    while (j \u003c n2) arr[k++] = R[j++];\n    cout \u003c\u003c \"Merged \";\n    printArray(arr, left, right);\n    cout \u003c\u003c \" Comparisons = \" \u003c\u003c comparisons \u003c\u003c endl;\n}\nvoid mergeSort(int arr[], int left, int right) {\n    if (left >= right) return;\n    int mid = left + (right - left) / 2;\n    // Print split\n    cout \u003c\u003c \"\\nSplit: \";\n    printArray(arr, left, right);\n    cout \u003c\u003c \" -> \";\n    printArray(arr, left, mid);\n    cout \u003c\u003c \" | \";\n    printArray(arr, mid + 1, right);\n    cout \u003c\u003c endl;\n    mergeSort(arr, left, mid);\n    mergeSort(arr, mid + 1, right);\n    merge(arr, left, mid, right);\n}\nint main() {\n    int arr[] = {\n        38, 27, 43, 3, 9, 82, 10\n    };\n    int n = sizeof(arr) / sizeof(arr[0]);\n    cout \u003c\u003c \"Original Array: \";\n    printArray(arr, 0, n - 1);\n    cout \u003c\u003c \"\\n\\n\";\n    mergeSort(arr, 0, n - 1);\n    cout \u003c\u003c \"\\nSorted Array: \";\n    printArray(arr, 0, n - 1);\n    cout \u003c\u003c \"\\n\\n(c) Recurrence Relation:\\n\";\n    cout \u003c\u003c \"T(n) = 2T(n/2) + n\\n\";\n    cout \u003c\u003c \"Using Master Theorem:\\n\";\n    cout \u003c\u003c \"T(n) = Theta(n log n)\\n\";\n    cout \u003c\u003c \"\\n(d) Time Complexity:\\n\";\n    cout \u003c\u003c \"Best Case : O(n log n)\\n\";\n    cout \u003c\u003c \"Average Case : O(n log n)\\n\";\n    cout \u003c\u003c \"Worst Case : O(n log n)\\n\";\n    cout \u003c\u003c \"\\nSpace Complexity:\\n\";\n    cout \u003c\u003c \"Auxiliary Space : O(n)\\n\";\n    cout \u003c\u003c \"Recursion Stack : O(log n)\\n\";\n    cout \u003c\u003c \"Overall Space : O(n)\\n\";\n    return 0;\n}\n", "output": "Original Array: [38, 27, 43, 3, 9, 82, 10]\n\n\nSplit: [38, 27, 43, 3, 9, 82, 10] -> [38, 27, 43, 3] | [9, 82, 10]\n\nSplit: [38, 27, 43, 3] -> [38, 27] | [43, 3]\n\nSplit: [38, 27] -> [38] | [27]\nMerged [27, 38] Comparisons = 1\n\nSplit: [43, 3] -> [43] | [3]\nMerged [3, 43] Comparisons = 1\nMerged [3, 27, 38, 43] Comparisons = 3\n\nSplit: [9, 82, 10] -> [9, 82] | [10]\n\nSplit: [9, 82] -> [9] | [82]\nMerged [9, 82] Comparisons = 1\nMerged [9, 10, 82] Comparisons = 2\nMerged [3, 9, 10, 27, 38, 43, 82] Comparisons = 6\n\nSorted Array: [3, 9, 10, 27, 38, 43, 82]\n\n(c) Recurrence Relation:\nT(n) = 2T(n/2) + n\nUsing Master Theorem:\nT(n) = Theta(n log n)\n\n(d) Time Complexity:\nBest Case : O(n log n)\nAverage Case : O(n log n)\nWorst Case : O(n log n)\n\nSpace Complexity:\nAuxiliary Space : O(n)\nRecursion Stack : O(log n)\nOverall Space : O(n)\n", "input": ""}, {"n": 2, "title": "Quick Sort", "cat": "Divide & Conquer", "file": "02_Quick_Sort.cpp", "code": "#include \u003ciostream>\n#include        \u003cvector>\n#include     \u003calgorithm>\nusing namespace std;\nlong long swapsCount = 0;\nlong long comparisonsCount = 0;\n// Partition using the LAST element as pivot\nint partition(vector\u003cint>& arr, int low, int high) {\n    int pivot = arr[high];\n    // Last element is pivot\n    int i = low - 1;\n    for (int j = low; j \u003c high; j++) {\n        comparisonsCount++;\n        if (arr[j] \u003c= pivot) {\n            i++;\n            if (i != j) {\n                swap(arr[i], arr[j]);\n                swapsCount++;\n            }\n        }\n    }\n    // Put pivot in its final position\n    if (i + 1 != high) {\n        swap(arr[i + 1], arr[high]);\n        swapsCount++;\n    }\n    int pivotIndex = i + 1;\n    // Display array after this partition\n    cout \u003c\u003c \"After partition: [ \";\n    for (int k = 0; k \u003c arr.size(); k++) {\n        if (k == pivotIndex) cout \u003c\u003c \"[\" \u003c\u003c arr[k] \u003c\u003c \"] \";\n        else cout \u003c\u003c arr[k] \u003c\u003c \" \";\n    }\n    cout \u003c\u003c \"] Pivot final position = \" \u003c\u003c pivotIndex \u003c\u003c endl;\n    return pivotIndex;\n}\nvoid quickSort(vector\u003cint>& arr, int low, int high) {\n    if (low \u003c high) {\n        int partitionIndex = partition(arr, low, high);\n        quickSort(arr, low, partitionIndex - 1);\n        quickSort(arr, partitionIndex + 1, high);\n    }\n}\nint main() {\n    int n;\n    cout \u003c\u003c \"Enter the size of array: \";\n    cin >> n;\n    vector\u003cint> arr(n);\n    cout \u003c\u003c \"Enter the array elements: \";\n    for (int i = 0; i \u003c n; i++) {\n        cin >> arr[i];\n    }\n    quickSort(arr, 0, n - 1);\n    cout \u003c\u003c \"\\nSorted Array: [ \";\n    for (int i = 0; i \u003c n; i++) {\n        cout \u003c\u003c arr[i];\n        if (i != n - 1) cout \u003c\u003c \", \";\n    }\n    cout \u003c\u003c \" ]\" \u003c\u003c endl;\n    cout \u003c\u003c \"\\nTotal swaps = \" \u003c\u003c swapsCount \u003c\u003c endl;\n    cout \u003c\u003c \"Total comparisons = \" \u003c\u003c comparisonsCount \u003c\u003c endl;\n    return 0;\n}\n", "output": "Enter the size of array: Enter the array elements: After partition: [ [1] 4 3 2 5 ] Pivot final position = 0\nAfter partition: [ 1 4 3 2 [5] ] Pivot final position = 4\nAfter partition: [ 1 [2] 3 4 5 ] Pivot final position = 1\nAfter partition: [ 1 2 3 [4] 5 ] Pivot final position = 3\n\nSorted Array: [ 1, 2, 3, 4, 5 ]\n\nTotal swaps = 2\nTotal comparisons = 10\n", "input": "5\n5 4 3 2 1\n"}, {"n": 3, "title": "Binary Search (Iterative & Recursive)", "cat": "Divide & Conquer", "file": "03_Binary_Search_Iterative_Recursive.cpp", "code": "#include    \u003ciostream>\nusing namespace std;\n// Recursive Binary Search\nint recursiveBinarySearch(int arr[], int low, int high, int key, int &comparisons) {\n    if (low > high) {\n        return -1;\n    }\n    int mid = low + (high - low) / 2;\n    cout \u003c\u003c \"low = \" \u003c\u003c low \u003c\u003c \", mid = \" \u003c\u003c mid \u003c\u003c \", high = \" \u003c\u003c high \u003c\u003c \" -> arr[mid] = \" \u003c\u003c arr[mid] \u003c\u003c endl;\n    comparisons++;\n    if (arr[mid] == key) {\n        return mid;\n    }\n    else if (key \u003c arr[mid]) {\n        return recursiveBinarySearch(arr, low, mid - 1, key, comparisons);\n    }\n    else {\n        return recursiveBinarySearch(arr, mid + 1, high, key, comparisons);\n    }\n}\n// Iterative Binary Search\nint iterativeBinarySearch(int arr[], int n, int key, int &comparisons) {\n    int low = 0;\n    int high = n - 1;\n    while (low \u003c= high) {\n        int mid = low + (high - low) / 2;\n        cout \u003c\u003c \"low = \" \u003c\u003c low \u003c\u003c \", mid = \" \u003c\u003c mid \u003c\u003c \", high = \" \u003c\u003c high \u003c\u003c \" -> arr[mid] = \" \u003c\u003c arr[mid] \u003c\u003c endl;\n        comparisons++;\n        if (arr[mid] == key) {\n            return mid;\n        }\n        else if (key \u003c arr[mid]) {\n            high = mid - 1;\n        }\n        else {\n            low = mid + 1;\n        }\n    }\n    return -1;\n}\nint main() {\n    int arr[] = {\n        2, 5, 8, 12, 16, 23, 38, 56, 72, 91\n    };\n    int n = 10;\n    int key;\n    cout \u003c\u003c \"Enter key to search: \";\n    cin >> key;\n    //                   ITERATIVE\n    cout \u003c\u003c \"\\n===== ITERATIVE BINARY SEARCH =====\\n\";\n    int iterativeComparisons = 0;\n    int iterativeResult = iterativeBinarySearch(arr, n, key, iterativeComparisons);\n    if (iterativeResult != -1) {\n        cout \u003c\u003c \"Key \" \u003c\u003c key \u003c\u003c \" found at index \" \u003c\u003c iterativeResult \u003c\u003c endl;\n    }\n    else {\n        cout \u003c\u003c \"Key \" \u003c\u003c key \u003c\u003c \" not found.\" \u003c\u003c endl;\n    }\n    cout \u003c\u003c \"Comparisons = \" \u003c\u003c iterativeComparisons \u003c\u003c endl;\n    //                  RECURSIVE\n    cout \u003c\u003c \"\\n===== RECURSIVE BINARY SEARCH =====\\n\";\n    int recursiveComparisons = 0;\n    int recursiveResult = recursiveBinarySearch(arr, 0, n - 1, key, recursiveComparisons);\n    if (recursiveResult != -1) {\n        cout \u003c\u003c \"Key \" \u003c\u003c key \u003c\u003c \" found at index \" \u003c\u003c recursiveResult \u003c\u003c endl;\n    }\n    else {\n        cout \u003c\u003c \"Key \" \u003c\u003c key \u003c\u003c \" not found.\" \u003c\u003c endl;\n    }\n    cout \u003c\u003c \"Comparisons = \" \u003c\u003c recursiveComparisons \u003c\u003c endl;\n    //                       COMPLEXITY\n    cout \u003c\u003c \"\\n===== COMPLEXITY =====\\n\";\n    cout \u003c\u003c \"Recurrence: T(n) = T(n/2) + O(1)\" \u003c\u003c endl;\n    cout \u003c\u003c \"Time Complexity: O(log n)\" \u003c\u003c endl;\n    cout \u003c\u003c \"Iterative Space Complexity: O(1)\" \u003c\u003c endl;\n    cout \u003c\u003c \"Recursive Space Complexity: O(log n)\" \u003c\u003c endl;\n    return 0;\n}\n", "output": "Enter key to search: \n===== ITERATIVE BINARY SEARCH =====\nlow = 0, mid = 4, high = 9 -> arr[mid] = 16\nlow = 5, mid = 7, high = 9 -> arr[mid] = 56\nlow = 5, mid = 5, high = 6 -> arr[mid] = 23\nKey 23 found at index 5\nComparisons = 3\n\n===== RECURSIVE BINARY SEARCH =====\nlow = 0, mid = 4, high = 9 -> arr[mid] = 16\nlow = 5, mid = 7, high = 9 -> arr[mid] = 56\nlow = 5, mid = 5, high = 6 -> arr[mid] = 23\nKey 23 found at index 5\nComparisons = 3\n\n===== COMPLEXITY =====\nRecurrence: T(n) = T(n/2) + O(1)\nTime Complexity: O(log n)\nIterative Space Complexity: O(1)\nRecursive Space Complexity: O(log n)\n", "input": "23\n"}, {"n": 4, "title": "Maximum and Minimum", "cat": "Divide & Conquer", "file": "04_Maximum_and_Minimum.cpp", "code": "#include \u003ciostream>\nusing namespace std;\nstruct MaxMin {\n    int maximum;\n    int minimum;\n};\nint comparisons = 0;\n// Divide and Conquer Max-Min\nMaxMin findMaxMin(int arr[], int low, int high) {\n    MaxMin result, left, right;\n    // Case 1: Only one element\n    if (low == high) {\n        result.maximum = arr[low];\n        result.minimum = arr[low];\n        return result;\n    }\n    // Case 2: Two elements\n    if (high == low + 1) {\n        comparisons++;\n        if (arr[low] > arr[high]) {\n            result.maximum = arr[low];\n            result.minimum = arr[high];\n        }\n        else {\n            result.maximum = arr[high];\n            result.minimum = arr[low];\n        }\n        return result;\n    }\n    // Divide\n    int mid = low + (high - low) / 2;\n    cout \u003c\u003c \"Divide: [\" \u003c\u003c low \u003c\u003c \", \" \u003c\u003c high \u003c\u003c \"]\" \u003c\u003c \" -> [\" \u003c\u003c low \u003c\u003c \", \" \u003c\u003c mid \u003c\u003c \"]\" \u003c\u003c \" and [\" \u003c\u003c mid + 1 \u003c\u003c \", \" \u003c\u003c high \u003c\u003c \"]\" \u003c\u003c endl;\n    // Conquer\n    left = findMaxMin(arr, low, mid);\n    right = findMaxMin(arr, mid + 1, high);\n    //    Combine:    compare       maximums\n    comparisons++;\n    result.maximum = (left.maximum > right.maximum) ? left.maximum : right.maximum;\n    //    Combine:     compare       minimums\n    comparisons++;\n    result.minimum = (left.minimum \u003c right.minimum) ? left.minimum : right.minimum;\n    return result;\n}\nint main() {\n    int arr[] = {\n        70, 250, 50, 80, 140, 12, 14\n    };\n    int n = 7;\n    cout \u003c\u003c \"Array: [ \";\n    for (int i = 0; i \u003c n; i++) {\n        cout \u003c\u003c arr[i] \u003c\u003c \" \";\n    }\n    cout \u003c\u003c \"]\\n\\n\";\n    MaxMin result = findMaxMin(arr, 0, n - 1);\n    cout \u003c\u003c \"\\nMaximum = \" \u003c\u003c result.maximum \u003c\u003c endl;\n    cout \u003c\u003c \"Minimum = \" \u003c\u003c result.minimum \u003c\u003c endl;\n    cout \u003c\u003c \"\\nDivide and Conquer comparisons = \" \u003c\u003c comparisons \u003c\u003c endl;\n    // Straightforward scan\n    int maxVal = arr[0];\n    int minVal = arr[0];\n    int scanComparisons = 0;\n    for (int i = 1; i \u003c n; i++) {\n        scanComparisons++;\n        if (arr[i] > maxVal) maxVal = arr[i];\n        scanComparisons++;\n        if (arr[i] \u003c minVal) minVal = arr[i];\n    }\n    cout \u003c\u003c \"Straightforward scan comparisons = \" \u003c\u003c scanComparisons \u003c\u003c endl;\n    cout \u003c\u003c \"\\nRecurrence: T(n) = T(n/2) + T(n/2) + 2\" \u003c\u003c endl;\n    cout \u003c\u003c \"Time Complexity: O(n)\" \u003c\u003c endl;\n    cout \u003c\u003c \"Space Complexity: O(log n) recursive stack\" \u003c\u003c endl;\n    return 0;\n}\n", "output": "Array: [ 70 250 50 80 140 12 14 ]\n\nDivide: [0, 6] -> [0, 3] and [4, 6]\nDivide: [0, 3] -> [0, 1] and [2, 3]\nDivide: [4, 6] -> [4, 5] and [6, 6]\n\nMaximum = 250\nMinimum = 12\n\nDivide and Conquer comparisons = 9\nStraightforward scan comparisons = 12\n\nRecurrence: T(n) = T(n/2) + T(n/2) + 2\nTime Complexity: O(n)\nSpace Complexity: O(log n) recursive stack\n", "input": ""}, {"n": 5, "title": "Strassen Matrix Multiplication", "cat": "Divide & Conquer", "file": "05_Strassen_Matrix_Multiplication.cpp", "code": "#include \u003ciostream>\n#include \u003cchrono>\nusing namespace std;\nusing namespace chrono;\nvoid naiveMultiply(int A[2][2], int B[2][2], int C[2][2]) {\n    for (int i = 0; i \u003c 2; i++) {\n        for (int j = 0; j \u003c 2; j++) {\n            C[i][j] = 0;\n            for (int k = 0; k \u003c 2; k++) {\n                C[i][j] += A[i][k] * B[k][j];\n            }\n        }\n    }\n}\nvoid strassenMultiply(int A[2][2], int B[2][2], int C[2][2]) {\n    int M1 = (A[0][0] + A[1][1]) * (B[0][0] + B[1][1]);\n    int M2 = (A[1][0] + A[1][1]) * B[0][0];\n    int M3 = A[0][0] * (B[0][1] - B[1][1]);\n    int M4 = A[1][1] * (B[1][0] - B[0][0]);\n    int M5 = (A[0][0] + A[0][1]) * B[1][1];\n    int M6 = (A[1][0] - A[0][0]) * (B[0][0] + B[0][1]);\n    int M7 = (A[0][1] - A[1][1]) * (B[1][0] + B[1][1]);\n    // Assemble C\n    C[0][0] = M1 + M4 - M5 + M7;\n    C[0][1] = M3 + M5;\n    C[1][0] = M2 + M4;\n    C[1][1] = M1 - M2 + M3 + M6;\n    cout \u003c\u003c \"\\nStrassen Products:\" \u003c\u003c endl;\n    cout \u003c\u003c \"M1 = \" \u003c\u003c M1 \u003c\u003c endl;\n    cout \u003c\u003c \"M2 = \" \u003c\u003c M2 \u003c\u003c endl;\n    cout \u003c\u003c \"M3 = \" \u003c\u003c M3 \u003c\u003c endl;\n    cout \u003c\u003c \"M4 = \" \u003c\u003c M4 \u003c\u003c endl;\n    cout \u003c\u003c \"M5 = \" \u003c\u003c M5 \u003c\u003c endl;\n    cout \u003c\u003c \"M6 = \" \u003c\u003c M6 \u003c\u003c endl;\n    cout \u003c\u003c \"M7 = \" \u003c\u003c M7 \u003c\u003c endl;\n}\nvoid displayMatrix(int C[2][2]) {\n    for (int i = 0; i \u003c 2; i++) {\n        for (int j = 0; j \u003c 2; j++) {\n            cout \u003c\u003c C[i][j] \u003c\u003c \" \";\n        }\n        cout \u003c\u003c endl;\n    }\n}\nint main() {\n    int A[2][2] = {\n        {\n            1, 2\n        }, {\n            3, 4\n        }\n    };\n    int B[2][2] = {\n        {\n            5, 6\n        }, {\n            7, 8\n        }\n    };\n    int C_naive[2][2];\n    int C_strassen[2][2];\n    // ==============================\n    // 1. NAIVE APPROACH\n    auto startNaive = high_resolution_clock::now();\n    naiveMultiply(A, B, C_naive);\n    auto endNaive = high_resolution_clock::now();\n    auto naiveTime = duration_cast\u003cnanoseconds>(endNaive - startNaive);\n    cout \u003c\u003c \"===== NAIVE APPROACH =====\" \u003c\u003c endl;\n    cout \u003c\u003c \"Result Matrix:\" \u003c\u003c endl;\n    displayMatrix(C_naive);\n    cout \u003c\u003c \"Multiplications = 8\" \u003c\u003c endl;\n    cout \u003c\u003c \"Time = \" \u003c\u003c naiveTime.count() \u003c\u003c \" ns\" \u003c\u003c endl;\n    // ==============================\n    // 2. STRASSEN APPROACH\n    auto startStrassen = high_resolution_clock::now();\n    strassenMultiply(A, B, C_strassen);\n    auto endStrassen = high_resolution_clock::now();\n    auto strassenTime = duration_cast\u003cnanoseconds>(endStrassen - startStrassen);\n    cout \u003c\u003c \"\\n===== STRASSEN APPROACH =====\" \u003c\u003c endl;\n    cout \u003c\u003c \"Result Matrix:\" \u003c\u003c endl;\n    displayMatrix(C_strassen);\n    cout \u003c\u003c \"Multiplications = 7\" \u003c\u003c endl;\n    cout \u003c\u003c \"Time = \" \u003c\u003c strassenTime.count() \u003c\u003c \" ns\" \u003c\u003c endl;\n    // ==============================\n    // COMPARISON\n    cout \u003c\u003c \"\\n===== COMPARISON =====\" \u003c\u003c endl;\n    cout \u003c\u003c \"Naive Multiplications = 8\" \u003c\u003c endl;\n    cout \u003c\u003c \"Strassen Multiplications = 7\" \u003c\u003c endl;\n    cout \u003c\u003c \"Multiplications Saved = 1\" \u003c\u003c endl;\n    cout \u003c\u003c \"\\nNaive Time = \" \u003c\u003c naiveTime.count() \u003c\u003c \" ns\" \u003c\u003c endl;\n    cout \u003c\u003c \"Strassen Time = \" \u003c\u003c strassenTime.count() \u003c\u003c \" ns\" \u003c\u003c endl;\n    // ==============================\n    // COMPLEXITY\n    cout \u003c\u003c \"\\n===== COMPLEXITY =====\" \u003c\u003c endl;\n    cout \u003c\u003c \"Naive: O(n^3)\" \u003c\u003c endl;\n    cout \u003c\u003c \"Strassen Recurrence: \" \u003c\u003c \"T(n) = 7T(n/2) + O(n^2)\" \u003c\u003c endl;\n    cout \u003c\u003c \"Strassen: O(n^log2(7)) = O(n^2.807)\" \u003c\u003c endl;\n    return 0;\n}\n", "output": "===== NAIVE APPROACH =====\nResult Matrix:\n19 22 \n43 50 \nMultiplications = 8\nTime = 334 ns\n\nStrassen Products:\nM1 = 65\nM2 = 35\nM3 = -2\nM4 = 8\nM5 = 24\nM6 = 22\nM7 = -30\n\n===== STRASSEN APPROACH =====\nResult Matrix:\n19 22 \n43 50 \nMultiplications = 7\nTime = 3511 ns\n\n===== COMPARISON =====\nNaive Multiplications = 8\nStrassen Multiplications = 7\nMultiplications Saved = 1\n\nNaive Time = 334 ns\nStrassen Time = 3511 ns\n\n===== COMPLEXITY =====\nNaive: O(n^3)\nStrassen Recurrence: T(n) = 7T(n/2) + O(n^2)\nStrassen: O(n^log2(7)) = O(n^2.807)\n", "input": ""}, {"n": 6, "title": "Fractional Knapsack", "cat": "Greedy", "file": "06_Fractional_Knapsack.cpp", "code": "#include \u003ciostream>\n#include \u003ciomanip>\nusing namespace std;\nstruct Item {\n    int value;\n    int weight;\n    double ratio;\n};\nint main() {\n    Item items[3] = {\n        {\n            60, 10, 0\n        }, {\n            100, 20, 0\n        }, {\n            120, 30, 0\n        }\n    };\n    int capacity = 50;\n    double maxValue = 0.0;\n    // Step 1: Calculate value-to-weight ratio\n    for (int i = 0; i \u003c 3; i++) {\n        items[i].ratio = (double)items[i].value / items[i].weight;\n    }\n    // Step 2: Sort items in descending order of ratio (pairwise comparison and swap)\n    for (int i = 0; i \u003c 2; i++) {\n        for (int j = i + 1; j \u003c 3; j++) {\n            if (items[i].ratio \u003c items[j].ratio) {\n                Item temp = items[i];\n                items[i] = items[j];\n                items[j] = temp;\n            }\n        }\n    }\n    cout \u003c\u003c \"Items after sorting by Value/Weight Ratio:\\n\";\n    cout \u003c\u003c \"Value\\tWeight\\tRatio\\n\";\n    for (int i = 0; i \u003c 3; i++) {\n        cout \u003c\u003c items[i].value \u003c\u003c \"\\t\" \u003c\u003c items[i].weight \u003c\u003c \"\\t\" \u003c\u003c fixed \u003c\u003c setprecision(2) \u003c\u003c items[i].ratio \u003c\u003c endl;\n    }\n    // Step 3 & 4: Select items greedily\n    for (int i = 0; i \u003c 3; i++) {\n        if (capacity >= items[i].weight) {\n            capacity -= items[i].weight;\n            maxValue += items[i].value;\n            cout \u003c\u003c \"\\nTook full item (Value = \" \u003c\u003c items[i].value \u003c\u003c \", Weight = \" \u003c\u003c items[i].weight \u003c\u003c \")\";\n        }\n        else {\n            double fraction = (double)capacity / items[i].weight;\n            maxValue += items[i].value * fraction;\n            cout \u003c\u003c \"\\nTook \" \u003c\u003c fixed \u003c\u003c setprecision(2) \u003c\u003c fraction \u003c\u003c \" fraction of item (Value = \" \u003c\u003c items[i].value \u003c\u003c \", Weight = \" \u003c\u003c items[i].weight \u003c\u003c \")\";\n            break;\n        }\n    }\n    // Step 5: Display maximum value\n    cout \u003c\u003c \"\\n\\nMaximum value in knapsack = \" \u003c\u003c fixed \u003c\u003c setprecision(2) \u003c\u003c maxValue \u003c\u003c endl;\n    return 0;\n}\n", "output": "Items after sorting by Value/Weight Ratio:\nValue\tWeight\tRatio\n60\t10\t6.00\n100\t20\t5.00\n120\t30\t4.00\n\nTook full item (Value = 60, Weight = 10)\nTook full item (Value = 100, Weight = 20)\nTook 0.67 fraction of item (Value = 120, Weight = 30)\n\nMaximum value in knapsack = 240.00\n", "input": ""}, {"n": 7, "title": "Job Sequencing with Deadlines", "cat": "Greedy", "file": "07_Job_Sequencing_with_Deadlines.cpp", "code": "#include \u003ciostream>\n#include \u003cvector>\n#include \u003calgorithm>\n#include \u003cstring>\nusing namespace std;\nstruct Job {\n    string id;\n    int deadline;\n    int profit;\n};\nbool compare(Job a, Job b) {\n    return a.profit > b.profit;\n}\nint main() {\n    Job jobs[] = {\n        {\n            \"J1\", 2, 100\n        }, {\n            \"J2\", 1, 50\n        }, {\n            \"J3\", 2, 80\n        }, {\n            \"J4\", 3, 70\n        }, {\n            \"J5\", 1, 60\n        }\n    };\n    int n = 5;\n    cout \u003c\u003c \"Original Jobs:\\n\";\n    for (int i = 0; i \u003c n; i++) {\n        cout \u003c\u003c jobs[i].id \u003c\u003c \" Deadline = \" \u003c\u003c jobs[i].deadline \u003c\u003c \" Profit = \" \u003c\u003c jobs[i].profit \u003c\u003c endl;\n    }\n    // Sort jobs according to decreasing profit\n    sort(jobs, jobs + n, compare);\n    cout \u003c\u003c \"\\nJobs after sorting by decreasing profit:\\n\";\n    for (int i = 0; i \u003c n; i++) {\n        cout \u003c\u003c jobs[i].id \u003c\u003c \" Deadline = \" \u003c\u003c jobs[i].deadline \u003c\u003c \" Profit = \" \u003c\u003c jobs[i].profit \u003c\u003c endl;\n    }\n    // Find maximum deadline\n    int maxDeadline = 0;\n    for (int i = 0; i \u003c n; i++) {\n        if (jobs[i].deadline > maxDeadline) {\n            maxDeadline = jobs[i].deadline;\n        }\n    }\n    // Create slots\n    vector\u003cstring> slot(maxDeadline + 1);\n    vector\u003cbool> filled(maxDeadline + 1, false);\n    int totalProfit = 0;\n    // Schedule jobs\n    for (int i = 0; i \u003c n; i++) {\n        for (int j = jobs[i].deadline; j >= 1; j--) {\n            if (!filled[j]) {\n                slot[j] = jobs[i].id;\n                filled[j] = true;\n                totalProfit += jobs[i].profit;\n                break;\n            }\n        }\n    }\n    // Display selected jobs\n    cout \u003c\u003c \"\\nJob Sequence: \";\n    for (int i = 1; i \u003c= maxDeadline; i++) {\n        if (filled[i]) {\n            cout \u003c\u003c slot[i] \u003c\u003c \" \";\n        }\n    }\n    cout \u003c\u003c \"\\nMaximum Total Profit = \" \u003c\u003c totalProfit \u003c\u003c endl;\n    return 0;\n}\n", "output": "Original Jobs:\nJ1 Deadline = 2 Profit = 100\nJ2 Deadline = 1 Profit = 50\nJ3 Deadline = 2 Profit = 80\nJ4 Deadline = 3 Profit = 70\nJ5 Deadline = 1 Profit = 60\n\nJobs after sorting by decreasing profit:\nJ1 Deadline = 2 Profit = 100\nJ3 Deadline = 2 Profit = 80\nJ4 Deadline = 3 Profit = 70\nJ5 Deadline = 1 Profit = 60\nJ2 Deadline = 1 Profit = 50\n\nJob Sequence: J3 J1 J4 \nMaximum Total Profit = 250\n", "input": ""}, {"n": 8, "title": "Median of Two Sorted Arrays", "cat": "Divide & Conquer", "file": "08_Median_of_Two_Sorted_Arrays.cpp", "code": "#include \u003ciostream>\n#include \u003calgorithm>\nusing namespace std;\n \n// Find median using merge method\ndouble findMedianByMerge(const int A[], const int B[], int n) {\n    int i = 0, j = 0;\n    int m1 = -1, m2 = -1;\n    for (int count = 0; count \u003c= n; count++) {\n        m1 = m2;\n        if (i \u003c n && j \u003c n) {\n            if (A[i] \u003c= B[j]) m2 = A[i++];\n            else m2 = B[j++];\n        }\n        else if (i \u003c n) m2 = A[i++];\n        else m2 = B[j++];\n    }\n    return (m1 + m2) / 2.0;\n}\n \n// Median of one sorted array\ndouble getArrayMedian(const int arr[], int n) {\n    if (n % 2 == 0)\n        return (arr[n / 2 - 1] + arr[n / 2]) / 2.0;\n    return arr[n / 2];\n}\n \n// Divide and conquer median calculation\ndouble findMedianDivideAndConquer(const int A[], const int B[], int n) {\n    if (n == 1) return (A[0] + B[0]) / 2.0;\n    if (n == 2) return (max(A[0], B[0]) + min(A[1], B[1])) / 2.0;\n    double m1 = getArrayMedian(A, n);\n    double m2 = getArrayMedian(B, n);\n    if (m1 == m2) return m1;\n    if (m1 \u003c m2) {\n        if (n % 2 == 0)\n            return findMedianDivideAndConquer(A + n / 2 - 1, B, n - n / 2 + 1);\n        return findMedianDivideAndConquer(A + n / 2, B, n - n / 2);\n    } else {\n        if (n % 2 == 0)\n            return findMedianDivideAndConquer(B + n / 2 - 1, A, n - n / 2 + 1);\n        return findMedianDivideAndConquer(B + n / 2, A, n - n / 2);\n    }\n}\n \nint main() {\n    int A[] = {1, 3, 8, 9, 15};\n    int B[] = {7, 11, 18, 19, 21};\n    int n = sizeof(A) / sizeof(A[0]);\n    cout \u003c\u003c \"Median of Two Sorted Arrays\\n\";\n    cout \u003c\u003c \"Array A: \";\n    for (int i = 0; i \u003c n; i++) cout \u003c\u003c A[i] \u003c\u003c \" \";\n    cout \u003c\u003c \"\\nArray B: \";\n    for (int i = 0; i \u003c n; i++) cout \u003c\u003c B[i] \u003c\u003c \" \";\n    cout \u003c\u003c \"\\n\\n\";\n    double median1 = findMedianByMerge(A, B, n);\n    double median2 = findMedianDivideAndConquer(A, B, n);\n    cout \u003c\u003c \"Approach 1 (Merge): \" \u003c\u003c median1 \u003c\u003c \"\\n\";\n    cout \u003c\u003c \"Approach 2 (Divide and Conquer): \" \u003c\u003c median2 \u003c\u003c \"\\n\";\n    return 0;\n}\n", "output": "Median of Two Sorted Arrays\nArray A: 1 3 8 9 15 \nArray B: 7 11 18 19 21 \n\nApproach 1 (Merge): 10\nApproach 2 (Divide and Conquer): 10\n", "input": ""}, {"n": 9, "title": "0/1 Knapsack – Dynamic Programming", "cat": "Dynamic Programming", "file": "09_0_1_Knapsack_Dynamic_Programming.cpp", "code": "#include \u003calgorithm>\n#include \u003cstring>\n#include \u003ciostream>\n#include \u003cvector>\n#include \u003ciomanip>\nusing namespace std;\n \n// Function to solve 0/1 Knapsack using Dynamic Programming\nvoid solve01Knapsack(int n, int W, const vector\u003cint>& weight, const vector\u003cint>& profit) {\n    // DP table: DP[n+1][W+1]\n    vector\u003cvector\u003cint>> DP(n + 1, vector\u003cint>(W + 1, 0));\n \n    // Build table DP[][] in bottom-up manner\n    for (int i = 1; i \u003c= n; i++) {\n        for (int w = 0; w \u003c= W; w++) {\n            if (weight[i - 1] > w) {\n                DP[i][w] = DP[i - 1][w]; // Cannot include item\n            } else {\n                int excludeItem = DP[i - 1][w];\n                int includeItem = profit[i - 1] + DP[i - 1][w - weight[i - 1]];\n                DP[i][w] = max(excludeItem, includeItem);\n            }\n        }\n    }\n \n    // Display the full DP table\n    cout \u003c\u003c \"--- DYNAMIC PROGRAMMING TABLE DP[6][11] ---\\n\";\n    cout \u003c\u003c \"Cap: \";\n    for (int w = 0; w \u003c= W; w++) cout \u003c\u003c setw(4) \u003c\u003c w;\n    cout \u003c\u003c \"\\n\" \u003c\u003c string(52, '-') \u003c\u003c \"\\n\";\n \n    for (int i = 0; i \u003c= n; i++) {\n        cout \u003c\u003c \"Itm\" \u003c\u003c setw(2) \u003c\u003c i \u003c\u003c \":\";\n        for (int w = 0; w \u003c= W; w++) {\n            cout \u003c\u003c setw(4) \u003c\u003c DP[i][w];\n        }\n        cout \u003c\u003c \"\\n\";\n    }\n \n    cout \u003c\u003c \"\\nMaximum Profit: \" \u003c\u003c DP[n][W] \u003c\u003c \"\\n\\n\";\n \n    // Backtracking to find selected items\n    cout \u003c\u003c \"--- BACKTRACKING SELECTED ITEMS ---\\n\";\n    int w = W;\n    int totalWeight = 0;\n    vector\u003cint> selectedItems;\n \n    for (int i = n; i > 0 && w > 0; i--) {\n        // If value came from includeItem, then item i-1 was included\n        if (DP[i][w] != DP[i - 1][w]) {\n            selectedItems.push_back(i);\n            totalWeight += weight[i - 1];\n            w -= weight[i - 1];\n        }\n    }\n \n    for (int item : selectedItems) {\n        cout \u003c\u003c \"-> Selected Item \" \u003c\u003c item \u003c\u003c \" (Weight: \" \u003c\u003c weight[item - 1]\n             \u003c\u003c \" kg, Profit: \" \u003c\u003c profit[item - 1] \u003c\u003c \")\\n\";\n    }\n \n    cout \u003c\u003c \"\\n======================================================\\n\";\n    cout \u003c\u003c \"Total Weight Utilized : \" \u003c\u003c totalWeight \u003c\u003c \" kg / \" \u003c\u003c W \u003c\u003c \" kg\\n\";\n    cout \u003c\u003c \"Total Maximum Profit  : \" \u003c\u003c DP[n][W] \u003c\u003c \"\\n\";\n    cout \u003c\u003c \"======================================================\\n\";\n}\n \nint main() {\n    int n = 5;\n    int capacity = 10;\n    vector\u003cint> weight = {2, 3, 4, 5, 6};\n    vector\u003cint> profit = {20, 30, 40, 50, 60};\n \n    cout \u003c\u003c \"======================================================\\n\";\n    cout \u003c\u003c \"         0/1 KNAPSACK DYNAMIC PROGRAMMING             \\n\";\n    cout \u003c\u003c \"======================================================\\n\";\n    cout \u003c\u003c \"Number of items: \" \u003c\u003c n \u003c\u003c \" | Knapsack Capacity: \" \u003c\u003c capacity \u003c\u003c \" kg\\n\\n\";\n \n    solve01Knapsack(n, capacity, weight, profit);\n    return 0;\n}\n", "output": "======================================================\n         0/1 KNAPSACK DYNAMIC PROGRAMMING             \n======================================================\nNumber of items: 5 | Knapsack Capacity: 10 kg\n\n--- DYNAMIC PROGRAMMING TABLE DP[6][11] ---\nCap:    0   1   2   3   4   5   6   7   8   9  10\n----------------------------------------------------\nItm 0:   0   0   0   0   0   0   0   0   0   0   0\nItm 1:   0   0  20  20  20  20  20  20  20  20  20\nItm 2:   0   0  20  30  30  50  50  50  50  50  50\nItm 3:   0   0  20  30  40  50  60  70  70  90  90\nItm 4:   0   0  20  30  40  50  60  70  80  90 100\nItm 5:   0   0  20  30  40  50  60  70  80  90 100\n\nMaximum Profit: 100\n\n--- BACKTRACKING SELECTED ITEMS ---\n-> Selected Item 4 (Weight: 5 kg, Profit: 50)\n-> Selected Item 2 (Weight: 3 kg, Profit: 30)\n-> Selected Item 1 (Weight: 2 kg, Profit: 20)\n\n======================================================\nTotal Weight Utilized : 10 kg / 10 kg\nTotal Maximum Profit  : 100\n======================================================\n", "input": ""}, {"n": 10, "title": "Randomized vs Ordinary Quick Sort", "cat": "Randomized", "file": "10_Randomized_vs_Ordinary_Quick_Sort.cpp", "code": "#include \u003calgorithm>\n#include \u003cstring>\n#include \u003cutility>\n#include \u003ciostream>\n#include \u003cvector>\n#include \u003ccstdlib>\n#include \u003cctime>\n#include \u003ciomanip>\nusing namespace std;\n \nint ordinaryComps = 0;\nint randomizedComps = 0;\n \n// Ordinary Partition: Fixed pivot at high\nint partitionOrdinary(vector\u003cint>& arr, int low, int high) {\n    int pivot = arr[high];\n    int i = low - 1;\n    for (int j = low; j \u003c high; j++) {\n        ordinaryComps++;\n        if (arr[j] \u003c= pivot) {\n            i++;\n            swap(arr[i], arr[j]);\n        }\n    }\n    swap(arr[i + 1], arr[high]);\n    return i + 1;\n}\n \nvoid ordinaryQuickSort(vector\u003cint>& arr, int low, int high) {\n    if (low \u003c high) {\n        int pi = partitionOrdinary(arr, low, high);\n        ordinaryQuickSort(arr, low, pi - 1);\n        ordinaryQuickSort(arr, pi + 1, high);\n    }\n}\n \n// Randomized Partition: Random pivot chosen from [low, high]\nint partitionRandomized(vector\u003cint>& arr, int low, int high) {\n    int randomIdx = low + rand() % (high - low + 1);\n    swap(arr[randomIdx], arr[high]);\n    int pivot = arr[high];\n    int i = low - 1;\n    for (int j = low; j \u003c high; j++) {\n        randomizedComps++;\n        if (arr[j] \u003c= pivot) {\n            i++;\n            swap(arr[i], arr[j]);\n        }\n    }\n    swap(arr[i + 1], arr[high]);\n    return i + 1;\n}\n \nvoid randomizedQuickSort(vector\u003cint>& arr, int low, int high) {\n    if (low \u003c high) {\n        int pi = partitionRandomized(arr, low, high);\n        randomizedQuickSort(arr, low, pi - 1);\n        randomizedQuickSort(arr, pi + 1, high);\n    }\n}\n \nvoid printArray(const vector\u003cint>& arr) {\n    for (int x : arr) cout \u003c\u003c x \u003c\u003c \" \";\n    cout \u003c\u003c \"\\n\";\n}\n \nint main() {\n    srand(42);\n    vector\u003cpair\u003cstring, vector\u003cint>>> testCases = {\n        {\"1. Unsorted Array\", {24, 9, 29, 14, 19, 27}},\n        {\"2. Sorted Array\", {10, 20, 30, 40, 50, 60}},\n        {\"3. Reverse-Sorted Array\", {60, 50, 40, 30, 20, 10}},\n        {\"4. Duplicate Elements\", {5, 2, 5, 1, 2}}\n    };\n \n    cout \u003c\u003c \"=========================================================\\n\";\n    cout \u003c\u003c \"     RANDOMIZED QUICK SORT VS ORDINARY QUICK SORT        \\n\";\n    cout \u003c\u003c \"=========================================================\\n\\n\";\n \n    for (auto& tc : testCases) {\n        cout \u003c\u003c tc.first \u003c\u003c \" Input: \";\n        printArray(tc.second);\n \n        vector\u003cint> a1 = tc.second;\n        vector\u003cint> a2 = tc.second;\n        ordinaryComps = 0;\n        randomizedComps = 0;\n \n        ordinaryQuickSort(a1, 0, a1.size() - 1);\n        randomizedQuickSort(a2, 0, a2.size() - 1);\n \n        cout \u003c\u003c \"Sorted Output       : \"; printArray(a1);\n        cout \u003c\u003c \"Ordinary (Last Pivot) Comparisons   : \" \u003c\u003c ordinaryComps \u003c\u003c \"\\n\";\n        cout \u003c\u003c \"Randomized (Random Pivot) Comps     : \" \u003c\u003c randomizedComps \u003c\u003c \"\\n\";\n        cout \u003c\u003c \"---------------------------------------------------------\\n\";\n    }\n \n    return 0;\n}\n", "output": "=========================================================\n     RANDOMIZED QUICK SORT VS ORDINARY QUICK SORT        \n=========================================================\n\n1. Unsorted Array Input: 24 9 29 14 19 27 \nSorted Output       : 9 14 19 24 27 29 \nOrdinary (Last Pivot) Comparisons   : 9\nRandomized (Random Pivot) Comps     : 9\n---------------------------------------------------------\n2. Sorted Array Input: 10 20 30 40 50 60 \nSorted Output       : 10 20 30 40 50 60 \nOrdinary (Last Pivot) Comparisons   : 15\nRandomized (Random Pivot) Comps     : 9\n---------------------------------------------------------\n3. Reverse-Sorted Array Input: 60 50 40 30 20 10 \nSorted Output       : 10 20 30 40 50 60 \nOrdinary (Last Pivot) Comparisons   : 15\nRandomized (Random Pivot) Comps     : 14\n---------------------------------------------------------\n4. Duplicate Elements Input: 5 2 5 1 2 \nSorted Output       : 1 2 2 5 5 \nOrdinary (Last Pivot) Comparisons   : 6\nRandomized (Random Pivot) Comps     : 9\n---------------------------------------------------------\n", "input": ""}, {"n": 11, "title": "Graph Coloring – Backtracking", "cat": "Backtracking", "file": "11_Graph_Coloring_Backtracking.cpp", "code": "#include \u003ciostream>\n#include \u003cvector>\n#include \u003cstring>\nusing namespace std;\n \nconst int V = 4;\nstring vertexNames[] = {\"A\", \"B\", \"C\", \"D\"};\nstring colorNames[] = {\"None\", \"Red\", \"Green\"};\n \n// Adjacency Matrix representation\nint graph[V][V] = {\n    {0, 1, 1, 0}, // A connects to B, C\n    {1, 0, 1, 1}, // B connects to A, C, D\n    {1, 1, 0, 1}, // C connects to A, B, D\n    {0, 1, 1, 0}  // D connects to B, C\n};\n \n// Check if current color assignment is safe\nbool isSafe(int v, const vector\u003cint>& color, int c) {\n    for (int i = 0; i \u003c V; i++) {\n        if (graph[v][i] && color[i] == c) {\n            return false; // Adjacent vertex already has color c\n        }\n    }\n    return true;\n}\n \n// Backtracking graph coloring utility\nbool graphColoringUtil(int m, vector\u003cint>& color, int v) {\n    if (v == V) return true; // Base case: All vertices colored\n \n    for (int c = 1; c \u003c= m; c++) {\n        cout \u003c\u003c \"Trying \" \u003c\u003c colorNames[c] \u003c\u003c \" for Vertex \" \u003c\u003c vertexNames[v] \u003c\u003c \"... \";\n        if (isSafe(v, color, c)) {\n            color[v] = c;\n            cout \u003c\u003c \"[VALID]\\n\";\n            if (graphColoringUtil(m, color, v + 1)) return true;\n            cout \u003c\u003c \"Backtracking from Vertex \" \u003c\u003c vertexNames[v] \u003c\u003c \"...\\n\";\n            color[v] = 0; // Backtrack\n        } else {\n            cout \u003c\u003c \"[CONFLICT with adjacent vertex]\\n\";\n        }\n    }\n    return false;\n}\n \nint main() {\n    int m = 2; // Maximum 2 colors: Red (1), Green (2)\n    vector\u003cint> color(V, 0);\n \n    cout \u003c\u003c \"========================================================\\n\";\n    cout \u003c\u003c \"      GRAPH COLORING PROBLEM USING BACKTRACKING         \\n\";\n    cout \u003c\u003c \"========================================================\\n\\n\";\n    cout \u003c\u003c \"Vertices: A, B, C, D | Colors Allowed: Red (1), Green (2)\\n\";\n    cout \u003c\u003c \"Edges: A-B, A-C, B-C, B-D, C-D\\n\\n\";\n \n    cout \u003c\u003c \"--- BACKTRACKING STATE-SPACE EXPLORATION ---\\n\";\n    bool hasSolution = graphColoringUtil(m, color, 0);\n \n    cout \u003c\u003c \"\\n========================================================\\n\";\n    if (!hasSolution) {\n        cout \u003c\u003c \"RESULT: NO SOLUTION EXISTS USING 2 COLORS!\\n\";\n        cout \u003c\u003c \"Reason: Vertices {A, B, C} form a complete 3-clique (K3 triangle).\\n\";\n        cout \u003c\u003c \"        By graph theory, any odd cycle requires at least\\n\";\n        cout \u003c\u003c \"        3 colors (Chromatic Number chromatic(G) >= 3).\\n\";\n    } else {\n        cout \u003c\u003c \"SOLUTION FOUND:\\n\";\n        for (int i = 0; i \u003c V; i++) {\n            cout \u003c\u003c \"Vertex \" \u003c\u003c vertexNames[i] \u003c\u003c \" -> \" \u003c\u003c colorNames[color[i]] \u003c\u003c \"\\n\";\n        }\n    }\n    cout \u003c\u003c \"========================================================\\n\";\n    return 0;\n}\n", "output": "========================================================\n      GRAPH COLORING PROBLEM USING BACKTRACKING         \n========================================================\n\nVertices: A, B, C, D | Colors Allowed: Red (1), Green (2)\nEdges: A-B, A-C, B-C, B-D, C-D\n\n--- BACKTRACKING STATE-SPACE EXPLORATION ---\nTrying Red for Vertex A... [VALID]\nTrying Red for Vertex B... [CONFLICT with adjacent vertex]\nTrying Green for Vertex B... [VALID]\nTrying Red for Vertex C... [CONFLICT with adjacent vertex]\nTrying Green for Vertex C... [CONFLICT with adjacent vertex]\nBacktracking from Vertex B...\nBacktracking from Vertex A...\nTrying Green for Vertex A... [VALID]\nTrying Red for Vertex B... [VALID]\nTrying Red for Vertex C... [CONFLICT with adjacent vertex]\nTrying Green for Vertex C... [CONFLICT with adjacent vertex]\nBacktracking from Vertex B...\nTrying Green for Vertex B... [CONFLICT with adjacent vertex]\nBacktracking from Vertex A...\n\n========================================================\nRESULT: NO SOLUTION EXISTS USING 2 COLORS!\nReason: Vertices {A, B, C} form a complete 3-clique (K3 triangle).\n        By graph theory, any odd cycle requires at least\n        3 colors (Chromatic Number chromatic(G) >= 3).\n========================================================\n", "input": ""}, {"n": 12, "title": "Naive String Matching", "cat": "String Matching", "file": "12_Naive_String_Matching.cpp", "code": "#include \u003ciostream>\n#include \u003cstring>\n#include \u003cvector>\n#include \u003ciomanip>\nusing namespace std;\n \n// Naive String Matching Algorithm\nvoid naiveStringMatch(const string& text, const string& pattern) {\n    int n = text.length();\n    int m = pattern.length();\n    vector\u003cint> matchIndices;\n    int totalComparisons = 0;\n \n    cout \u003c\u003c \"=== NAIVE STRING MATCHING ALGORITHM ===\\n\\n\";\n    cout \u003c\u003c \"Text    : \" \u003c\u003c text \u003c\u003c \" (n = \" \u003c\u003c n \u003c\u003c \")\\n\";\n    cout \u003c\u003c \"Pattern : \" \u003c\u003c pattern \u003c\u003c \" (m = \" \u003c\u003c m \u003c\u003c \")\\n\\n\";\n \n    cout \u003c\u003c \"Position | Substring | Result\\n\";\n    cout \u003c\u003c \"---------+-----------+-------------------------\\n\";\n \n    // Slide pattern over text one by one\n    for (int i = 0; i \u003c= n - m; i++) {\n        string window = text.substr(i, m);\n        int j = 0;\n \n        // Check for character match\n        while (j \u003c m && text[i + j] == pattern[j]) {\n            totalComparisons++;\n            j++;\n        }\n        if (j \u003c m) totalComparisons++; // Count the mismatching comparison\n \n        cout \u003c\u003c setw(8) \u003c\u003c i \u003c\u003c \" | \" \u003c\u003c setw(9) \u003c\u003c window \u003c\u003c \" | \";\n        if (j == m) {\n            cout \u003c\u003c \"Match (Found at index \" \u003c\u003c i \u003c\u003c \")\\n\";\n            matchIndices.push_back(i);\n        } else {\n            cout \u003c\u003c \"No match\\n\";\n        }\n    }\n \n    cout \u003c\u003c \"\\n============================================\\n\";\n    cout \u003c\u003c \"Final Result: Pattern occurs at indices: \";\n    for (int idx : matchIndices) cout \u003c\u003c idx \u003c\u003c \" \";\n    cout \u003c\u003c \"\\nTotal Character Comparisons Made: \" \u003c\u003c totalComparisons \u003c\u003c \"\\n\";\n    cout \u003c\u003c \"============================================\\n\";\n}\n \nint main() {\n    string text = \"AABAACAADAABAABA\";\n    string pattern = \"AABA\";\n    naiveStringMatch(text, pattern);\n    return 0;\n}\n", "output": "=== NAIVE STRING MATCHING ALGORITHM ===\n\nText    : AABAACAADAABAABA (n = 16)\nPattern : AABA (m = 4)\n\nPosition | Substring | Result\n---------+-----------+-------------------------\n       0 |      AABA | Match (Found at index 0)\n       1 |      ABAA | No match\n       2 |      BAAC | No match\n       3 |      AACA | No match\n       4 |      ACAA | No match\n       5 |      CAAD | No match\n       6 |      AADA | No match\n       7 |      ADAA | No match\n       8 |      DAAB | No match\n       9 |      AABA | Match (Found at index 9)\n      10 |      ABAA | No match\n      11 |      BAAB | No match\n      12 |      AABA | Match (Found at index 12)\n\n============================================\nFinal Result: Pattern occurs at indices: 0 9 12 \nTotal Character Comparisons Made: 30\n============================================\n", "input": ""}, {"n": 13, "title": "Rabin-Karp String Matching", "cat": "String Matching", "file": "13_Rabin_Karp_String_Matching.cpp", "code": "#include \u003ciostream>\n#include \u003cstring>\n#include \u003cvector>\n#include \u003ciomanip>\nusing namespace std;\n \n// Rabin-Karp String Matching Algorithm\nvoid rabinKarp(const string& text, const string& pattern, int q = 101, int d = 256) {\n    int n = text.length();\n    int m = pattern.length();\n    int pHash = 0; // Hash for pattern\n    int tHash = 0; // Hash for current text window\n    int h = 1;     // Multiplier d^(m-1) % q\n    vector\u003cint> occurrences;\n    int spuriousHits = 0;\n \n    // Calculate h = pow(d, m-1) % q\n    for (int i = 0; i \u003c m - 1; i++) {\n        h = (h * d) % q;\n    }\n \n    // Calculate initial hash values for pattern and first text window\n    for (int i = 0; i \u003c m; i++) {\n        pHash = (d * pHash + pattern[i]) % q;\n        tHash = (d * tHash + text[i]) % q;\n    }\n \n    cout \u003c\u003c \"=== RABIN-KARP STRING MATCHING ALGORITHM ===\\n\\n\";\n    cout \u003c\u003c \"Text    : \" \u003c\u003c text \u003c\u003c \" (Length: \" \u003c\u003c n \u003c\u003c \")\\n\";\n    cout \u003c\u003c \"Pattern : \" \u003c\u003c pattern \u003c\u003c \" (Length: \" \u003c\u003c m \u003c\u003c \")\\n\";\n    cout \u003c\u003c \"Radix d : \" \u003c\u003c d \u003c\u003c \" | Prime q: \" \u003c\u003c q \u003c\u003c \" | Multiplier h: \" \u003c\u003c h \u003c\u003c \"\\n\";\n    cout \u003c\u003c \"Pattern Hash Value: \" \u003c\u003c pHash \u003c\u003c \"\\n\\n\";\n \n    cout \u003c\u003c \"Index | Window | Text Hash | Status / Action\\n\";\n    cout \u003c\u003c \"------+--------+-----------+---------------------------------\\n\";\n \n    for (int i = 0; i \u003c= n - m; i++) {\n        string window = text.substr(i, m);\n        cout \u003c\u003c setw(5) \u003c\u003c i \u003c\u003c \" | \" \u003c\u003c setw(6) \u003c\u003c window \u003c\u003c \" | \" \u003c\u003c setw(9) \u003c\u003c tHash \u003c\u003c \" | \";\n \n        // If hash matches, perform character verification\n        if (pHash == tHash) {\n            int j = 0;\n            for (; j \u003c m; j++) {\n                if (text[i + j] != pattern[j]) break;\n            }\n            if (j == m) {\n                cout \u003c\u003c \"HASH MATCH -> VERIFIED EXACT MATCH!\\n\";\n                occurrences.push_back(i);\n            } else {\n                cout \u003c\u003c \"HASH MATCH -> SPURIOUS HIT (Mismatch)\\n\";\n                spuriousHits++;\n            }\n        } else {\n            cout \u003c\u003c \"Hash Mismatch -> Shift Window\\n\";\n        }\n \n        // Rolling hash computation for next window in O(1)\n        if (i \u003c n - m) {\n            tHash = (d * (tHash - text[i] * h) + text[i + m]) % q;\n            if (tHash \u003c 0) tHash += q; // Ensure non-negative modulo\n        }\n    }\n \n    cout \u003c\u003c \"\\n============================================\\n\";\n    cout \u003c\u003c \"Pattern occurs at indices: \";\n    for (int idx : occurrences) cout \u003c\u003c idx \u003c\u003c \" \";\n    cout \u003c\u003c \"\\nTotal Spurious Hits Handled: \" \u003c\u003c spuriousHits \u003c\u003c \"\\n\";\n    cout \u003c\u003c \"============================================\\n\";\n}\n \nint main() {\n    string text = \"AABAACAADAABAABA\";\n    string pattern = \"AABA\";\n    rabinKarp(text, pattern);\n    return 0;\n}\n", "output": "=== RABIN-KARP STRING MATCHING ALGORITHM ===\n\nText    : AABAACAADAABAABA (Length: 16)\nPattern : AABA (Length: 4)\nRadix d : 256 | Prime q: 101 | Multiplier h: 5\nPattern Hash Value: 79\n\nIndex | Window | Text Hash | Status / Action\n------+--------+-----------+---------------------------------\n    0 |   AABA |        79 | HASH MATCH -> VERIFIED EXACT MATCH!\n    1 |   ABAA |        12 | Hash Mismatch -> Shift Window\n    2 |   BAAC |        32 | Hash Mismatch -> Shift Window\n    3 |   AACA |        32 | Hash Mismatch -> Shift Window\n    4 |   ACAA |       100 | Hash Mismatch -> Shift Window\n    5 |   CAAD |        38 | Hash Mismatch -> Shift Window\n    6 |   AADA |        86 | Hash Mismatch -> Shift Window\n    7 |   ADAA |        87 | Hash Mismatch -> Shift Window\n    8 |   DAAB |        41 | Hash Mismatch -> Shift Window\n    9 |   AABA |        79 | HASH MATCH -> VERIFIED EXACT MATCH!\n   10 |   ABAA |        12 | Hash Mismatch -> Shift Window\n   11 |   BAAB |        31 | Hash Mismatch -> Shift Window\n   12 |   AABA |        79 | HASH MATCH -> VERIFIED EXACT MATCH!\n\n============================================\nPattern occurs at indices: 0 9 12 \nTotal Spurious Hits Handled: 0\n============================================\n", "input": ""}, {"n": 14, "title": "Sum of Subsets – Branch and Bound", "cat": "Branch & Bound", "file": "14_Sum_of_Subsets_Branch_and_Bound.cpp", "code": "#include \u003ciostream>\n#include \u003cvector>\n#include \u003cnumeric>\n#include \u003calgorithm>\nusing namespace std;\n \nint totalNodesExplored = 0;\nint prunedBranchesCount = 0;\n \n// Branch and Bound recursive state-space tree traversal\nvoid sumOfSubsetsBranchAndBound(\n    const vector\u003cint>& S,\n    int target,\n    int index,\n    int currentSum,\n    int remainingSum,\n    vector\u003cint>& currentSubset,\n    vector\u003cvector\u003cint>>& solutions\n) {\n    totalNodesExplored++;\n \n    // Solution found condition\n    if (currentSum == target) {\n        solutions.push_back(currentSubset);\n        return;\n    }\n \n    if (index >= S.size()) return;\n \n    int weight = S[index];\n \n    // Branch 1: INCLUDE current element S[index]\n    // Bounding Rule 1: Feasibility Bound (currentSum + weight \u003c= target)\n    // Bounding Rule 2: Upper Bound (currentSum + weight + remainingSum - weight >= target)\n    if (currentSum + weight \u003c= target && currentSum + remainingSum >= target) {\n        currentSubset.push_back(weight);\n        sumOfSubsetsBranchAndBound(S, target, index + 1, currentSum + weight, remainingSum - weight, currentSubset, solutions);\n        currentSubset.pop_back(); // Backtrack\n    } else {\n        prunedBranchesCount++; // Prune unpromising branch\n    }\n \n    // Branch 2: EXCLUDE current element S[index]\n    // Bounding Rule 3: Bound Check (currentSum + remainingSum - weight >= target)\n    if (currentSum + remainingSum - weight >= target) {\n        sumOfSubsetsBranchAndBound(S, target, index + 1, currentSum, remainingSum - weight, currentSubset, solutions);\n    } else {\n        prunedBranchesCount++; // Prune because remaining elements cannot reach target\n    }\n}\n \nint main() {\n    vector\u003cint> S = {5, 10, 12, 13, 15, 18};\n    int target = 30;\n \n    // Sort in ascending order to enable effective bounding\n    sort(S.begin(), S.end());\n    int totalSum = accumulate(S.begin(), S.end(), 0);\n \n    vector\u003cint> currentSubset;\n    vector\u003cvector\u003cint>> solutions;\n \n    cout \u003c\u003c \"=== SUM OF SUBSETS USING BRANCH AND BOUND ===\\n\\n\";\n    cout \u003c\u003c \"Given Set   : { \";\n    for (int x : S) cout \u003c\u003c x \u003c\u003c \" \";\n    cout \u003c\u003c \"}\\n\";\n    cout \u003c\u003c \"Target Sum  : \" \u003c\u003c target \u003c\u003c \" | Total Set Sum: \" \u003c\u003c totalSum \u003c\u003c \"\\n\\n\";\n \n    cout \u003c\u003c \"--- STATE-SPACE TREE EXPLORATION WITH PRUNING ---\\n\";\n    sumOfSubsetsBranchAndBound(S, target, 0, 0, totalSum, currentSubset, solutions);\n \n    cout \u003c\u003c \"Total State-Space Nodes Visited : \" \u003c\u003c totalNodesExplored \u003c\u003c \"\\n\";\n    cout \u003c\u003c \"Unpromising Branches Pruned     : \" \u003c\u003c prunedBranchesCount \u003c\u003c \"\\n\\n\";\n \n    cout \u003c\u003c \"============================================\\n\";\n    cout \u003c\u003c \"Subsets with sum \" \u003c\u003c target \u003c\u003c \":\\n\";\n    for (const auto& subset : solutions) {\n        cout \u003c\u003c \"  { \";\n        for (int x : subset) cout \u003c\u003c x \u003c\u003c \" \";\n        cout \u003c\u003c \"}\\n\";\n    }\n    cout \u003c\u003c \"============================================\\n\";\n \n    return 0;\n}\n", "output": "=== SUM OF SUBSETS USING BRANCH AND BOUND ===\n\nGiven Set   : { 5 10 12 13 15 18 }\nTarget Sum  : 30 | Total Set Sum: 73\n\n--- STATE-SPACE TREE EXPLORATION WITH PRUNING ---\nTotal State-Space Nodes Visited : 46\nUnpromising Branches Pruned     : 41\n\n============================================\nSubsets with sum 30:\n  { 5 10 15 }\n  { 5 12 13 }\n  { 12 18 }\n============================================\n", "input": ""}]</script><script>
-const data=JSON.parse(document.getElementById('data').textContent),list=document.getElementById('list'),search=document.getElementById('search'),category=document.getElementById('category');
-const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a};let timer;function toast(t){const a=document.getElementById('toast');a.textContent=t;a.hidden=false;clearTimeout(timer);timer=setTimeout(()=>a.hidden=true,2500)}
-async function copy(s){try{await navigator.clipboard.writeText(s);toast('Code copied to clipboard');return}catch(e){}const a=el('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();try{if(!document.execCommand('copy'))throw Error();toast('Code copied to clipboard')}catch(e){toast('Copy unavailable: select code manually')}a.remove()}
-function download(d){const u=URL.createObjectURL(new Blob([d.code],{type:'text/plain;charset=utf-8'}));const a=el('a');a.href=u;a.download=d.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Download requested: '+d.file)}
-function highlight(pre,code){const rx=/(\/\/.*$|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:int|void|double|bool|char|long|const|return|if|else|for|while|using|namespace|struct|true|false|auto|break|continue|vector|string|include)\b|\b\d+(?:\.\d+)?\b)/g;code.trimEnd().split('\n').forEach((line,i)=>{const row=el('span','code-line'),ln=el('span','ln',String(i+1));row.append(ln);let pos=0;for(const m of line.matchAll(rx)){row.append(document.createTextNode(line.slice(pos,m.index)));row.append(el('span',m[0].startsWith('//')?'comment':/^["']/.test(m[0])?'str':/^\d/.test(m[0])?'numlit':'kw',m[0]));pos=m.index+m[0].length}row.append(document.createTextNode(line.slice(pos)));pre.append(row)})}
-const cards=[];for(const c of [...new Set(data.map(d=>d.cat))]){const o=el('option','',c);o.value=c;category.append(o)}
-for(const d of data){const a=el('article'),h=el('div','head'),info=el('div','info'),label=el('div'),actions=el('div','actions'),body=el('div','body'),tabs=el('div','tabs'),code=el('pre'),output=el('pre');label.append(el('h2','',d.title),el('div','meta',d.file+' · '+d.cat));info.append(el('span','num',String(d.n).padStart(2,'0')),label);const view=el('button','','View code'),cp=el('button','copy','Copy code'),dl=el('button','','Download .cpp');actions.append(view,cp,dl);h.append(info,actions);a.append(h,body);body.hidden=true;view.setAttribute('aria-expanded','false');function toggle(open){body.hidden=!open;view.textContent=open?'Hide code':'View code';view.setAttribute('aria-expanded',String(open))}view.onclick=()=>toggle(body.hidden);cp.onclick=()=>copy(d.code);dl.onclick=()=>download(d);const ct=el('button','active','Source code'),ot=el('button','','Sample output');tabs.append(ct,ot);highlight(code,d.code);output.textContent=(d.input?'Sample input:\n'+d.input+'\nOutput:\n':'')+d.output;output.hidden=true;ct.onclick=()=>{code.hidden=false;output.hidden=true;ct.classList.add('active');ot.classList.remove('active')};ot.onclick=()=>{code.hidden=true;output.hidden=false;ot.classList.add('active');ct.classList.remove('active')};body.append(tabs,code,output);list.append(a);cards.push({d,a,toggle})}
-function filter(){let n=0;const q=search.value.toLowerCase().trim();for(const c of cards){c.a.hidden=!( (!category.value||category.value===c.d.cat)&&[c.d.title,c.d.file,c.d.cat,String(c.d.n)].join(' ').toLowerCase().includes(q));if(!c.a.hidden)n++}document.getElementById('count').textContent=n?n+' of 14 programs · Copy or download any complete file':'No matching programs. Try another search.'}search.oninput=category.onchange=filter;document.getElementById('expand').onclick=()=>cards.filter(c=>!c.a.hidden).forEach(c=>c.toggle(true));document.getElementById('collapse').onclick=()=>cards.forEach(c=>c.toggle(false));filter();
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>OS Lab Practical | Shounak Dixit</title><style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121b2d;--line:#29374c;--text:#e8edf6;--muted:#a6b3c8;--accent:#6ee7b7;--code:#080e19;--blue:#91b9ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--blue)}.wrap{max-width:1120px;margin:auto;padding:0 24px}header{padding:48px 0 28px;background:radial-gradient(ellipse at top right,#164047 0,transparent 55%);border-bottom:1px solid var(--line)}.eyebrow{font:700 12px/1.5 system-ui;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(34px,6vw,64px);line-height:1.04;letter-spacing:-.045em;margin:12px 0}h1 span{color:var(--accent)}.intro{color:var(--muted);max-width:760px;margin:16px 0}.badges{display:flex;flex-wrap:wrap;gap:8px}.badge{padding:4px 10px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--muted)}.badge.good{color:var(--accent);border-color:#28574c}.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 10px;border-bottom:1px solid var(--line)}.controls{display:flex;gap:8px;flex-wrap:wrap}input,select,button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px}input{flex:1;min-width:180px}button{cursor:pointer;font-weight:600;font-size:13px}button:hover{border-color:var(--accent);color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.count{font-size:12px;color:var(--muted);margin-top:7px}.setup{margin:24px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:15px 18px}.setup summary{font-weight:700;cursor:pointer}.setup p{color:var(--muted)}.setup pre{white-space:pre-wrap}.group{padding:12px 0}.group h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 0 10px}.program{border:1px solid var(--line);border-radius:11px;margin:9px 0;overflow:hidden;background:var(--panel)}.program summary{display:flex;align-items:center;gap:14px;padding:15px 16px;cursor:pointer;list-style:none}.program summary::-webkit-details-marker{display:none}.num{font:600 12px ui-monospace,monospace;color:var(--accent);background:#14352f;padding:6px 8px;border-radius:6px;min-width:34px;text-align:center}.names{flex:1;min-width:0}.name{display:block;font-size:16px;font-weight:700;line-height:1.35}.fname{display:block;font:12px/1.6 ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}.lang{font-size:11px;color:var(--blue);border:1px solid var(--line);padding:3px 8px;border-radius:6px}.chev{color:var(--muted);font-size:19px;transition:transform .15s}.program[open] .chev{transform:rotate(90deg)}.body{border-top:1px solid var(--line);padding:16px}.note{color:var(--muted);margin:0 0 12px}.codehead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.codehead strong{margin-right:auto;font:600 12px ui-monospace,monospace;color:var(--muted)}.primary{background:#173b34;color:#b2f5d8;border-color:#2a5c4e}pre{background:var(--code);border:1px solid var(--line);border-radius:8px;margin:8px 0 16px;padding:14px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;tab-size:4;white-space:pre;color:#dce8fb}pre.source{max-height:650px}.subhead{font-weight:700;font-size:13px;margin:14px 0 4px;color:var(--text)}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.split pre{max-height:260px}.direct{white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:26px;padding:24px 0 36px}.empty{padding:28px;text-align:center;color:var(--muted)}[hidden]{display:none!important}#toast{position:fixed;bottom:20px;right:20px;background:#173b34;color:#c0f7db;border:1px solid #2a5c4e;padding:10px 16px;border-radius:8px;z-index:10} @media(max-width:600px){.wrap{padding:0 12px}header{padding:28px 0 20px}.split{grid-template-columns:1fr;gap:0}.program summary{gap:9px;padding:12px 10px}.name{font-size:14px}.body{padding:10px}.toolbar{position:static}.controls>*{flex-grow:1}.lang{display:none}pre{font-size:12px}}@media print{body{background:white;color:black}.toolbar,.codehead button,#toast{display:none}.program,.setup{break-inside:avoid;background:white;color:black;border-color:#aaa}pre{background:#f5f5f5;color:black;white-space:pre-wrap;max-height:none!important}.note,.fname,.group h2,footer{color:#333}}
+
+.program-head{display:flex;align-items:center;gap:12px;padding:14px 16px;flex-wrap:wrap}.program-head .names{flex:1;min-width:180px}.program-head .primary{white-space:nowrap;min-width:100px}.setup-title{font-size:15px;margin:0}.setup{margin-top:18px}dialog{width:min(960px,calc(100% - 24px));max-height:90vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);overflow:auto}dialog::backdrop{background:#000a}.dialog-head{position:sticky;top:0;background:var(--panel);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);z-index:2}.dialog-head h2{font-size:17px;margin:0}.dialog-content .body{border:0}.dialog-head button{white-space:nowrap}.program-head button{flex-shrink:0}@media(max-width:600px){.program-head{gap:8px;padding:12px 10px}.program-head .names{min-width:calc(100% - 50px)}.program-head button{flex:1}.program-head .primary{min-width:0}}@media print{.program-head button,dialog{display:none}}
+html,body{scroll-behavior:auto!important;overflow-anchor:none}.toolbar{position:static}dialog,pre{scroll-behavior:auto!important;overflow-anchor:none}
+</style></head><body><header><div class="wrap"><div class="eyebrow">OPERATING SYSTEMS LAB · END-SEM REFERENCE</div><h1>All 37 programs.<br/><span>One file.</span></h1><p class="intro">Shounak Dixit · TY B.Tech Computer Engineering · Division E<br/>Copy any complete standalone Bash, C or C++ program directly from the list. Optional code preview and Linux instructions are available in a separate window. Works offline.</p><div class="badges"><span class="badge good">✓ 37 syntax/compile &amp; sample-run checked</span><span class="badge">Bash · C11 · C++17</span><span class="badge">Offline ready</span><span class="badge">7 practicals + further practice</span></div></div></header><div class="toolbar"><div class="wrap"><div class="controls"><input aria-label="Search programs" id="search" placeholder="Search: banker, pipe, FIFO, 3.4…" type="search"/><select aria-label="Filter by practical" id="filter"><option value="">All practicals</option><option value="1 · Shell scripting">1 · Shell scripting</option><option value="2 · Processes and IPC">2 · Processes and IPC</option><option value="3 · CPU scheduling">3 · CPU scheduling</option><option value="4 · Synchronization">4 · Synchronization</option><option value="5 · Deadlock avoidance">5 · Deadlock avoidance</option><option value="6 · Virtual memory">6 · Virtual memory</option><option value="7 · File system">7 · File system</option><option value="Extra · Syllabus further practice">Extra · Syllabus further practice</option></select></div><div aria-live="polite" class="count" id="count">37 of 37 programs</div></div></div><main class="wrap"><section class="setup"><h2 class="setup-title">Linux setup · installation and execution instructions</h2><p>Run in Ubuntu, Fedora, VirtualBox Linux or WSL. Use a separate practice directory. Each program is standalone: save it under the shown filename and compile it separately.</p><div class="subhead">Ubuntu</div><pre>sudo apt update
+sudo apt install build-essential nano man-db manpages-dev</pre><div class="subhead">Fedora</div><pre>sudo dnf install gcc gcc-c++ make nano man-db man-pages</pre><p>To edit: <code>nano filename</code> → Ctrl+O → Enter → Ctrl+X. For manual pages, e.g. <code>man 2 pipe</code>, search for <code>/EXAMPLE</code>; press q to quit. Run sample input only after starting the program. For the file command demos create a.txt with <code>echo "Hello Linux" &gt; a.txt</code>. Some Linux commands may need separate packages on minimal installations.</p></section><div class="empty" hidden="" id="empty">No matching programs. Try another search or filter.</div><section class="group" data-group="1 · Shell scripting"><h2>1 · Shell scripting</h2><article class="program" data-group="1 · Shell scripting" data-name="1A – Disk space usage disk.sh 1 · Shell scripting Bash"><div class="program-head"><span class="num">01</span><span class="names"><span class="name">1A – Disk space usage</span><span class="fname">disk.sh</span></span><span class="lang">Bash</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Display mounted file-system capacity, usage and free space.</p><div class="codehead"><strong>disk.sh</strong><button data-action="download" data-file="disk.sh">Download disk.sh</button></div><pre class="source"><code>#!/bin/bash
+while true; do
+    echo "1. Display disk usage  2. Exit"
+    read -rp "Choice: " ch || break
+    case $ch in
+        1) df -h ;;
+        2) exit 0 ;;
+        *) echo "Invalid choice" ;;
+    esac
+done
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">bash disk.sh</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>1
+2</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1. Display disk usage  2. Exit
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G   12M   30G   1% /
+tmpfs            64M     0   64M   0% /dev
+shm             3.0G     0  3.0G   0% /dev/shm
+1. Display disk usage  2. Exit</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">df -h; df -Th; du -sh .</pre></div></article><article class="program" data-group="1 · Shell scripting" data-name="1B – File and directory commands files.sh 1 · Shell scripting Bash"><div class="program-head"><span class="num">02</span><span class="names"><span class="name">1B – File and directory commands</span><span class="fname">files.sh</span></span><span class="lang">Bash</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Create a.txt first: echo "Hello Linux" &gt; a.txt.</p><div class="codehead"><strong>files.sh</strong><button data-action="download" data-file="files.sh">Download files.sh</button></div><pre class="source"><code>#!/bin/bash
+while true; do
+    echo "1.List 2.Find 3.Stat 4.Type 5.Count 6.Lines"
+    echo "7.Grep 8.Compare 9.Size 10.Hash 11.Link 12.Exit"
+    read -rp "Choice: " ch || break
+    case $ch in
+        1) ls -lh ;;
+        2) read -rp "Pattern: " p; find . -name "$p" ;;
+        3) read -rp "File: " f; stat -- "$f" ;;
+        4) read -rp "File: " f; file -- "$f" ;;
+        5) read -rp "File: " f; wc -- "$f" ;;
+        6) read -rp "File: " f; sed -n '1,5p' -- "$f" ;;
+        7) read -rp "File: " f; read -rp "Search: " p; grep -n -- "$p" "$f" ;;
+        8) read -rp "Two files: " a b; diff -u -- "$a" "$b" ;;
+        9) du -sh . ;;
+        10) read -rp "File: " f; sha256sum -- "$f" ;;
+        11) read -rp "Target and link: " a b; ln -s -- "$a" "$b" ;;
+        12) exit 0 ;;
+        *) echo "Invalid choice" ;;
+    esac
+done
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">bash files.sh</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>7
+a.txt
+Hello
+12</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1.List 2.Find 3.Stat 4.Type 5.Count 6.Lines
+7.Grep 8.Compare 9.Size 10.Hash 11.Link 12.Exit
+1:Hello Linux
+1.List 2.Find 3.Stat 4.Type 5.Count 6.Lines
+7.Grep 8.Compare 9.Size 10.Hash 11.Link 12.Exit</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ls; find; stat; file; wc; grep; diff; sha256sum</pre></div></article><article class="program" data-group="1 · Shell scripting" data-name="1C – File permissions and ownership permission.sh 1 · Shell scripting Bash"><div class="program-head"><span class="num">03</span><span class="names"><span class="name">1C – File permissions and ownership</span><span class="fname">permission.sh</span></span><span class="lang">Bash</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Use a practice file only; chown may require administrator privileges. r=4, w=2, x=1.</p><div class="codehead"><strong>permission.sh</strong><button data-action="download" data-file="permission.sh">Download permission.sh</button></div><pre class="source"><code>#!/bin/bash
+while true; do
+    echo "1.Check 2.Numeric 3.Symbolic 4.Owner 5.Group 6.Umask 7.Exit"
+    read -rp "Choice: " ch || break
+    case $ch in
+        1) read -rp "File: " f; ls -ld -- "$f"; stat -- "$f" ;;
+        2|3) read -rp "File: " f; read -rp "Mode: " p; chmod -- "$p" "$f" ;;
+        4) read -rp "File: " f; read -rp "Owner: " u; chown -- "$u" "$f" ;;
+        5) read -rp "File: " f; read -rp "Group: " g; chgrp -- "$g" "$f" ;;
+        6) umask ;;
+        7) exit 0 ;;
+        *) echo "Invalid choice" ;;
+    esac
+done
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">bash permission.sh</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>2
+a.txt
+644
+1
+a.txt
+7</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1.Check 2.Numeric 3.Symbolic 4.Owner 5.Group 6.Umask 7.Exit
+1.Check 2.Numeric 3.Symbolic 4.Owner 5.Group 6.Umask 7.Exit
+-rw-r--r-- 1 root root 12 Nov 30 16:56 a.txt
+  File: a.txt
+  Size: 12        	Blocks: 8          IO Block: 4096   regular file
+Device: 0,27	Inode: 524452      Links: 1
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-11-30 16:56:13.655883579 +0000
+Modify: 2026-11-30 16:56:13.656028083 +0000
+Change: 2026-11-30 16:56:13.656496901 +0000
+ Birth: 2026-11-30 16:56:13.655883579 +0000
+1.Check 2.Numeric 3.Symbolic 4.Owner 5.Group 6.Umask 7.Exit</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">touch a.txt; chmod 644 a.txt; ls -l a.txt; man chmod</pre></div></article></section><section class="group" data-group="2 · Processes and IPC"><h2>2 · Processes and IPC</h2><article class="program" data-group="2 · Processes and IPC" data-name="2 – Process creation using fork() forkdemo.c 2 · Processes and IPC C"><div class="program-head"><span class="num">04</span><span class="names"><span class="name">2 – Process creation using fork()</span><span class="fname">forkdemo.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">fork returns 0 in child, positive in parent, -1 on failure.</p><div class="codehead"><strong>forkdemo.c</strong><button data-action="download" data-file="forkdemo.c">Download forkdemo.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+int main(void)
+{
+    int pid = fork();
+    if (pid &lt; 0) return 1;
+    if (pid == 0)
+        printf("Child PID: %d\n", getpid());
+    else {
+        wait(NULL);
+        printf("Parent PID: %d\n", getpid());
+    }
+    return 0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 forkdemo.c -o forkdemo
+./forkdemo</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Child PID: 561
+Parent PID: 560</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 fork; man 2 wait; ps -ef</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.1 – Send message from parent to child pipe_message.c 2 · Processes and IPC C"><div class="program-head"><span class="num">05</span><span class="names"><span class="name">2.1 – Send message from parent to child</span><span class="fname">pipe_message.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">One pipe: fd[0] reads; fd[1] writes.</p><div class="codehead"><strong>pipe_message.c</strong><button data-action="download" data-file="pipe_message.c">Download pipe_message.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+int main(void)
+{
+    int fd[2];
+    char msg[] = "Hello Child", buf[50] = {0};
+    if (pipe(fd) == -1) return 1;
+    int pid = fork();
+    if (pid &lt; 0) return 1;
+    if (pid == 0) {
+        close(fd[1]);
+        if (read(fd[0], buf, sizeof(buf)-1) &gt; 0)
+            printf("Received: %s\n", buf);
+        close(fd[0]);
+    } else {
+        close(fd[0]);
+        write(fd[1], msg, sizeof(msg));
+        close(fd[1]);
+        wait(NULL);
+    }
+    return 0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_message.c -o pipe_message
+./pipe_message</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Received: Hello Child</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe; man 2 read; man 2 write</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.2 – Send an integer from parent to child pipe_integer.c 2 · Processes and IPC C"><div class="program-head"><span class="num">06</span><span class="names"><span class="name">2.2 – Send an integer from parent to child</span><span class="fname">pipe_integer.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note"></p><div class="codehead"><strong>pipe_integer.c</strong><button data-action="download" data-file="pipe_integer.c">Download pipe_integer.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+int main(void)
+{
+    int fd[2];
+    int n, x;
+    printf("Enter integer: ");
+    if (scanf("%d", &amp;n) != 1) return 1;
+    fflush(stdout);
+    if (pipe(fd) == -1) return 1;
+    int pid = fork();
+    if (pid &lt; 0) return 1;
+    if (pid == 0) {
+        close(fd[1]);
+        if (read(fd[0], &amp;x, sizeof(x)) == sizeof(x))
+            printf("Received: %d\n", x);
+        close(fd[0]);
+    } else {
+        close(fd[0]);
+        write(fd[1], &amp;n, sizeof(n));
+        close(fd[1]);
+        wait(NULL);
+    }
+    return 0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_integer.c -o pipe_integer
+./pipe_integer</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>12</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Enter integer: Received: 12</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe; man 2 read; man 2 write</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.3 – Child calculates square pipe_square.c 2 · Processes and IPC C"><div class="program-head"><span class="num">07</span><span class="names"><span class="name">2.3 – Child calculates square</span><span class="fname">pipe_square.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note"></p><div class="codehead"><strong>pipe_square.c</strong><button data-action="download" data-file="pipe_square.c">Download pipe_square.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+int main(void)
+{
+    int fd[2];
+    int n = 5, x;
+    if (pipe(fd) == -1) return 1;
+    int pid = fork();
+    if (pid &lt; 0) return 1;
+    if (pid == 0) {
+        close(fd[1]);
+        if (read(fd[0], &amp;x, sizeof(x)) == sizeof(x))
+            printf("Square: %d\n", x*x);
+        close(fd[0]);
+    } else {
+        close(fd[0]);
+        write(fd[1], &amp;n, sizeof(n));
+        close(fd[1]);
+        wait(NULL);
+    }
+    return 0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_square.c -o pipe_square
+./pipe_square</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Square: 25</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe; man 2 read; man 2 write</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.4 – Send array and calculate sum pipe_array.c 2 · Processes and IPC C"><div class="program-head"><span class="num">08</span><span class="names"><span class="name">2.4 – Send array and calculate sum</span><span class="fname">pipe_array.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note"></p><div class="codehead"><strong>pipe_array.c</strong><button data-action="download" data-file="pipe_array.c">Download pipe_array.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+int main(void)
+{
+    int fd[2];
+    int a[5] = {1,2,3,4,5};
+    if (pipe(fd) == -1) return 1;
+    int pid = fork();
+    if (pid &lt; 0) return 1;
+    if (pid == 0) {
+        close(fd[1]);
+        int b[5], sum = 0;
+        if (read(fd[0], b, sizeof(b)) == sizeof(b)) {
+            for (int i=0; i&lt;5; i++) sum += b[i];
+            printf("Sum: %d\n", sum);
+        }
+        close(fd[0]);
+    } else {
+        close(fd[0]);
+        write(fd[1], a, sizeof(a));
+        close(fd[1]);
+        wait(NULL);
+    }
+    return 0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_array.c -o pipe_array
+./pipe_array</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Sum: 15</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe; man 2 read; man 2 write</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.5 – Count characters, vowels, consonants and digits pipe_string.c 2 · Processes and IPC C"><div class="program-head"><span class="num">09</span><span class="names"><span class="name">2.5 – Count characters, vowels, consonants and digits</span><span class="fname">pipe_string.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note"></p><div class="codehead"><strong>pipe_string.c</strong><button data-action="download" data-file="pipe_string.c">Download pipe_string.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+#include &lt;ctype.h&gt;
+#include &lt;string.h&gt;
+
+int main(void)
+{
+    int fd[2];
+    char msg[] = "Hello123", buf[50] = {0};
+    if (pipe(fd) == -1) return 1;
+    int pid = fork();
+    if (pid &lt; 0) return 1;
+    if (pid == 0) {
+        close(fd[1]);
+        int v=0, c=0, d=0;
+        if (read(fd[0], buf, sizeof(buf)-1) &gt; 0) {
+            for (int i=0; buf[i]; i++) {
+                int ch = tolower((unsigned char)buf[i]);
+                if (isdigit(ch)) d++;
+                else if (isalpha(ch)) {
+                    if (strchr("aeiou",ch)) v++;
+                    else c++;
+                }
+            }
+            printf("Characters: %zu\nVowels: %d\nConsonants: %d\nDigits: %d\n", strlen(buf),v,c,d);
+        }
+        close(fd[0]);
+    } else {
+        close(fd[0]);
+        write(fd[1], msg, sizeof(msg));
+        close(fd[1]);
+        wait(NULL);
+    }
+    return 0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_string.c -o pipe_string
+./pipe_string</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Characters: 8
+Vowels: 2
+Consonants: 3
+Digits: 3</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe; man 2 read; man 2 write</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.6 – Two-way pipe communication: factorial pipe_factorial.c 2 · Processes and IPC C"><div class="program-head"><span class="num">10</span><span class="names"><span class="name">2.6 – Two-way pipe communication: factorial</span><span class="fname">pipe_factorial.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Fixed n=5; if changing input, keep n between 0 and 12 for a 32-bit int.</p><div class="codehead"><strong>pipe_factorial.c</strong><button data-action="download" data-file="pipe_factorial.c">Download pipe_factorial.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+int main(void)
+{
+    int p1[2], p2[2];
+    int n = 5, result = 1;
+    if (pipe(p1) == -1 || pipe(p2) == -1) return 1;
+    int pid = fork();
+    if (pid &lt; 0) return 1;
+    if (pid == 0) {
+        close(p1[1]);
+        close(p2[0]);
+        read(p1[0], &amp;n, sizeof(n));
+        for (int i=1; i&lt;=n; i++) result *= i;
+        write(p2[1], &amp;result, sizeof(result));
+        close(p1[0]);
+        close(p2[1]);
+    } else {
+        close(p1[0]);
+        close(p2[1]);
+        write(p1[1], &amp;n, sizeof(n));
+        close(p1[1]);
+        read(p2[0], &amp;result, sizeof(result));
+        printf("Factorial: %d\n", result);
+        close(p2[0]);
+        wait(NULL);
+    }
+    return 0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_factorial.c -o pipe_factorial
+./pipe_factorial</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Factorial: 120</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.7 – Parent-child sorting using Bubble Sort pipe_sort.c 2 · Processes and IPC C"><div class="program-head"><span class="num">11</span><span class="names"><span class="name">2.7 – Parent-child sorting using Bubble Sort</span><span class="fname">pipe_sort.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Two pipes: parent sends on p1, child returns result on p2.</p><div class="codehead"><strong>pipe_sort.c</strong><button data-action="download" data-file="pipe_sort.c">Download pipe_sort.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+int main(void)
+{
+    int p1[2], p2[2];
+    int a[] = {5,3,1,4,2};
+    if (pipe(p1) == -1 || pipe(p2) == -1) return 1;
+    int pid = fork();
+    if (pid &lt; 0) return 1;
+    if (pid == 0) {
+        close(p1[1]);
+        close(p2[0]);
+        read(p1[0], a, sizeof(a));
+        for (int i=0; i&lt;4; i++)
+            for (int j=0; j&lt;4-i; j++)
+                if (a[j] &gt; a[j+1]) {
+                    int temp=a[j]; a[j]=a[j+1]; a[j+1]=temp;
+                }
+        write(p2[1], a, sizeof(a));
+        close(p1[0]);
+        close(p2[1]);
+    } else {
+        close(p1[0]);
+        close(p2[1]);
+        write(p1[1], a, sizeof(a));
+        close(p1[1]);
+        read(p2[0], a, sizeof(a));
+        for (int i=0; i&lt;5; i++) printf("%d ",a[i]);
+        puts("");
+        close(p2[0]);
+        wait(NULL);
+    }
+    return 0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_sort.c -o pipe_sort
+./pipe_sort</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1 2 3 4 5</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.8 – Pipe-based mini calculator pipe_calculator.c 2 · Processes and IPC C"><div class="program-head"><span class="num">12</span><span class="names"><span class="name">2.8 – Pipe-based mini calculator</span><span class="fname">pipe_calculator.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Two pipes: parent sends on p1, child returns result on p2.</p><div class="codehead"><strong>pipe_calculator.c</strong><button data-action="download" data-file="pipe_calculator.c">Download pipe_calculator.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+#include &lt;math.h&gt;
+
+int main(void)
+{
+    int p1[2], p2[2];
+    struct Request { double a,b; char op; } r;
+    double ans;
+    printf("Enter expression (e.g. 10 + 5): ");
+    if (scanf("%lf %c %lf", &amp;r.a, &amp;r.op, &amp;r.b)!=3) return 1;
+    fflush(stdout);
+    if (pipe(p1) == -1 || pipe(p2) == -1) return 1;
+    int pid = fork();
+    if (pid &lt; 0) return 1;
+    if (pid == 0) {
+        close(p1[1]);
+        close(p2[0]);
+        read(p1[0], &amp;r, sizeof(r));
+        switch (r.op) {
+            case '+': ans=r.a+r.b; break;
+            case '-': ans=r.a-r.b; break;
+            case '*': ans=r.a*r.b; break;
+            case '/': ans=r.b==0 ? NAN : r.a/r.b; break;
+            default: ans=NAN;
+        }
+        write(p2[1], &amp;ans, sizeof(ans));
+        close(p1[0]);
+        close(p2[1]);
+    } else {
+        close(p1[0]);
+        close(p2[1]);
+        write(p1[1], &amp;r, sizeof(r));
+        close(p1[1]);
+        read(p2[0], &amp;ans, sizeof(ans));
+        if (isnan(ans)) puts("Invalid calculation");
+        else printf("Result: %.2f\n",ans);
+        close(p2[0]);
+        wait(NULL);
+    }
+    return 0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_calculator.c -o pipe_calculator
+./pipe_calculator</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>10 + 5</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Enter expression (e.g. 10 + 5): Result: 15.00</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 pipe</pre></div></article><article class="program" data-group="2 · Processes and IPC" data-name="2.9 – Multiple child processes: sum, maximum, minimum pipe_three_children.c 2 · Processes and IPC C"><div class="program-head"><span class="num">13</span><span class="names"><span class="name">2.9 – Multiple child processes: sum, maximum, minimum</span><span class="fname">pipe_three_children.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Each child receives the array through its own pipe; output order may vary.</p><div class="codehead"><strong>pipe_three_children.c</strong><button data-action="download" data-file="pipe_three_children.c">Download pipe_three_children.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+int main(void)
+{
+    int a[] = {10,20,5,30,15};
+    for (int k=0; k&lt;3; k++) {
+        int fd[2];
+        if (pipe(fd)==-1) return 1;
+        int pid=fork();
+        if (pid&lt;0) return 1;
+        if (pid==0) {
+            close(fd[1]);
+            int b[5];
+            if (read(fd[0],b,sizeof(b))!=sizeof(b)) return 1;
+            close(fd[0]);
+            int ans=k==0 ? 0 : b[0];
+            for (int i=0;i&lt;5;i++) {
+                if (k==0) ans+=b[i];
+                if (k==1 &amp;&amp; b[i]&gt;ans) ans=b[i];
+                if (k==2 &amp;&amp; b[i]&lt;ans) ans=b[i];
+            }
+            printf("Child %d: %d\n",k+1,ans);
+            return 0;
+        }
+        close(fd[0]);
+        write(fd[1],a,sizeof(a));
+        close(fd[1]);
+    }
+    for (int i=0;i&lt;3;i++) wait(NULL);
+    return 0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 pipe_three_children.c -o pipe_three_children
+./pipe_three_children</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Child 1: 80
+Child 2: 30
+Child 3: 5</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 fork; man 2 pipe</pre></div></article></section><section class="group" data-group="3 · CPU scheduling"><h2>3 · CPU scheduling</h2><article class="program" data-group="3 · CPU scheduling" data-name="3.1 – FCFS (First Come First Served) fcfs.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">14</span><span class="names"><span class="name">3.1 – FCFS (First Come First Served)</span><span class="fname">fcfs.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Choose a ready process; idle if none has arrived.</p><div class="codehead"><strong>fcfs.cpp</strong><button data-action="download" data-file="fcfs.cpp">Download fcfs.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int n, at[20], bt[20], rem[20], ct[20], first[20];
+    cout &lt;&lt; "Number of processes: ";
+    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
+    for (int i=0; i&lt;n; i++) {
+        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT: ";
+        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
+        rem[i]=bt[i]; first[i]=-1;
+    }
+    int t=0, done=0;
+    while (done&lt;n) {
+        int p=-1, best=0;
+        for (int i=0; i&lt;n; i++) {
+            if (at[i]&gt;t || rem[i]==0) continue;
+            int key=at[i];
+            if (p==-1 || key&lt;best || (key==best &amp;&amp; at[i]&lt;at[p])) {
+                p=i; best=key;
+            }
+        }
+        if (p==-1) { t++; continue; }
+        if (first[p]==-1) first[p]=t;
+        int run=rem[p];
+        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
+        t+=run; rem[p]-=run;
+        if (rem[p]==0) { ct[p]=t; done++; }
+    }
+
+    double sw=0, st=0, sr=0;
+    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
+    for (int i=0; i&lt;n; i++) {
+        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
+        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
+             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
+        sw+=wt; st+=tat; sr+=rt;
+    }
+    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
+         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 fcfs.cpp -o fcfs
+./fcfs</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+0 5
+1 3
+2 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT: P2 AT BT: P3 AT BT: P1: 0-5
+P2: 5-8
+P3: 8-9
+PID AT BT CT TAT WT RT
+1 0 5 5 5 0 0
+2 1 3 8 7 4 4
+3 2 1 9 7 6 6
+Average WT: 3.33333 TAT: 6.33333 RT: 3.33333</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ps -eo pid,comm,ni,pri,cls; man 7 sched</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.2 – SJF (Non-preemptive Shortest Job First) sjf.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">15</span><span class="names"><span class="name">3.2 – SJF (Non-preemptive Shortest Job First)</span><span class="fname">sjf.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Choose a ready process; idle if none has arrived.</p><div class="codehead"><strong>sjf.cpp</strong><button data-action="download" data-file="sjf.cpp">Download sjf.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int n, at[20], bt[20], rem[20], ct[20], first[20];
+    cout &lt;&lt; "Number of processes: ";
+    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
+    for (int i=0; i&lt;n; i++) {
+        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT: ";
+        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
+        rem[i]=bt[i]; first[i]=-1;
+    }
+    int t=0, done=0;
+    while (done&lt;n) {
+        int p=-1, best=0;
+        for (int i=0; i&lt;n; i++) {
+            if (at[i]&gt;t || rem[i]==0) continue;
+            int key=bt[i];
+            if (p==-1 || key&lt;best || (key==best &amp;&amp; at[i]&lt;at[p])) {
+                p=i; best=key;
+            }
+        }
+        if (p==-1) { t++; continue; }
+        if (first[p]==-1) first[p]=t;
+        int run=rem[p];
+        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
+        t+=run; rem[p]-=run;
+        if (rem[p]==0) { ct[p]=t; done++; }
+    }
+
+    double sw=0, st=0, sr=0;
+    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
+    for (int i=0; i&lt;n; i++) {
+        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
+        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
+             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
+        sw+=wt; st+=tat; sr+=rt;
+    }
+    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
+         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 sjf.cpp -o sjf
+./sjf</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+0 5
+1 3
+2 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT: P2 AT BT: P3 AT BT: P1: 0-5
+P3: 5-6
+P2: 6-9
+PID AT BT CT TAT WT RT
+1 0 5 5 5 0 0
+2 1 3 9 8 5 5
+3 2 1 6 4 3 3
+Average WT: 2.66667 TAT: 5.66667 RT: 2.66667</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ps -eo pid,comm,ni,pri,cls; man 7 sched</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.3 – SRTF (Preemptive SJF) srtf.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">16</span><span class="names"><span class="name">3.3 – SRTF (Preemptive SJF)</span><span class="fname">srtf.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Choose a ready process; idle if none has arrived.</p><div class="codehead"><strong>srtf.cpp</strong><button data-action="download" data-file="srtf.cpp">Download srtf.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int n, at[20], bt[20], rem[20], ct[20], first[20];
+    cout &lt;&lt; "Number of processes: ";
+    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
+    for (int i=0; i&lt;n; i++) {
+        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT: ";
+        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
+        rem[i]=bt[i]; first[i]=-1;
+    }
+    int t=0, done=0;
+    while (done&lt;n) {
+        int p=-1, best=0;
+        for (int i=0; i&lt;n; i++) {
+            if (at[i]&gt;t || rem[i]==0) continue;
+            int key=rem[i];
+            if (p==-1 || key&lt;best || (key==best &amp;&amp; at[i]&lt;at[p])) {
+                p=i; best=key;
+            }
+        }
+        if (p==-1) { t++; continue; }
+        if (first[p]==-1) first[p]=t;
+        int run=1;
+        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
+        t+=run; rem[p]-=run;
+        if (rem[p]==0) { ct[p]=t; done++; }
+    }
+
+    double sw=0, st=0, sr=0;
+    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
+    for (int i=0; i&lt;n; i++) {
+        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
+        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
+             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
+        sw+=wt; st+=tat; sr+=rt;
+    }
+    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
+         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 srtf.cpp -o srtf
+./srtf</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+0 5
+1 3
+2 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT: P2 AT BT: P3 AT BT: P1: 0-1
+P2: 1-2
+P3: 2-3
+P2: 3-4
+P2: 4-5
+P1: 5-6
+P1: 6-7
+P1: 7-8
+P1: 8-9
+PID AT BT CT TAT WT RT
+1 0 5 9 9 4 0
+2 1 3 5 4 1 0
+3 2 1 3 1 0 0
+Average WT: 1.66667 TAT: 4.66667 RT: 0</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ps -eo pid,comm,ni,pri,cls; man 7 sched</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.4 – Round Robin scheduling (RR) rr.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">17</span><span class="names"><span class="name">3.4 – Round Robin scheduling (RR)</span><span class="fname">rr.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Circular ready queue. New arrivals join before requeueing the interrupted process.</p><div class="codehead"><strong>rr.cpp</strong><button data-action="download" data-file="rr.cpp">Download rr.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int n, at[20], bt[20], rem[20], ct[20], first[20];
+    cout &lt;&lt; "Number of processes: ";
+    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
+
+    for (int i=0; i&lt;n; i++) {
+        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT: ";
+        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
+        rem[i]=bt[i]; first[i]=-1;
+    }
+    int quantum;
+    cout &lt;&lt; "Quantum: ";
+    if (!(cin &gt;&gt; quantum) || quantum&lt;=0) return 1;
+    int q[21], f=0, r=0, order[20];
+    for (int i=0; i&lt;n; i++) order[i]=i;
+    // Sort process indices by arrival time, keeping their original IDs.
+    for (int i=1; i&lt;n; i++) {
+        int x=order[i], j=i-1;
+        while (j&gt;=0 &amp;&amp; at[order[j]]&gt;at[x]) {
+            order[j+1]=order[j]; j--;
+        }
+        order[j+1]=x;
+    }
+    int t=0, next=0;
+    while (next&lt;n || f!=r) {
+        if (f==r &amp;&amp; t&lt;at[order[next]]) t=at[order[next]];
+        while (next&lt;n &amp;&amp; at[order[next]]&lt;=t) {
+            q[r]=order[next++]; r=(r+1)%21;
+        }
+        int p=q[f]; f=(f+1)%21;
+        if (first[p]==-1) first[p]=t;
+        int run=rem[p]&lt;quantum ? rem[p] : quantum;
+        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
+        t+=run; rem[p]-=run;
+        // New arrivals join before the interrupted process.
+        while (next&lt;n &amp;&amp; at[order[next]]&lt;=t) {
+            q[r]=order[next++]; r=(r+1)%21;
+        }
+        if (rem[p]&gt;0) { q[r]=p; r=(r+1)%21; }
+        else ct[p]=t;
+    }
+
+    double sw=0, st=0, sr=0;
+    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
+    for (int i=0; i&lt;n; i++) {
+        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
+        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
+             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
+        sw+=wt; st+=tat; sr+=rt;
+    }
+    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
+         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 rr.cpp -o rr
+./rr</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+0 5
+1 3
+2 1
+2</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT: P2 AT BT: P3 AT BT: Quantum: P1: 0-2
+P2: 2-4
+P3: 4-5
+P1: 5-7
+P2: 7-8
+P1: 8-9
+PID AT BT CT TAT WT RT
+1 0 5 9 9 4 0
+2 1 3 8 7 4 1
+3 2 1 5 3 2 2
+Average WT: 3.33333 TAT: 6.33333 RT: 1</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 7 sched; chrt -m</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.5 – Non-preemptive Priority scheduling priority.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">18</span><span class="names"><span class="name">3.5 – Non-preemptive Priority scheduling</span><span class="fname">priority.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Smaller priority number is higher priority.</p><div class="codehead"><strong>priority.cpp</strong><button data-action="download" data-file="priority.cpp">Download priority.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int n, at[20], bt[20], rem[20], ct[20], first[20];
+    cout &lt;&lt; "Number of processes: ";
+    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
+    int pr[20];
+    for (int i=0; i&lt;n; i++) {
+        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT Priority: ";
+        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i] &gt;&gt; pr[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
+        rem[i]=bt[i]; first[i]=-1;
+    }
+    int t=0, done=0;
+    while (done&lt;n) {
+        int p=-1, best=0;
+        for (int i=0; i&lt;n; i++) {
+            if (at[i]&gt;t || rem[i]==0) continue;
+            int key=pr[i];
+            if (p==-1 || key&lt;best || (key==best &amp;&amp; at[i]&lt;at[p])) {
+                p=i; best=key;
+            }
+        }
+        if (p==-1) { t++; continue; }
+        if (first[p]==-1) first[p]=t;
+        int run=rem[p];
+        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
+        t+=run; rem[p]-=run;
+        if (rem[p]==0) { ct[p]=t; done++; }
+    }
+
+    double sw=0, st=0, sr=0;
+    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
+    for (int i=0; i&lt;n; i++) {
+        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
+        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
+             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
+        sw+=wt; st+=tat; sr+=rt;
+    }
+    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
+         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 priority.cpp -o priority
+./priority</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+0 5 3
+1 3 2
+2 1 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT Priority: P2 AT BT Priority: P3 AT BT Priority: P1: 0-5
+P3: 5-6
+P2: 6-9
+PID AT BT CT TAT WT RT
+1 0 5 5 5 0 0
+2 1 3 9 8 5 5
+3 2 1 6 4 3 3
+Average WT: 2.66667 TAT: 5.66667 RT: 2.66667</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ps -eo pid,comm,ni,pri,cls; man 7 sched</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.6 – Preemptive Priority scheduling preemptive_priority.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">19</span><span class="names"><span class="name">3.6 – Preemptive Priority scheduling</span><span class="fname">preemptive_priority.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Smaller priority number is higher priority.</p><div class="codehead"><strong>preemptive_priority.cpp</strong><button data-action="download" data-file="preemptive_priority.cpp">Download preemptive_priority.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int n, at[20], bt[20], rem[20], ct[20], first[20];
+    cout &lt;&lt; "Number of processes: ";
+    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
+    int pr[20];
+    for (int i=0; i&lt;n; i++) {
+        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT Priority: ";
+        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i] &gt;&gt; pr[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
+        rem[i]=bt[i]; first[i]=-1;
+    }
+    int t=0, done=0;
+    while (done&lt;n) {
+        int p=-1, best=0;
+        for (int i=0; i&lt;n; i++) {
+            if (at[i]&gt;t || rem[i]==0) continue;
+            int key=pr[i];
+            if (p==-1 || key&lt;best || (key==best &amp;&amp; at[i]&lt;at[p])) {
+                p=i; best=key;
+            }
+        }
+        if (p==-1) { t++; continue; }
+        if (first[p]==-1) first[p]=t;
+        int run=1;
+        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
+        t+=run; rem[p]-=run;
+        if (rem[p]==0) { ct[p]=t; done++; }
+    }
+
+    double sw=0, st=0, sr=0;
+    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
+    for (int i=0; i&lt;n; i++) {
+        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
+        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
+             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
+        sw+=wt; st+=tat; sr+=rt;
+    }
+    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
+         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 preemptive_priority.cpp -o preemptive_priority
+./preemptive_priority</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+0 5 3
+1 3 2
+2 1 1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT Priority: P2 AT BT Priority: P3 AT BT Priority: P1: 0-1
+P2: 1-2
+P3: 2-3
+P2: 3-4
+P2: 4-5
+P1: 5-6
+P1: 6-7
+P1: 7-8
+P1: 8-9
+PID AT BT CT TAT WT RT
+1 0 5 9 9 4 0
+2 1 3 5 4 1 0
+3 2 1 3 1 0 0
+Average WT: 1.66667 TAT: 4.66667 RT: 0</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ps -eo pid,comm,ni,pri,cls; man 7 sched</pre></div></article><article class="program" data-group="3 · CPU scheduling" data-name="3.7 – Combined FCFS, SJF, SRTF and Priority scheduler scheduler.cpp 3 · CPU scheduling C++"><div class="program-head"><span class="num">20</span><span class="names"><span class="name">3.7 – Combined FCFS, SJF, SRTF and Priority scheduler</span><span class="fname">scheduler.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Five modes use the same ready-process selection loop; only the selection key and run length change. Enter priority for each process in every mode.</p><div class="codehead"><strong>scheduler.cpp</strong><button data-action="download" data-file="scheduler.cpp">Download scheduler.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int n, at[20], bt[20], rem[20], ct[20], first[20];
+    cout &lt;&lt; "Number of processes: ";
+    if (!(cin &gt;&gt; n) || n&lt;1 || n&gt;20) return 1;
+    int pr[20];
+    for (int i=0; i&lt;n; i++) {
+        cout &lt;&lt; "P" &lt;&lt; i+1 &lt;&lt; " AT BT Priority: ";
+        if (!(cin &gt;&gt; at[i] &gt;&gt; bt[i] &gt;&gt; pr[i]) || at[i]&lt;0 || bt[i]&lt;=0) return 1;
+        rem[i]=bt[i]; first[i]=-1;
+    }
+    int mode;
+    cout &lt;&lt; "1.FCFS 2.SJF 3.SRTF 4.Priority 5.Preemptive Priority: ";
+    if (!(cin &gt;&gt; mode) || mode&lt;1 || mode&gt;5) return 1;
+    int t=0, done=0;
+    while (done&lt;n) {
+        int p=-1, best=0;
+        for (int i=0; i&lt;n; i++) {
+            if (at[i]&gt;t || rem[i]==0) continue;
+            int key = mode==1 ? at[i] : mode==2 ? bt[i] : mode==3 ? rem[i] : pr[i];
+            if (p==-1 || key&lt;best || (key==best &amp;&amp; at[i]&lt;at[p])) {
+                p=i; best=key;
+            }
+        }
+        if (p==-1) { t++; continue; }
+        if (first[p]==-1) first[p]=t;
+        int run=(mode==3 || mode==5) ? 1 : rem[p];
+        cout &lt;&lt; "P" &lt;&lt; p+1 &lt;&lt; ": " &lt;&lt; t &lt;&lt; "-" &lt;&lt; t+run &lt;&lt; '\n';
+        t+=run; rem[p]-=run;
+        if (rem[p]==0) { ct[p]=t; done++; }
+    }
+
+    double sw=0, st=0, sr=0;
+    cout &lt;&lt; "PID AT BT CT TAT WT RT\n";
+    for (int i=0; i&lt;n; i++) {
+        int tat=ct[i]-at[i], wt=tat-bt[i], rt=first[i]-at[i];
+        cout &lt;&lt; i+1 &lt;&lt; ' ' &lt;&lt; at[i] &lt;&lt; ' ' &lt;&lt; bt[i] &lt;&lt; ' '
+             &lt;&lt; ct[i] &lt;&lt; ' ' &lt;&lt; tat &lt;&lt; ' ' &lt;&lt; wt &lt;&lt; ' ' &lt;&lt; rt &lt;&lt; '\n';
+        sw+=wt; st+=tat; sr+=rt;
+    }
+    cout &lt;&lt; "Average WT: " &lt;&lt; sw/n &lt;&lt; " TAT: " &lt;&lt; st/n
+         &lt;&lt; " RT: " &lt;&lt; sr/n &lt;&lt; '\n';
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 scheduler.cpp -o scheduler
+./scheduler</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+0 5 3
+1 3 2
+2 1 1
+3</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of processes: P1 AT BT Priority: P2 AT BT Priority: P3 AT BT Priority: 1.FCFS 2.SJF 3.SRTF 4.Priority 5.Preemptive Priority: P1: 0-1
+P2: 1-2
+P3: 2-3
+P2: 3-4
+P2: 4-5
+P1: 5-6
+P1: 6-7
+P1: 7-8
+P1: 8-9
+PID AT BT CT TAT WT RT
+1 0 5 9 9 4 0
+2 1 3 5 4 1 0
+3 2 1 3 1 0 0
+Average WT: 1.66667 TAT: 4.66667 RT: 0</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ps -eo pid,comm,ni,pri,cls; man 7 sched</pre></div></article></section><section class="group" data-group="4 · Synchronization"><h2>4 · Synchronization</h2><article class="program" data-group="4 · Synchronization" data-name="4 – Reader-Writer using mutex, semaphore and condition variable readerwriter.cpp 4 · Synchronization C++"><div class="program-head"><span class="num">21</span><span class="names"><span class="name">4 – Reader-Writer using mutex, semaphore and condition variable</span><span class="fname">readerwriter.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Five readers and three writers. First reader acquires, last reader releases. Waiting writers get preference. Output order varies.</p><div class="codehead"><strong>readerwriter.cpp</strong><button data-action="download" data-file="readerwriter.cpp">Download readerwriter.cpp</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;pthread.h&gt;
+#include &lt;semaphore.h&gt;
+
+int data=0, readers=0, waiting=0;
+bool writing=false;
+pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;
+pthread_cond_t cond=PTHREAD_COND_INITIALIZER;
+sem_t resource;
+
+void* reader(void* arg)
+{
+    pthread_mutex_lock(&amp;lock);
+    while (writing || waiting&gt;0)
+        pthread_cond_wait(&amp;cond,&amp;lock);
+    readers++;
+    if (readers==1) sem_wait(&amp;resource);
+    pthread_mutex_unlock(&amp;lock);
+
+    printf("Reader reads: %d\n",data);
+
+    pthread_mutex_lock(&amp;lock);
+    readers--;
+    if (readers==0) {
+        sem_post(&amp;resource);
+        pthread_cond_broadcast(&amp;cond);
+    }
+    pthread_mutex_unlock(&amp;lock);
+    return NULL;
+}
+
+void* writer(void* arg)
+{
+    pthread_mutex_lock(&amp;lock);
+    waiting++;
+    while (readers&gt;0 || writing)
+        pthread_cond_wait(&amp;cond,&amp;lock);
+    waiting--;
+    writing=true;
+    pthread_mutex_unlock(&amp;lock);
+
+    sem_wait(&amp;resource);
+    data++;
+    printf("Writer writes: %d\n",data);
+    sem_post(&amp;resource);
+
+    pthread_mutex_lock(&amp;lock);
+    writing=false;
+    pthread_cond_broadcast(&amp;cond);
+    pthread_mutex_unlock(&amp;lock);
+    return NULL;
+}
+
+int main()
+{
+    pthread_t r[5], w[3];
+    sem_init(&amp;resource,0,1);
+    for (int i=0;i&lt;5;i++) pthread_create(&amp;r[i],NULL,reader,NULL);
+    for (int i=0;i&lt;3;i++) pthread_create(&amp;w[i],NULL,writer,NULL);
+    for (int i=0;i&lt;5;i++) pthread_join(r[i],NULL);
+    for (int i=0;i&lt;3;i++) pthread_join(w[i],NULL);
+    printf("Final data: %d\n",data);
+    sem_destroy(&amp;resource);
+    pthread_mutex_destroy(&amp;lock);
+    pthread_cond_destroy(&amp;cond);
+    return 0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 readerwriter.cpp -o readerwriter -pthread
+./readerwriter</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Reader reads: 0
+Reader reads: 0
+Reader reads: 0
+Reader reads: 0
+Reader reads: 0
+Writer writes: 1
+Writer writes: 2
+Writer writes: 3
+Final data: 3</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 3 pthread_create; man 3 pthread_cond_wait; man 3 sem_wait</pre></div></article><article class="program" data-group="4 · Synchronization" data-name="4 – Reader-Writer using built-in read/write lock (alternative) rwlock.cpp 4 · Synchronization C++"><div class="program-head"><span class="num">22</span><span class="names"><span class="name">4 – Reader-Writer using built-in read/write lock (alternative)</span><span class="fname">rwlock.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Short alternative only; use the previous version if all three synchronization mechanisms are required.</p><div class="codehead"><strong>rwlock.cpp</strong><button data-action="download" data-file="rwlock.cpp">Download rwlock.cpp</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;pthread.h&gt;
+int data=0;
+pthread_rwlock_t rw=PTHREAD_RWLOCK_INITIALIZER;
+void* reader(void* arg)
+{
+    pthread_rwlock_rdlock(&amp;rw);
+    printf("Reading: %d\n",data);
+    pthread_rwlock_unlock(&amp;rw);
+    return NULL;
+}
+void* writer(void* arg)
+{
+    pthread_rwlock_wrlock(&amp;rw);
+    data++;
+    printf("Writing: %d\n",data);
+    pthread_rwlock_unlock(&amp;rw);
+    return NULL;
+}
+int main()
+{
+    pthread_t r[5],w[3];
+    for (int i=0;i&lt;5;i++) pthread_create(&amp;r[i],NULL,reader,NULL);
+    for (int i=0;i&lt;3;i++) pthread_create(&amp;w[i],NULL,writer,NULL);
+    for (int i=0;i&lt;5;i++) pthread_join(r[i],NULL);
+    for (int i=0;i&lt;3;i++) pthread_join(w[i],NULL);
+    pthread_rwlock_destroy(&amp;rw);
+    printf("Final data: %d\n",data);
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 rwlock.cpp -o rwlock -pthread
+./rwlock</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Reading: 0
+Reading: 0
+Reading: 0
+Reading: 0
+Reading: 0
+Writing: 1
+Writing: 2
+Writing: 3
+Final data: 3</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 3 pthread_rwlock_rdlock</pre></div></article></section><section class="group" data-group="5 · Deadlock avoidance"><h2>5 · Deadlock avoidance</h2><article class="program" data-group="5 · Deadlock avoidance" data-name="5 – Banker’s algorithm: increase/decrease Available banker.cpp 5 · Deadlock avoidance C++"><div class="program-head"><span class="num">23</span><span class="names"><span class="name">5 – Banker’s algorithm: increase/decrease Available</span><span class="fname">banker.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Need = Max − Allocation. Try 1 then 1 0 0 for safe addition; 2 then 3 3 2 for unsafe removal.</p><div class="codehead"><strong>banker.cpp</strong><button data-action="download" data-file="banker.cpp">Download banker.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int alloc[5][3]={{0,1,0},{2,0,0},{3,0,2},{2,1,1},{0,0,2}};
+int maximum[5][3]={{7,5,3},{3,2,2},{9,0,2},{2,2,2},{4,3,3}};
+
+bool safe(int available[])
+{
+    int work[3],seq[5],count=0;
+    bool finish[5]={false};
+    for (int j=0;j&lt;3;j++) work[j]=available[j];
+    while (count&lt;5) {
+        bool found=false;
+        for (int i=0;i&lt;5;i++) {
+            if (finish[i]) continue;
+            int j;
+            for (j=0;j&lt;3;j++) {
+                int need=maximum[i][j]-alloc[i][j];
+                if (need&gt;work[j]) break;
+            }
+            if (j==3) {
+                for (int k=0;k&lt;3;k++) work[k]+=alloc[i][k];
+                finish[i]=true; seq[count++]=i; found=true;
+            }
+        }
+        if (!found) return false;
+    }
+    for (int i=0;i&lt;5;i++) cout &lt;&lt; "P" &lt;&lt; seq[i] &lt;&lt; ' ';
+    cout &lt;&lt; '\n';
+    return true;
+}
+int main()
+{
+    int av[]={3,3,2}, temp[3], change, ch;
+    cout &lt;&lt; "Initial safe sequence: "; safe(av);
+    cout &lt;&lt; "1.Increase 2.Decrease: ";
+    if (!(cin&gt;&gt;ch) || (ch!=1 &amp;&amp; ch!=2)) return 1;
+    cout &lt;&lt; "Enter change in A B C: ";
+    for (int j=0;j&lt;3;j++) {
+        if (!(cin&gt;&gt;change) || change&lt;0) return 1;
+        temp[j]=av[j]+(ch==1 ? change : -change);
+        if (temp[j]&lt;0) { cout&lt;&lt;"Resources not available\n"; return 0; }
+    }
+    if (safe(temp)) {
+        for (int j=0;j&lt;3;j++) av[j]=temp[j];
+        cout &lt;&lt; "Safe: change accepted\n";
+    } else cout &lt;&lt; "Unsafe: change rejected\n";
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 banker.cpp -o banker
+./banker</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>2
+3 3 2</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Initial safe sequence: P1 P3 P4 P0 P2 
+1.Increase 2.Decrease: Enter change in A B C: Unsafe: change rejected</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">No standard Linux command for this classroom simulation.</pre></div></article></section><section class="group" data-group="6 · Virtual memory"><h2>6 · Virtual memory</h2><article class="program" data-group="6 · Virtual memory" data-name="6.1 – FIFO page replacement fifo.cpp 6 · Virtual memory C++"><div class="program-head"><span class="num">24</span><span class="names"><span class="name">6.1 – FIFO page replacement</span><span class="fname">fifo.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Reference string: 1 2 3 4 1 2 5 1 2 3 4 5. FIFO: 9 faults with 3 frames, 10 with 4 (Belady’s anomaly).</p><div class="codehead"><strong>fifo.cpp</strong><button data-action="download" data-file="fifo.cpp">Download fifo.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int pages[]={1,2,3,4,1,2,5,1,2,3,4,5};
+    int frame[10], last[10], m, faults=0, pos=0;
+    cout &lt;&lt; "Number of frames: ";
+    if (!(cin&gt;&gt;m) || m&lt;1 || m&gt;10) return 1;
+    for (int j=0;j&lt;m;j++) frame[j]=last[j]=-1;
+    for (int i=0;i&lt;12;i++) {
+        int index=-1;
+        for (int j=0;j&lt;m;j++)
+            if (frame[j]==pages[i]) index=j;
+        bool hit=index!=-1;
+        if (!hit) {
+            faults++;
+            for (int j=0;j&lt;m;j++)
+                if (frame[j]==-1) { index=j; break; }
+            if (index==-1) {
+                index=pos;
+            }
+            frame[index]=pages[i];
+            pos=(index+1)%m;
+        }
+        last[index]=i;
+        cout &lt;&lt; pages[i] &lt;&lt; ": ";
+        for (int j=0;j&lt;m;j++) cout &lt;&lt; frame[j] &lt;&lt; ' ';
+        cout &lt;&lt; (hit ? "Hit" : "Fault") &lt;&lt; '\n';
+    }
+    cout &lt;&lt; "Faults: " &lt;&lt; faults &lt;&lt; " Hits: " &lt;&lt; 12-faults &lt;&lt; '\n';
+    cout &lt;&lt; "Hit ratio: " &lt;&lt; (12-faults)*100.0/12 &lt;&lt; "%\n";
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 fifo.cpp -o fifo
+./fifo</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of frames: 1: 1 -1 -1 Fault
+2: 1 2 -1 Fault
+3: 1 2 3 Fault
+4: 4 2 3 Fault
+1: 4 1 3 Fault
+2: 4 1 2 Fault
+5: 5 1 2 Fault
+1: 5 1 2 Hit
+2: 5 1 2 Hit
+3: 5 3 2 Fault
+4: 5 3 4 Fault
+5: 5 3 4 Hit
+Faults: 9 Hits: 3
+Hit ratio: 25%</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">free -h; vmstat; cat /proc/meminfo</pre></div></article><article class="program" data-group="6 · Virtual memory" data-name="6.2 – LRU page replacement lru.cpp 6 · Virtual memory C++"><div class="program-head"><span class="num">25</span><span class="names"><span class="name">6.2 – LRU page replacement</span><span class="fname">lru.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Reference string: 1 2 3 4 1 2 5 1 2 3 4 5. FIFO: 9 faults with 3 frames, 10 with 4 (Belady’s anomaly).</p><div class="codehead"><strong>lru.cpp</strong><button data-action="download" data-file="lru.cpp">Download lru.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int pages[]={1,2,3,4,1,2,5,1,2,3,4,5};
+    int frame[10], last[10], m, faults=0, pos=0;
+    cout &lt;&lt; "Number of frames: ";
+    if (!(cin&gt;&gt;m) || m&lt;1 || m&gt;10) return 1;
+    for (int j=0;j&lt;m;j++) frame[j]=last[j]=-1;
+    for (int i=0;i&lt;12;i++) {
+        int index=-1;
+        for (int j=0;j&lt;m;j++)
+            if (frame[j]==pages[i]) index=j;
+        bool hit=index!=-1;
+        if (!hit) {
+            faults++;
+            for (int j=0;j&lt;m;j++)
+                if (frame[j]==-1) { index=j; break; }
+            if (index==-1) {
+                index=0;
+                for (int j=1;j&lt;m;j++)
+                    if (last[j]&lt;last[index]) index=j;
+            }
+            frame[index]=pages[i];
+        }
+        last[index]=i;
+        cout &lt;&lt; pages[i] &lt;&lt; ": ";
+        for (int j=0;j&lt;m;j++) cout &lt;&lt; frame[j] &lt;&lt; ' ';
+        cout &lt;&lt; (hit ? "Hit" : "Fault") &lt;&lt; '\n';
+    }
+    cout &lt;&lt; "Faults: " &lt;&lt; faults &lt;&lt; " Hits: " &lt;&lt; 12-faults &lt;&lt; '\n';
+    cout &lt;&lt; "Hit ratio: " &lt;&lt; (12-faults)*100.0/12 &lt;&lt; "%\n";
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 lru.cpp -o lru
+./lru</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of frames: 1: 1 -1 -1 Fault
+2: 1 2 -1 Fault
+3: 1 2 3 Fault
+4: 4 2 3 Fault
+1: 4 1 3 Fault
+2: 4 1 2 Fault
+5: 5 1 2 Fault
+1: 5 1 2 Hit
+2: 5 1 2 Hit
+3: 3 1 2 Fault
+4: 3 4 2 Fault
+5: 3 4 5 Fault
+Faults: 10 Hits: 2
+Hit ratio: 16.6667%</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">free -h; vmstat; cat /proc/meminfo</pre></div></article><article class="program" data-group="6 · Virtual memory" data-name="6.3 – Optimal page replacement optimal.cpp 6 · Virtual memory C++"><div class="program-head"><span class="num">26</span><span class="names"><span class="name">6.3 – Optimal page replacement</span><span class="fname">optimal.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Reference string: 1 2 3 4 1 2 5 1 2 3 4 5. FIFO: 9 faults with 3 frames, 10 with 4 (Belady’s anomaly).</p><div class="codehead"><strong>optimal.cpp</strong><button data-action="download" data-file="optimal.cpp">Download optimal.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int pages[]={1,2,3,4,1,2,5,1,2,3,4,5};
+    int frame[10], last[10], m, faults=0, pos=0;
+    cout &lt;&lt; "Number of frames: ";
+    if (!(cin&gt;&gt;m) || m&lt;1 || m&gt;10) return 1;
+    for (int j=0;j&lt;m;j++) frame[j]=last[j]=-1;
+    for (int i=0;i&lt;12;i++) {
+        int index=-1;
+        for (int j=0;j&lt;m;j++)
+            if (frame[j]==pages[i]) index=j;
+        bool hit=index!=-1;
+        if (!hit) {
+            faults++;
+            for (int j=0;j&lt;m;j++)
+                if (frame[j]==-1) { index=j; break; }
+            if (index==-1) {
+                int farthest=-1;
+                for (int j=0;j&lt;m;j++) {
+                    int k;
+                    for (k=i+1;k&lt;12;k++)
+                        if (frame[j]==pages[k]) break;
+                    if (k&gt;farthest) { farthest=k; index=j; }
+                }
+            }
+            frame[index]=pages[i];
+        }
+        last[index]=i;
+        cout &lt;&lt; pages[i] &lt;&lt; ": ";
+        for (int j=0;j&lt;m;j++) cout &lt;&lt; frame[j] &lt;&lt; ' ';
+        cout &lt;&lt; (hit ? "Hit" : "Fault") &lt;&lt; '\n';
+    }
+    cout &lt;&lt; "Faults: " &lt;&lt; faults &lt;&lt; " Hits: " &lt;&lt; 12-faults &lt;&lt; '\n';
+    cout &lt;&lt; "Hit ratio: " &lt;&lt; (12-faults)*100.0/12 &lt;&lt; "%\n";
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 optimal.cpp -o optimal
+./optimal</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of frames: 1: 1 -1 -1 Fault
+2: 1 2 -1 Fault
+3: 1 2 3 Fault
+4: 1 2 4 Fault
+1: 1 2 4 Hit
+2: 1 2 4 Hit
+5: 1 2 5 Fault
+1: 1 2 5 Hit
+2: 1 2 5 Hit
+3: 3 2 5 Fault
+4: 4 2 5 Fault
+5: 4 2 5 Hit
+Faults: 7 Hits: 5
+Hit ratio: 41.6667%</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">free -h; vmstat; cat /proc/meminfo</pre></div></article><article class="program" data-group="6 · Virtual memory" data-name="6.4 – Combined FIFO, LRU and Optimal simulator pages.cpp 6 · Virtual memory C++"><div class="program-head"><span class="num">27</span><span class="names"><span class="name">6.4 – Combined FIFO, LRU and Optimal simulator</span><span class="fname">pages.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Reference string: 1 2 3 4 1 2 5 1 2 3 4 5. FIFO: 9 faults with 3 frames, 10 with 4 (Belady’s anomaly).</p><div class="codehead"><strong>pages.cpp</strong><button data-action="download" data-file="pages.cpp">Download pages.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int pages[]={1,2,3,4,1,2,5,1,2,3,4,5};
+    int frame[10], last[10], m, faults=0, pos=0;
+    cout &lt;&lt; "Number of frames: ";
+    if (!(cin&gt;&gt;m) || m&lt;1 || m&gt;10) return 1;
+    int mode;
+    cout &lt;&lt; "1.FIFO 2.LRU 3.Optimal: ";
+    if (!(cin&gt;&gt;mode) || mode&lt;1 || mode&gt;3) return 1;
+    for (int j=0;j&lt;m;j++) frame[j]=last[j]=-1;
+    for (int i=0;i&lt;12;i++) {
+        int index=-1;
+        for (int j=0;j&lt;m;j++)
+            if (frame[j]==pages[i]) index=j;
+        bool hit=index!=-1;
+        if (!hit) {
+            faults++;
+            for (int j=0;j&lt;m;j++)
+                if (frame[j]==-1) { index=j; break; }
+            if (index==-1) {
+                if (mode==1) {
+                    index=pos;
+                }
+                else if (mode==2) {
+                    index=0;
+                    for (int j=1;j&lt;m;j++)
+                        if (last[j]&lt;last[index]) index=j;
+                }
+                else {
+                    int farthest=-1;
+                    for (int j=0;j&lt;m;j++) {
+                        int k;
+                        for (k=i+1;k&lt;12;k++)
+                            if (frame[j]==pages[k]) break;
+                        if (k&gt;farthest) { farthest=k; index=j; }
+                    }
+                }
+            }
+            frame[index]=pages[i];
+            if (mode==1) pos=(index+1)%m;
+        }
+        last[index]=i;
+        cout &lt;&lt; pages[i] &lt;&lt; ": ";
+        for (int j=0;j&lt;m;j++) cout &lt;&lt; frame[j] &lt;&lt; ' ';
+        cout &lt;&lt; (hit ? "Hit" : "Fault") &lt;&lt; '\n';
+    }
+    cout &lt;&lt; "Faults: " &lt;&lt; faults &lt;&lt; " Hits: " &lt;&lt; 12-faults &lt;&lt; '\n';
+    cout &lt;&lt; "Hit ratio: " &lt;&lt; (12-faults)*100.0/12 &lt;&lt; "%\n";
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 pages.cpp -o pages
+./pages</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>3
+1</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Number of frames: 1.FIFO 2.LRU 3.Optimal: 1: 1 -1 -1 Fault
+2: 1 2 -1 Fault
+3: 1 2 3 Fault
+4: 4 2 3 Fault
+1: 4 1 3 Fault
+2: 4 1 2 Fault
+5: 5 1 2 Fault
+1: 5 1 2 Hit
+2: 5 1 2 Hit
+3: 5 3 2 Fault
+4: 5 3 4 Fault
+5: 5 3 4 Hit
+Faults: 9 Hits: 3
+Hit ratio: 25%</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">free -h; vmstat; cat /proc/meminfo</pre></div></article></section><section class="group" data-group="7 · File system"><h2>7 · File system</h2><article class="program" data-group="7 · File system" data-name="7 – Simple file system using Inodes and FAT filesystem.cpp 7 · File system C++"><div class="program-head"><span class="num">28</span><span class="names"><span class="name">7 – Simple file system using Inodes and FAT</span><span class="fname">filesystem.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">3 inodes; 8 blocks of 4 bytes. FAT -1 = free, -2 = EOF. In-memory simulation only.</p><div class="codehead"><strong>filesystem.cpp</strong><button data-action="download" data-file="filesystem.cpp">Download filesystem.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+struct Inode {
+    string name;
+    int first=-1, size=0;
+    bool used=false;
+};
+Inode files[3];
+int fat[8];
+char disk[8][4];
+int searchFile(string name)
+{
+    for (int i=0;i&lt;3;i++)
+        if (files[i].used &amp;&amp; files[i].name==name) return i;
+    return -1;
+}
+void releaseBlocks(int i)
+{
+    int b=files[i].first;
+    while (b&gt;=0) {
+        int next=fat[b]; fat[b]=-1; b=next;
+    }
+    files[i].first=-1; files[i].size=0;
+}
+int main()
+{
+    for (int b=0;b&lt;8;b++) fat[b]=-1;
+    int ch; string name,text;
+    while (true) {
+        cout &lt;&lt; "\n1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit\n";
+        if (!(cin&gt;&gt;ch) || ch==6) break;
+        if (ch==5) {
+            for (int b=0;b&lt;8;b++) cout&lt;&lt;b&lt;&lt;":"&lt;&lt;fat[b]&lt;&lt;' ';
+            cout&lt;&lt;'\n'; continue;
+        }
+        if (ch&lt;1 || ch&gt;4) { cout&lt;&lt;"Invalid choice\n"; continue; }
+        cout&lt;&lt;"Filename: "; cin&gt;&gt;name;
+        int i=searchFile(name);
+        if (ch==1) {
+            if (i!=-1) { cout&lt;&lt;"Already exists\n"; continue; }
+            for (i=0;i&lt;3;i++) if (!files[i].used) break;
+            if (i==3) { cout&lt;&lt;"No free inode\n"; continue; }
+            files[i].used=true; files[i].name=name;
+            cout&lt;&lt;"Created\n";
+        } else if (i==-1) cout&lt;&lt;"File not found\n";
+        else if (ch==2) {
+            cout&lt;&lt;"Enter data: "; cin.ignore(10000, '\n'); getline(cin,text);
+            int need=(text.size()+3)/4, free=0;
+            for (int b=0;b&lt;8;b++) if (fat[b]==-1) free++;
+            free+=(files[i].size+3)/4;
+            if (need&gt;free) { cout&lt;&lt;"Not enough space\n"; continue; }
+            releaseBlocks(i);
+            int prev=-1,k=0;
+            for (int b=0;b&lt;8 &amp;&amp; need&gt;0;b++) {
+                if (fat[b]!=-1) continue;
+                if (prev==-1) files[i].first=b;
+                else fat[prev]=b;
+                fat[b]=-2;
+                for (int j=0;j&lt;4;j++)
+                    disk[b][j]=k&lt;(int)text.size() ? text[k++] : '\0';
+                prev=b; need--;
+            }
+            files[i].size=text.size(); cout&lt;&lt;"Written\n";
+        } else if (ch==3) {
+            int b=files[i].first,left=files[i].size;
+            while (b&gt;=0) {
+                for (int j=0;j&lt;4 &amp;&amp; left&gt;0;j++) {
+                    cout&lt;&lt;disk[b][j]; left--;
+                }
+                b=fat[b];
+            }
+            cout&lt;&lt;'\n';
+        } else if (ch==4) {
+            releaseBlocks(i); files[i].used=false; cout&lt;&lt;"Deleted\n";
+        }
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 filesystem.cpp -o filesystem
+./filesystem</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>1
+a.txt
+2
+a.txt
+HELLOWORLD
+5
+3
+a.txt
+4
+a.txt
+5
+6</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit
+Filename: Created
+
+1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit
+Filename: Enter data: Written
+
+1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit
+0:1 1:2 2:-2 3:-1 4:-1 5:-1 6:-1 7:-1 
+
+1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit
+Filename: HELLOWORLD
+
+1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit
+Filename: Deleted
+
+1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit
+0:-1 1:-1 2:-1 3:-1 4:-1 5:-1 6:-1 7:-1 
+
+1.Create 2.Write 3.Read 4.Delete 5.FAT 6.Exit</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">ls -i; stat; df -i; man 2 open</pre></div></article></section><section class="group" data-group="Extra · Syllabus further practice"><h2>Extra · Syllabus further practice</h2><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 2A – IPC using shared memory shared.c Extra · Syllabus further practice C"><div class="program-head"><span class="num">29</span><span class="names"><span class="name">Extra 2A – IPC using shared memory</span><span class="fname">shared.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Child and parent access same System V shared memory segment; parent waits for child.</p><div class="codehead"><strong>shared.c</strong><button data-action="download" data-file="shared.c">Download shared.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+#include &lt;sys/shm.h&gt;
+int main(void)
+{
+    int id=shmget(IPC_PRIVATE,sizeof(int),0600);
+    if (id==-1) return 1;
+    int *p=shmat(id,NULL,0);
+    if (p==(void*)-1) { shmctl(id,IPC_RMID,NULL); return 1; }
+    int pid=fork();
+    if (pid==0) { *p=100; shmdt(p); return 0; }
+    if (pid&gt;0) { wait(NULL); printf("Shared value: %d\n",*p); }
+    shmdt(p); shmctl(id,IPC_RMID,NULL);
+    return pid&lt;0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 shared.c -o shared
+./shared</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Shared value: 100</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 shmget; man 2 shmat; ipcs -m</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 2B – IPC using message queue message.c Extra · Syllabus further practice C"><div class="program-head"><span class="num">30</span><span class="names"><span class="name">Extra 2B – IPC using message queue</span><span class="fname">message.c</span></span><span class="lang">C</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Kernel queue transfers a message with a positive message type.</p><div class="codehead"><strong>message.c</strong><button data-action="download" data-file="message.c">Download message.c</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+#include &lt;sys/msg.h&gt;
+struct Message { long type; char text[20]; };
+int main(void)
+{
+    int id=msgget(IPC_PRIVATE,0600);
+    if (id==-1) return 1;
+    struct Message m={1,"Hello Child"};
+    int pid=fork();
+    if (pid==0) {
+        if (msgrcv(id,&amp;m,sizeof(m.text),1,0)&gt;=0)
+            printf("Received: %s\n",m.text);
+        return 0;
+    }
+    if (pid&gt;0) {
+        if (msgsnd(id,&amp;m,sizeof(m.text),0)==-1) {
+            msgctl(id,IPC_RMID,NULL); wait(NULL); return 1;
+        }
+        wait(NULL);
+    }
+    msgctl(id,IPC_RMID,NULL);
+    return pid&lt;0;
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">gcc -std=c11 message.c -o message
+./message</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Received: Hello Child</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 2 msgop; ipcs -q</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 4 – Thread pool manager pool.cpp Extra · Syllabus further practice C++"><div class="program-head"><span class="num">31</span><span class="names"><span class="name">Extra 4 – Thread pool manager</span><span class="fname">pool.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Three workers claim six tasks through a mutex-protected counter. Finite-task teaching example.</p><div class="codehead"><strong>pool.cpp</strong><button data-action="download" data-file="pool.cpp">Download pool.cpp</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;pthread.h&gt;
+int nextTask=1;
+pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;
+void* worker(void* arg)
+{
+    while (true) {
+        pthread_mutex_lock(&amp;lock);
+        if (nextTask&gt;6) { pthread_mutex_unlock(&amp;lock); break; }
+        int task=nextTask++;
+        pthread_mutex_unlock(&amp;lock);
+        printf("Task %d completed\n",task);
+    }
+    return NULL;
+}
+int main()
+{
+    pthread_t t[3];
+    for (int i=0;i&lt;3;i++) pthread_create(&amp;t[i],NULL,worker,NULL);
+    for (int i=0;i&lt;3;i++) pthread_join(t[i],NULL);
+    pthread_mutex_destroy(&amp;lock);
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 pool.cpp -o pool -pthread
+./pool</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Task 3 completed
+Task 4 completed
+Task 5 completed
+Task 6 completed
+Task 2 completed
+Task 1 completed</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 3 pthread_create; man 3 pthread_mutex_lock</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 5 – Deadlock prevention by resource ordering ordering.cpp Extra · Syllabus further practice C++"><div class="program-head"><span class="num">32</span><span class="names"><span class="name">Extra 5 – Deadlock prevention by resource ordering</span><span class="fname">ordering.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Both threads acquire locks A then B, eliminating circular wait between them.</p><div class="codehead"><strong>ordering.cpp</strong><button data-action="download" data-file="ordering.cpp">Download ordering.cpp</button></div><pre class="source"><code>#include &lt;stdio.h&gt;
+#include &lt;pthread.h&gt;
+pthread_mutex_t a=PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t b=PTHREAD_MUTEX_INITIALIZER;
+void* task(void* arg)
+{
+    pthread_mutex_lock(&amp;a);
+    pthread_mutex_lock(&amp;b);
+    printf("Using both resources\n");
+    pthread_mutex_unlock(&amp;b);
+    pthread_mutex_unlock(&amp;a);
+    return NULL;
+}
+int main()
+{
+    pthread_t t1,t2;
+    pthread_create(&amp;t1,NULL,task,NULL);
+    pthread_create(&amp;t2,NULL,task,NULL);
+    pthread_join(t1,NULL); pthread_join(t2,NULL);
+    pthread_mutex_destroy(&amp;a); pthread_mutex_destroy(&amp;b);
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 ordering.cpp -o ordering -pthread
+./ordering</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Using both resources
+Using both resources</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">man 3 pthread_mutex_lock</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 6A – First Fit memory allocation firstfit.cpp Extra · Syllabus further practice C++"><div class="program-head"><span class="num">33</span><span class="names"><span class="name">Extra 6A – First Fit memory allocation</span><span class="fname">firstfit.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Select a sufficient memory hole; subtract allocated size and retain the remainder.</p><div class="codehead"><strong>firstfit.cpp</strong><button data-action="download" data-file="firstfit.cpp">Download firstfit.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int block[]={100,500,200,300,600};
+    int process[]={212,417,112,426};
+    for (int i=0;i&lt;4;i++) {
+        int p=-1;
+        for (int j=0;j&lt;5;j++) {
+            if (block[j]&lt;process[i]) continue;
+            if (p==-1) p=j;
+            break;
+        }
+        if (p!=-1) {
+            block[p]-=process[i];
+            cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" -&gt; Block "&lt;&lt;p+1&lt;&lt;'\n';
+        } else cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" Not allocated\n";
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 firstfit.cpp -o firstfit
+./firstfit</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1 -&gt; Block 2
+P2 -&gt; Block 5
+P3 -&gt; Block 2
+P4 Not allocated</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">No standard command for the textbook simulation.</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 6B – Best Fit memory allocation bestfit.cpp Extra · Syllabus further practice C++"><div class="program-head"><span class="num">34</span><span class="names"><span class="name">Extra 6B – Best Fit memory allocation</span><span class="fname">bestfit.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Select a sufficient memory hole; subtract allocated size and retain the remainder.</p><div class="codehead"><strong>bestfit.cpp</strong><button data-action="download" data-file="bestfit.cpp">Download bestfit.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int block[]={100,500,200,300,600};
+    int process[]={212,417,112,426};
+    for (int i=0;i&lt;4;i++) {
+        int p=-1;
+        for (int j=0;j&lt;5;j++) {
+            if (block[j]&lt;process[i]) continue;
+            if (p==-1) p=j;
+            if (block[j]&lt;block[p]) p=j;
+        }
+        if (p!=-1) {
+            block[p]-=process[i];
+            cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" -&gt; Block "&lt;&lt;p+1&lt;&lt;'\n';
+        } else cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" Not allocated\n";
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 bestfit.cpp -o bestfit
+./bestfit</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1 -&gt; Block 4
+P2 -&gt; Block 2
+P3 -&gt; Block 3
+P4 -&gt; Block 5</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">No standard command for the textbook simulation.</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 6C – Worst Fit memory allocation worstfit.cpp Extra · Syllabus further practice C++"><div class="program-head"><span class="num">35</span><span class="names"><span class="name">Extra 6C – Worst Fit memory allocation</span><span class="fname">worstfit.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Select a sufficient memory hole; subtract allocated size and retain the remainder.</p><div class="codehead"><strong>worstfit.cpp</strong><button data-action="download" data-file="worstfit.cpp">Download worstfit.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int block[]={100,500,200,300,600};
+    int process[]={212,417,112,426};
+    for (int i=0;i&lt;4;i++) {
+        int p=-1;
+        for (int j=0;j&lt;5;j++) {
+            if (block[j]&lt;process[i]) continue;
+            if (p==-1) p=j;
+            if (block[j]&gt;block[p]) p=j;
+        }
+        if (p!=-1) {
+            block[p]-=process[i];
+            cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" -&gt; Block "&lt;&lt;p+1&lt;&lt;'\n';
+        } else cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" Not allocated\n";
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 worstfit.cpp -o worstfit
+./worstfit</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>No input required.</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>P1 -&gt; Block 5
+P2 -&gt; Block 2
+P3 -&gt; Block 5
+P4 Not allocated</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">No standard command for the textbook simulation.</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 6D – Combined First, Best and Worst Fit allocation.cpp Extra · Syllabus further practice C++"><div class="program-head"><span class="num">36</span><span class="names"><span class="name">Extra 6D – Combined First, Best and Worst Fit</span><span class="fname">allocation.cpp</span></span><span class="lang">C++</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Select a sufficient memory hole; subtract allocated size and retain the remainder.</p><div class="codehead"><strong>allocation.cpp</strong><button data-action="download" data-file="allocation.cpp">Download allocation.cpp</button></div><pre class="source"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int block[]={100,500,200,300,600};
+    int process[]={212,417,112,426};
+    int mode;
+    cout&lt;&lt;"1.First 2.Best 3.Worst: ";
+    if (!(cin&gt;&gt;mode) || mode&lt;1 || mode&gt;3) return 1;
+    for (int i=0;i&lt;4;i++) {
+        int p=-1;
+        for (int j=0;j&lt;5;j++) {
+            if (block[j]&lt;process[i]) continue;
+            if (p==-1) p=j;
+            if (mode==1) break;
+            if (mode==2 &amp;&amp; block[j]&lt;block[p]) p=j;
+            if (mode==3 &amp;&amp; block[j]&gt;block[p]) p=j;
+        }
+        if (p!=-1) {
+            block[p]-=process[i];
+            cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" -&gt; Block "&lt;&lt;p+1&lt;&lt;'\n';
+        } else cout&lt;&lt;"P"&lt;&lt;i+1&lt;&lt;" Not allocated\n";
+    }
+}
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">g++ -std=c++17 allocation.cpp -o allocation
+./allocation</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>2</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>1.First 2.Best 3.Worst: P1 -&gt; Block 4
+P2 -&gt; Block 2
+P3 -&gt; Block 3
+P4 -&gt; Block 5</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">No standard command for the textbook simulation.</pre></div></article><article class="program" data-group="Extra · Syllabus further practice" data-name="Extra 7 – Role-Based Access Control (RBAC) rbac.sh Extra · Syllabus further practice Bash"><div class="program-head"><span class="num">37</span><span class="names"><span class="name">Extra 7 – Role-Based Access Control (RBAC)</span><span class="fname">rbac.sh</span></span><span class="lang">Bash</span><button class="primary" data-action="copy">Copy code</button><button data-action="view" type="button">View code</button></div><div class="body" hidden=""><p class="note">Role/operation authorization simulation only; not real OS authentication.</p><div class="codehead"><strong>rbac.sh</strong><button data-action="download" data-file="rbac.sh">Download rbac.sh</button></div><pre class="source"><code>#!/bin/bash
+read -rp "Role: " role
+read -rp "Operation: " op
+case "$role:$op" in
+    admin:read|admin:write|admin:delete) echo "Access granted" ;;
+    editor:read|editor:write) echo "Access granted" ;;
+    viewer:read) echo "Access granted" ;;
+    *) echo "Access denied" ;;
+esac
+</code></pre><div class="subhead">Compile / run in Linux terminal</div><pre class="run">bash rbac.sh</pre><button data-action="run">Copy run commands</button><div class="split"><div><div class="subhead">Sample input</div><pre>viewer
+delete</pre></div><div><div class="subhead">Sample output (actual test run)</div><pre>Access denied</pre></div></div><div class="subhead">Related built-in Linux commands / manual pages</div><pre class="direct">id; groups; getent group; ls -l</pre></div></article></section></main><footer><div class="wrap">Based on the supplied MITAOE OS Lab syllabus and assignments. Short learning versions, not verbatim assignment copies. Programs were checked separately using sample input in a Linux environment; this does not guarantee every input or distribution. PID values, thread order, file metadata and storage figures vary by machine. No external assets, network access or dependencies are required to view this reference. The programs themselves must be run in Linux.</div></footer><div hidden="" id="toast" role="status"></div><dialog aria-labelledby="preview-title" id="preview"><div class="dialog-head"><h2 id="preview-title">Code preview</h2><button id="close-preview" type="button" autofocus>Close ✕</button></div><div class="dialog-content" id="preview-content"></div></dialog><script>
+const cards=[...document.querySelectorAll('.program')], groups=[...document.querySelectorAll('.group')], search=document.getElementById('search'), filter=document.getElementById('filter');
+function update(){const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;for(const card of cards){const match=(!filter.value||card.dataset.group===filter.value)&&terms.every(t=>card.dataset.name.toLowerCase().includes(t));card.hidden=!match;if(match)n++;}for(const group of groups)group.hidden=![...group.querySelectorAll('.program')].some(c=>!c.hidden);document.getElementById('count').textContent=`${n} of ${cards.length} programs`;document.getElementById('empty').hidden=!!n;}
+search.addEventListener('input',update);filter.addEventListener('change',update);
+let activeCard=null, previewTrigger=null, previewPosition=null;
+const preview=document.getElementById('preview');
+document.getElementById('close-preview').onclick=()=>preview.close();
+preview.addEventListener('close',()=>{
+    if(previewTrigger) previewTrigger.focus({preventScroll:true});
+    if(previewPosition&&(window.scrollX!==previewPosition.x||window.scrollY!==previewPosition.y)) window.scrollTo(previewPosition.x,previewPosition.y);
+    previewTrigger=null;previewPosition=null;
+});let timer;function toast(s){const t=document.getElementById('toast');t.textContent=s;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2300)}
+async function copy(s){
+    const x=window.scrollX,y=window.scrollY, previous=document.activeElement;
+    function fallback(){
+        const a=document.createElement('textarea');
+        a.value=s;
+        a.setAttribute('readonly','');
+        a.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px;';
+        const modal=document.getElementById('preview');
+        (modal.open?modal:document.body).append(a);
+        try{
+            a.focus({preventScroll:true});
+            a.select();
+            if(!document.execCommand('copy')) throw Error('copy');
+        }finally{
+            a.remove();
+            if(previous instanceof HTMLElement) previous.focus({preventScroll:true});
+            if(window.scrollX!==x||window.scrollY!==y) window.scrollTo(x,y);
+        }
+    }
+    try{
+        if(navigator.clipboard&&window.isSecureContext){
+            try{await navigator.clipboard.writeText(s);}catch{fallback();}
+        }else{fallback();}
+        toast('Copied to clipboard');
+    }catch{toast('Copy unavailable — open View code and press Ctrl+C');}
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button[data-action]');if(!b)return;const c=b.closest('.program')||activeCard;if(!c)return;const s=c.querySelector('.source code').textContent;if(b.dataset.action==='view'){previewTrigger=b;previewPosition={x:window.scrollX,y:window.scrollY};activeCard=c;document.getElementById('preview-title').textContent=c.querySelector('.name').textContent;const body=c.querySelector('.body').cloneNode(true);body.removeAttribute('hidden');document.getElementById('preview-content').replaceChildren(body);document.getElementById('preview').showModal();return;}if(b.dataset.action==='copy')copy(s);if(b.dataset.action==='run')copy(c.querySelector('.run').textContent);if(b.dataset.action==='download'){const url=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=b.dataset.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Download started');}});update();
 </script></body></html>
